@@ -21,11 +21,23 @@ from sklearn.metrics import balanced_accuracy_score
 SEEDS = (42, 123, 456, 789, 2026, 12, 314, 258, 1024, 2048)
 
 
-def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
+def nearest_model_folder(model, kind):
+    classifier = "LR" if model == "LR_mean_sd" else model
+    root = Path("plots") / classifier / "nested_LOPO,BP=nearest"
+    if model == "LR_mean_sd":
+        root = root / "features=mean_sd"
+    return root / kind / ("motion" if model == "motion_classifier" else "all_rois")
+
+
+def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None, model_subset=None):
     output_dir = Path("plots/model_comparisons") / f"BP={bp_TR_snap}"
 
     models = ("GRU", "GRU_time_shuffle", "LR", "motion_classifier")
-    labels = ("GRU", "GRU (time\nshuffled)", "LR (temporal\nsummaries)", "LR (motion\nonly)")
+    labels = ("GRU", "GRU (time shuffled\nROI aligned)", "LR (mean + SD\n+ slope)", "LR (motion\nonly)")
+    if bp_TR_snap == "nearest":
+        models = ("GRU", "GRU_time_shuffle", "GRU_time_shuffle_across_rois", "LR", "LR_mean_sd", "motion_classifier")
+        labels = ("GRU", "GRU (time shuffled\nROI aligned)", "GRU (time shuffled\nROI misaligned)",
+                  "LR (mean + SD\n+ slope)", "LR (mean + SD)", "LR (motion\nonly)")
     metrics = (
         ("segment_weighted_balanced_accuracy", "Balanced Accuracy", "ci_2.5", "ci_97.5"),
         ("responsive_recall", "Responsive Recall", "responsive_recall_ci_2.5", "responsive_recall_ci_97.5"),
@@ -34,9 +46,8 @@ def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
     estimates, intervals = [], []
     for model in models:
         if bp_TR_snap == "nearest":
-            label = "motion" if model == "motion_classifier" else "all_rois"
-            folder = Path("plots") / model / "nested_LOPO,BP=nearest" / "evaluation" / label
-            if model in ("GRU", "GRU_time_shuffle"):
+            folder = nearest_model_folder(model, "evaluation")
+            if model in ("GRU", "GRU_time_shuffle", "GRU_time_shuffle_across_rois"):
                 estimate = pd.read_csv(folder / "seed_mean_std.csv").set_index("statistic").loc["mean"]
             else:
                 estimate = pd.read_csv(folder / "model_summary.csv").iloc[0]
@@ -47,10 +58,19 @@ def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
         estimates.append(estimate)
         intervals.append(pd.read_csv(folder / "bootstrap_ci.csv").iloc[0])
 
+    order = sorted(range(len(models)),
+                   key=lambda i: -float(estimates[i]["segment_weighted_balanced_accuracy"]))
+    models = tuple(models[i] for i in order)
+    labels = tuple(labels[i] for i in order)
+    estimates = [estimates[i] for i in order]
+    intervals = [intervals[i] for i in order]
+
     if visible_rows is not None and not 1 <= visible_rows <= len(models):
         raise ValueError("Invalid number of visible metric rows")
     n_visible = len(models) if visible_rows is None else visible_rows
-    fig, axes = plt.subplots(1, 3, figsize=(28, 8), sharex=True,
+    visible = np.array([i < n_visible and (model_subset is None or model in model_subset)
+                        for i, model in enumerate(models)])
+    fig, axes = plt.subplots(1, 3, figsize=(28, max(8, len(models)*1.6)), sharex=True,
                              sharey=True, layout="constrained")
     positions = np.arange(len(models))
     colors = ("tab:blue", "tab:green", "#df65a0")
@@ -59,15 +79,16 @@ def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
         lower = np.array([row[lower_column] for row in intervals])
         upper = np.array([row[upper_column] for row in intervals])
         # Draw intervals independently so percentile CIs need not contain the estimate.
-        ax.hlines(positions[:n_visible], lower[:n_visible], upper[:n_visible], color=color, linewidth=7)
-        ax.plot(lower[:n_visible], positions[:n_visible], "|", color=color, markersize=26, markeredgewidth=5)
-        ax.plot(upper[:n_visible], positions[:n_visible], "|", color=color, markersize=26, markeredgewidth=5)
-        ax.plot(points[:n_visible], positions[:n_visible], "o", color=color, markersize=21)
+        ax.hlines(positions[visible], lower[visible], upper[visible], color=color, linewidth=7)
+        ax.plot(lower[visible], positions[visible], "|", color=color, markersize=26, markeredgewidth=5)
+        ax.plot(upper[visible], positions[visible], "|", color=color, markersize=26, markeredgewidth=5)
+        ax.plot(points[visible], positions[visible], "o", color=color, markersize=21)
         if metric == "segment_weighted_balanced_accuracy":
             ax.axvline(0.5, color="0.4", linestyle=":", linewidth=5, zorder=0)
         ax.set_yticks(positions, labels)
-        for tick_label in ax.get_yticklabels()[n_visible:]:
-            tick_label.set_alpha(0)
+        for i, tick_label in enumerate(ax.get_yticklabels()):
+            if not visible[i]:
+                tick_label.set_alpha(0)
         ax.tick_params(axis="y", labelleft=(ax is axes[0]))
         ax.set_ylim(len(models) - 0.5, -0.5)
         ax.set_xlim(0, 1)
@@ -84,6 +105,9 @@ def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
     output_dir.mkdir(parents=True, exist_ok=True)
     output = output_dir / ("nested_lopo_metrics.png" if visible_rows is None else
                            f"nested_lopo_metrics_top_{visible_rows}_rows.png")
+    if model_subset is not None:
+        suffix = "grus_only" if "LR" not in model_subset else "grus_plus_lr_mean_sd_slope"
+        output = output_dir / f"nested_lopo_metrics_{suffix}.png"
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved nested-LOPO visualization to {output}.")
@@ -91,14 +115,13 @@ def visualize_nested_lopo(bp_TR_snap="nearest", visible_rows=None):
 def save_nearest_balanced_accuracy_bootstraps():
     """Paired participant bootstrap on updated nearest all-ROI outer predictions."""
     from bootstrap import load_predictions, load_or_create_samples, bootstrap_metrics
-    models = ("GRU", "GRU_time_shuffle", "LR", "motion_classifier")
+    models = ("GRU", "GRU_time_shuffle", "GRU_time_shuffle_across_rois", "LR", "LR_mean_sd", "motion_classifier")
     scores, estimates, reference = {}, {}, None
     keys = ["participant", "run", "segment_start_TR", "segment_end_TR_exclusive"]
     expected_participants = [f"AAN_{i:02d}" for i in range(1,22) if i != 13]
     samples, _ = load_or_create_samples(expected_participants, 10000, 0)
     for model in models:
-        label = "motion" if model == "motion_classifier" else "all_rois"
-        folder = Path("plots") / model / "nested_LOPO,BP=nearest" / "outer_LOPO" / label
+        folder = nearest_model_folder(model, "outer_LOPO")
         predictions, participants, paths = load_predictions(folder, "lopo")
         if participants != expected_participants:
             raise ValueError(f"Participant mismatch: {folder}")
@@ -195,15 +218,17 @@ def visualize_balanced_accuracy_paired_contrast(bp_TR_snap="nearest"):
     output_dir.mkdir(parents=True, exist_ok=True)
     
     if bp_TR_snap == "nearest":
-        models = ("GRU_time_shuffle", "LR", "motion_classifier")
-        labels = ("GRU (time shuffled)", "LR (temporal summaries)", "LR (motion-only)")
+        models = ("GRU_time_shuffle", "LR_mean_sd", "LR", "GRU_time_shuffle_across_rois", "motion_classifier")
+        labels = ("GRU (time shuffled\nROI aligned)", "LR (mean + SD)", "LR (mean + SD + slope)", "GRU (time shuffled\nROI misaligned)", "LR (motion-only)")
     else:
         models = ("GRU_time_shuffle", "LR", "motion_classifier")
-        labels = ("GRU (time shuffled)", "LR (temporal summaries)", "LR (motion-only)")
-    results = results.set_index("comparison_model").loc[list(models)]
+        labels = ("GRU (time shuffled\nROI aligned)", "LR (mean + SD + slope)", "LR (motion-only)")
+    label_map = dict(zip(models, labels))
+    results = results.set_index("comparison_model").loc[list(models)].sort_values("point_estimate")
+    labels = [label_map[model] for model in results.index]
     positions = np.arange(len(models))
     color = "#6baed6"
-    fig, ax = plt.subplots(figsize=(13, 7), layout="constrained")
+    fig, ax = plt.subplots(figsize=((16, 8) if bp_TR_snap == "nearest" else (13,7)), layout="constrained")
     ax.hlines(positions, results["ci_2.5"], results["ci_97.5"], color=color, linewidth=5)
     ax.plot(results["ci_2.5"], positions, "|", color=color, markersize=20, markeredgewidth=3.5)
     ax.plot(results["ci_97.5"], positions, "|", color=color, markersize=20, markeredgewidth=3.5)
@@ -235,12 +260,19 @@ def main(argv=None):
     mode.add_argument("--paired-contrast", action="store_true", help="Compute paired participant-bootstrap BA differences")
     mode.add_argument("--visualize-paired-contrast", action="store_true", help="Plot saved paired BA differences")
     parser.add_argument("--bp_TR_snap", choices=("nearest", "preceding"), default="nearest")
-    parser.add_argument("--visible-rows", type=int, choices=(1,2,3,4), help="Progressively reveal nearest-cohort metric rows")
+    parser.add_argument("--model-subset", choices=("grus-only", "grus-plus-lr"),
+                        help="Reveal three GRUs, optionally full temporal-summary LR, keeping other rows blank")
+    parser.add_argument("--visible-rows", type=int, choices=(1,2,3,4,5,6), help="Progressively reveal nearest-cohort metric rows")
     args = parser.parse_args(argv)
     if args.visible_rows is not None and not args.visualize:
         parser.error("--visible-rows requires --visualize")
     if args.visualize:
-        return visualize_nested_lopo(args.bp_TR_snap, args.visible_rows)
+        subset = None
+        if args.model_subset:
+            subset = {"GRU", "GRU_time_shuffle", "GRU_time_shuffle_across_rois"}
+            if args.model_subset == "grus-plus-lr":
+                subset.add("LR")
+        return visualize_nested_lopo(args.bp_TR_snap, args.visible_rows, subset)
     if args.paired_contrast:
         return save_balanced_accuracy_bootstraps(args.bp_TR_snap)
     return visualize_balanced_accuracy_paired_contrast(args.bp_TR_snap)

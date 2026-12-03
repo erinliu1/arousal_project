@@ -1,0 +1,10 @@
+participant,run,nonresponsive_start_TR,nonresponsive_end_TR_exclusive,nonresponsive_duration_TRs,unlabeled_start_TR,unlabeled_end_TR_exclusive,unlabeled_duration_TRs,next_labeled_regime,next_interval_start_TR,next_interval_end_TR_exclusive
+AAN_07,run03,2866,3646,780,3646,,,run_end,,
+AAN_07,run05,3425,3669,244,3669,,,run_end,,
+AAN_09,run03,3636,3657,21,3657,,,run_end,,
+AAN_09,run05,3359,3401,42,3401,,,run_end,,
+AAN_09,run07,2654,2765,111,2765,,,run_end,,
+AAN_17,run01,3529,3657,128,3657,,,run_end,,
+AAN_17,run02,3114,3654,540,3654,,,run_end,,
+AAN_19,run01,3469,3489,20,3489,,,run_end,,
+AAN_20,run01,3469,3642,173,3642,,,run_end,,
