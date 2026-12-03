@@ -186,6 +186,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot-only", action="store_true", help="Plot the saved sweep CSV without recollecting results")
     parser.add_argument("--add-time-shuffled", action="store_true", help="Bootstrap completed shuffled runs and add them to the saved sweep")
+    parser.add_argument("--gru-only", action="store_true", help="Save a separate GRU-only version of the sweep plot")
     args = parser.parse_args()
     results = pd.read_csv(OUTPUT) if args.plot_only or args.add_time_shuffled else collect()
     if args.add_time_shuffled:
@@ -193,12 +194,18 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     if not args.plot_only or args.add_time_shuffled:
         results.to_csv(OUTPUT, index=False)
-    figure, _ = plot_results(results)
-    figure.savefig(FIGURE_OUTPUT, dpi=250)
+    plot_data = results.loc[results.model.eq("GRU")] if args.gru_only else results
+    figure, axes = plot_results(plot_data)
+    if args.gru_only:
+        for ax in axes[:3]:
+            ax.set_ylim(0.4, 1.0)
+            ax.set_yticks(np.arange(0.4, 1.01, 0.2))
+    figure_output = FIGURE_OUTPUT.with_name("all_rois_segment_sweep_gru_only.png") if args.gru_only else FIGURE_OUTPUT
+    figure.savefig(figure_output, dpi=250)
     plt.close(figure)
     if not args.plot_only or args.add_time_shuffled:
         print(f"Saved {len(results)} configurations to {OUTPUT}")
-    print(f"Saved {FIGURE_OUTPUT}")
+    print(f"Saved {figure_output}")
 
 
 if __name__ == "__main__":
