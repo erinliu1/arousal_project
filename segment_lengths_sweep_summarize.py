@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from bootstrap import NESTED_GRU_SEEDS, bootstrap_metrics, load_or_create_samples, load_predictions
-from segment_lengths_sweep import CONFIGS, LENGTHS, prediction_folder
+from segment_lengths_sweep_fixed import CONFIGS, LENGTHS, prediction_folder
 
 
 ROOT = Path("plots/segment_lengths")
@@ -42,7 +42,7 @@ def collect_nearest(allow_incomplete=False):
                          for metric, key in zip(METRICS, ("spba", "responsive_recall", "nonresponsive_recall"))
                          for bound, value in zip(("2.5", "97.5"), np.percentile(metrics[key], [2.5, 97.5]))}
             rows.append({"BP": "nearest", "model": model, "configuration": (f"H{config[0]}, WD={config[1]:g}, dropout=0.2" if len(config) == 2 else f"C={config[0]:g}"),
-                         "analysis": "lopo", "rois": "motion" if model == "motion_LR" else "all_rois", "segment_length": length, "segment_stride": length,
+                         "analysis": "lopo", "rois": "motion" if model == "LR_motion_only" else "all_rois", "segment_length": length, "segment_stride": length,
                          "n_model_runs": len(frames), "n_expected_runs": len(expected),
                          "n_responsive_segments": identity.eq(0).sum(),
                          "n_nonresponsive_segments": identity.eq(1).sum(),
@@ -54,10 +54,10 @@ def collect_nearest(allow_incomplete=False):
 
 
 COLORS = {"GRU": "tab:green", "GRU_time_shuffle": "tab:blue", "GRU_time_shuffle_across_rois": "tab:cyan",
-          "LR_mean_sd": "tab:purple", "motion_LR": "tab:orange"}
+          "LR_mean_sd": "tab:purple", "LR_motion_only": "tab:orange"}
 LABELS = {"GRU": "Ordered GRU", "GRU_time_shuffle": "GRU shuffled\nROI aligned",
           "GRU_time_shuffle_across_rois": "GRU shuffled\nROI misaligned",
-          "LR_mean_sd": "LR (mean + SD)", "motion_LR": "LR (motion only)"}
+          "LR_mean_sd": "LR (mean + SD)", "LR_motion_only": "LR (motion only)"}
 GRU_MODELS = tuple(model for model in COLORS if model.startswith("GRU"))
 METRICS = {
     "segment_pooled_balanced_accuracy": "Balanced Accuracy",
@@ -191,8 +191,8 @@ def main():
     save_figures(results, path.parent)
 
 def read_sweep_results(model):
-    # look into plots/segment_lengths/BP=nearest/predictions/{model}
-    model_dir = Path(f"plots/segment_lengths/BP=nearest/predictions/{model}")
+    # look into plots/segment_lengths/BP=nearest/fixed/{model}
+    model_dir = Path(f"plots/segment_lengths/BP=nearest/fixed/{model}")
     for TR_folder in model_dir.iterdir():
         TR = TR_folder.name.split('=')[-1]
         for seed_folder in TR_folder.iterdir():

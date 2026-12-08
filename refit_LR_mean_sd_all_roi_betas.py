@@ -32,7 +32,7 @@ def main():
     for index, group in enumerate(ROI_GROUPS, 1):
         print(f"\nRefitting ROI group {index}/{len(ROI_GROUPS)}: {'+'.join(group)}", flush=True)
         subprocess.run(
-            [sys.executable, "-u", str(project / "LR.py"), "--features", "mean_sd",
+            [sys.executable, "-u", str(project / "LR_mean_std.py"), "--features", "mean_sd",
              "--rois", *group, "--save-betas"],
             cwd=project, env=environment, check=True,
         )

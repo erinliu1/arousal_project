@@ -1,4 +1,6 @@
-"""Seed-free nested LOPO shared by the ROI and motion logistic baselines."""
+"""Shared nested LOPO engine for the two logistic regression baselines:
+- LR_mean_std.py supplies ROI mean + SD features.
+- LR_motion_only.py supplies motion summary features."""
 import argparse
 from pathlib import Path
 import subprocess

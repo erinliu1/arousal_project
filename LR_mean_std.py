@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 from GRU import resolve_rois
-from deterministic_nested_lopo import add_arguments, validate_arguments
+from LR_nested_LOPO import add_arguments, validate_arguments
 
 
 def parse_args(argv=None):
@@ -73,7 +73,7 @@ def fit_model(X, y, participants, c, args):
 
 
 def nested_runner(args):
-    from deterministic_nested_lopo import NestedLOPO
+    from LR_nested_LOPO import NestedLOPO
     def loader(config):
         # Shared nearest cache is protected by the same lock as GRU workers.
         from nested_LOPO_GRU_new import load_data
@@ -93,7 +93,7 @@ def nested_runner(args):
 
 def save_nested_betas(args):
     """Recover outer-fold betas using the saved selected C, verifying original predictions."""
-    from deterministic_nested_lopo import PARTICIPANTS
+    from LR_nested_LOPO import PARTICIPANTS
     runner = nested_runner(args)
     folder = runner.root / "outer_LOPO" / runner.label
     folds = pd.read_csv(folder / "fold_results.csv")

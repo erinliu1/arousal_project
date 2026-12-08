@@ -13,14 +13,14 @@ CONFIGS = {
     "GRU_time_shuffle": (32, .01),
     "GRU_time_shuffle_across_rois": (16, .003),
     "LR_mean_sd": (.01,),
-    "motion_LR": (.01,),
+    "LR_motion_only": (.01,),
 }
 TASKS = [(model, length, seed) for model, config in CONFIGS.items() for length in LENGTHS
          for seed in (NESTED_GRU_SEEDS if len(config) == 2 else (None,))]
 
 
 def prediction_folder(model, length):
-    return ROOT / "predictions" / model / f"TR={length}"
+    return ROOT / "fixed" / model / f"TR={length}"
 
 
 def run_task(model, length, seed):
@@ -29,15 +29,15 @@ def run_task(model, length, seed):
     from all_rois import all_rois
     from GRU import ArousalDataset, get_folds, load_segments, run_fold
     from gru_config import training_args
-    from LR import extract_features
-    from motion_classifier import load_segments as load_motion, run_fold as run_lr
+    from LR_mean_std import extract_features
+    from LR_motion_only import load_segments as load_motion, run_fold as run_lr
 
     config = CONFIGS[model]
     args = training_args(argparse.Namespace(rois=all_rois, roi_label="all_rois"),
                          *(config if seed is not None else (64, .001)), seed)
     args.segment_length = args.segment_stride = length
     args.max_iter, args.fd_threshold = 5000, .25
-    X, y, metadata = (load_motion if model == "motion_LR" else load_segments)(args)
+    X, y, metadata = (load_motion if model == "LR_motion_only" else load_segments)(args)
     y = y.astype(int)
     participants = metadata.participant.to_numpy()
     if seed is None:

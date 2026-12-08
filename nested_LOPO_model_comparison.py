@@ -28,10 +28,12 @@ PAIRED_CSV = OUTPUT_DIR / "bootstrap_GRU_paired_BA_difference.csv"
 
 
 def nearest_model_folder(model, kind):
-    classifier = "LR" if model == "LR_mean_sd" else model
+    classifier = "LR" if model in ("LR_mean_sd", "motion_classifier") else model
     root = Path("plots") / classifier / "nested_LOPO,BP=nearest"
     if model == "LR_mean_sd":
         root = root / "features=mean_sd"
+    elif model == "motion_classifier":
+        root = root / "features=motion_only"
     return root / kind / ("motion" if model == "motion_classifier" else "all_rois")
 
 

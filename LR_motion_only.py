@@ -6,11 +6,11 @@ from pathlib import Path
 import numpy as np
 
 from GRU import load_segment_metadata
-from LR import fit_model
-from deterministic_nested_lopo import add_arguments, validate_arguments
+from LR_mean_std import fit_model
+from LR_nested_LOPO import add_arguments, validate_arguments
 
 RAW_DATA_DIR = Path("raw_data")
-CLASSIFIER_DIR = Path("plots/motion_classifier")
+CLASSIFIER_DIR = Path("plots/LR")
 FD_THRESHOLD = 0.25
 FEATURE_NAMES = (
     "mean_fd", "max_fd", "median_fd", "sd_fd", "fraction_fd_above_0.25",
@@ -81,8 +81,8 @@ def run_fold(X, y, participants, train_indices, test_indices, args):
 
 
 def nested_runner(args):
-    from deterministic_nested_lopo import NestedLOPO
-    root = CLASSIFIER_DIR / "nested_LOPO,BP=nearest"
+    from LR_nested_LOPO import NestedLOPO
+    root = CLASSIFIER_DIR / "nested_LOPO,BP=nearest" / "features=motion_only"
     if args.fd_threshold != FD_THRESHOLD:
         root = root / f"FD={args.fd_threshold:g}"
     return NestedLOPO(root, "motion", args, load_segments, run_fold)
