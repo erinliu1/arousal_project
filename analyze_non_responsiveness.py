@@ -1,12 +1,11 @@
 from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator, FuncFormatter
 
-SAVE_PATH = Path('plots/analyze_non_responsiveness')
+SAVE_PATH = Path('plots/button_press_analysis,nearest')
 SAVE_PATH.mkdir(parents=True, exist_ok=True)
 
 RAW_DATA = Path('raw_data')
@@ -24,7 +23,7 @@ def plot_nonresponsive_intervals_pooled(bp_TR_snap="nearest", threshold=20):
     """Pool bounded nonresponsive intervals across runs; circles only."""
     from GRU import save_nonresponsive_intervals
     suffix = ",BP=nearest" if bp_TR_snap == "nearest" else ""
-    source = Path("plots/GRU/non_responsiveness") / f"T_min={threshold}{suffix}" / "non_responsive_intervals.csv"
+    source = Path("plots/non_responsiveness") / f"T_min={threshold}{suffix}" / "non_responsive_intervals.csv"
     if not source.exists():
         save_nonresponsive_intervals(threshold, bp_TR_snap=bp_TR_snap)
     intervals = pd.read_csv(source)
@@ -63,7 +62,7 @@ def plot_nonresponsive_intervals_by_run(bp_TR_snap="nearest", threshold=20):
     from GRU import get_run_inventory, save_nonresponsive_intervals
     from matplotlib.lines import Line2D
     suffix = ",BP=nearest" if bp_TR_snap == "nearest" else ""
-    source = Path("plots/GRU/non_responsiveness") / f"T_min={threshold}{suffix}"
+    source = Path("plots/non_responsiveness") / f"T_min={threshold}{suffix}"
     filenames = ("non_responsive_intervals.csv", "non_responsive_end_intervals.csv",
                  "non_responsive_whole_runs.csv")
     if any(not (source / name).exists() for name in filenames):
@@ -210,7 +209,7 @@ def plot_pooled_bp_intervals(bp_TR_snap="nearest", output_dir=None, max_interval
     End-of-run gaps and runs without two presses are not inter-press intervals.
     Neither responsiveness nor motion filters are applied to this distribution.
     """
-    from GRU import load_bp_TRs
+    from bp_processing import load_bp_TRs
 
     destination = (Path(f"plots/button_press_analysis,{bp_TR_snap}")
                    if output_dir is None else Path(output_dir))
@@ -708,105 +707,6 @@ def plot_run_counts_vs_threshold(sensitivity_summary):
     plt.show()
     plt.close()
 
-def get_non_responsive_intervals(threshold=20):
-    """
-    Extract all forms of run-level non-responsive intervals.
-
-    Behavioral non-responsiveness is defined using the original button-presses. The first 20 TRs are then excluded from the usable fMRI domain.
-
-    Consecutive valid, unique button-press TRs define bounded candidate
-    intervals. Runs with zero button presses contribute a whole-run interval,
-    while the gap from the final press to the end of the run contributes an
-    end interval.
-
-    Only behavioral gaps meeting `threshold` whose usable post-startup
-    portion also meets `threshold` are retained.
-    """    
-    intervals = []
-    whole_runs = []
-    end_intervals = []
-
-    participant_dirs = sorted(
-        (path for path in RAW_DATA.iterdir() if path.is_dir()),
-        key=lambda path: int(path.name.split('_')[-1])
-    )
-
-    for participant_dir in participant_dirs:
-        run_dirs = sorted(
-            (path for path in participant_dir.iterdir() if path.is_dir()),
-            key=lambda path: int(''.join(filter(str.isdigit, path.name)))
-        )
-
-        for run_dir in run_dirs:
-            time_vector = np.load(run_dir / 'time_vector.npy')
-            bp_TRs = np.load(run_dir / 'bp_TRs.npy')
-
-            bp_TRs = np.unique(bp_TRs[bp_TRs < len(time_vector)])
-            
-            if len(bp_TRs) == 0: # no button presses, whole run is non-responsive
-                run_duration_TRs = len(time_vector) - 20
-                if run_duration_TRs >= threshold:
-                    whole_runs.append({
-                        'participant': participant_dir.name,
-                        'run': run_dir.name,
-                        'start_TR': 20,
-                        'end_TR': len(time_vector), # exclusive
-                        'duration_TRs': run_duration_TRs
-                    })
-                
-            if len(bp_TRs) >= 2: # at least two button presses, so there are intervals between them
-                interval_starts = bp_TRs[:-1]
-                interval_ends = bp_TRs[1:]
-                durations = np.diff(bp_TRs)
-                qualifying = durations >= threshold
-
-                for start_TR, end_TR, duration_TRs in zip(
-                    interval_starts[qualifying], 
-                    interval_ends[qualifying], 
-                    durations[qualifying]
-                ):
-                    clipped_start = max(int(start_TR), 20)
-                    clipped_end = end_TR
-                    usable_duration = clipped_end - clipped_start
-
-                    if usable_duration < threshold:
-                        continue
-
-                    intervals.append({
-                        'participant': participant_dir.name,
-                        'run': run_dir.name,
-                        'start_TR': clipped_start,
-                        'end_TR': clipped_end, # exclusive
-                        'duration_TRs': usable_duration
-                    })
-
-            if len(bp_TRs) >= 1: # end intervals from last button press to end of run
-                last_bp_TR = bp_TRs[-1]
-                behavioral_duration = len(time_vector) - last_bp_TR
-                usable_start_TR = max(last_bp_TR, 20)
-                usable_duration = len(time_vector) - usable_start_TR
-                if behavioral_duration >= threshold and usable_duration >= threshold:
-                    end_intervals.append({
-                        'participant': participant_dir.name,
-                        'run': run_dir.name,
-                        'start_TR': usable_start_TR,
-                        'end_TR': len(time_vector), # exclusive
-                        'duration_TRs': usable_duration
-                    })
-
-    columns = ['participant', 'run', 'start_TR', 'end_TR', 'duration_TRs']
-    intervals_df = pd.DataFrame(intervals, columns=columns)
-    intervals_df.to_csv(SAVE_PATH / 'non_responsive_intervals.csv', index=False)
-    
-    whole_runs_df = pd.DataFrame(whole_runs, columns=columns)
-    whole_runs_df.to_csv(SAVE_PATH / 'non_responsive_whole_runs.csv', index=False)
-
-    end_intervals_df = pd.DataFrame(end_intervals, columns=columns)
-    end_intervals_df.to_csv(SAVE_PATH / 'non_responsive_end_intervals.csv', index=False)
-
-    return intervals_df, whole_runs_df, end_intervals_df
-
-
 def get_all_participants():
     return  pd.DataFrame({
         "participant": [
@@ -829,237 +729,6 @@ def get_participant_colors():
     colors = plt.cm.tab20(np.linspace(0, 1, len(participants)))
     return dict(zip(participants, colors))
 
-def scatter_non_responsive_intervals(threshold=20):
-    """Scatter long button-press intervals for every participant and run.
-
-    Each interval at or above ``threshold`` is treated as a non-responsive
-    interval and plotted at its run's x position. The x-axis is built from all
-    run directories so runs without qualifying intervals retain empty slots.
-    """
-    non_responsive_df, whole_runs_df, end_intervals_df = get_non_responsive_intervals(threshold=threshold)
-
-    # Inventory runs independently of qualifying intervals so empty runs are
-    # represented by an x-axis position with no marker.
-    run_rows = []
-    for participant_dir in RAW_DATA.iterdir():
-        if not participant_dir.is_dir():
-            continue
-        for run_dir in participant_dir.iterdir():
-            if not run_dir.is_dir():
-                continue
-            run_rows.append({
-                'participant': participant_dir.name,
-                'run': run_dir.name
-            })
-
-    run_inventory = pd.DataFrame(run_rows)
-    if run_inventory.empty:
-        print('No participant runs to plot.')
-        return
-
-    run_inventory['participant_num'] = (
-        run_inventory['participant'].str.split('_').str[-1].astype(int)
-    )
-    run_inventory['run_num'] = (
-        run_inventory['run'].str.extract(r'(\d+)')[0].astype(int)
-    )
-    run_inventory = run_inventory.sort_values(
-        ['participant_num', 'run_num']
-    ).reset_index(drop=True)
-
-    participants = get_all_participants()['participant'].unique()
-    participant_colors = get_participant_colors()
-
-    fig, ax = plt.subplots(figsize=(27, 9))
-
-    x = 0
-    participant_centers = []
-    participant_labels = []
-
-    for participant_idx, (participant, participant_df) in enumerate(
-        run_inventory.groupby('participant', sort=False)
-    ):
-        participant_xs = []
-        color = participant_colors[participant]
-
-        for run_idx, (_, run_row) in enumerate(participant_df.iterrows()):
-            run_intervals = non_responsive_df[
-                (non_responsive_df['participant'] == participant) &
-                (non_responsive_df['run'] == run_row['run'])
-            ]
-            run_whole_runs = whole_runs_df[
-                (whole_runs_df['participant'] == participant) &
-                (whole_runs_df['run'] == run_row['run'])
-            ]
-            run_end_intervals = end_intervals_df[
-                (end_intervals_df['participant'] == participant) &
-                (end_intervals_df['run'] == run_row['run'])
-            ]
-
-            if not run_intervals.empty:
-                ax.scatter(
-                    np.full(len(run_intervals), x),
-                    run_intervals['duration_TRs'],
-                    alpha=0.7,
-                    s=180,
-                    color=color
-                )
-
-            if not run_whole_runs.empty:
-                ax.scatter(
-                    np.full(len(run_whole_runs), x),
-                    run_whole_runs['duration_TRs'],
-                    marker='*',
-                    alpha=0.7,
-                    s=220,
-                    color=color,
-                    linewidths=2
-                )
-
-            if not run_end_intervals.empty:
-                ax.scatter(
-                    np.full(len(run_end_intervals), x),
-                    run_end_intervals['duration_TRs'],
-                    marker='x',
-                    alpha=0.7,
-                    s=180,
-                    color=color,
-                    linewidths=2
-                )
-
-            participant_xs.append(x)
-            if run_idx < len(participant_df) - 1:
-                ax.axvline(x + 0.5, color='lightgray', linewidth=2)
-            x += 1
-
-        participant_centers.append(np.mean(participant_xs))
-        participant_labels.append(
-            participant_df['participant_num'].iloc[0]
-        )
-
-        if participant_idx < len(participants) - 1:
-            ax.axvline(x - 0.5, color='gray', linewidth=3, alpha=0.6)
-
-    ax.set_xticks(participant_centers)
-    ax.set_xticklabels(participant_labels, fontsize=22)
-
-    ax.tick_params(axis='x', width=2, length=8)
-    ax.tick_params(axis='y', which='both', length=0, labelsize=22)
-
-    ax.set_xlabel('Participant', fontsize=32, labelpad=15)
-    ax.set_ylabel('Non-responsive Interval Duration (TRs)', fontsize=30, labelpad=15)
-    ax.set_title(
-        'Non-responsive Interval Durations by Participant and Run',
-        fontsize=34,
-        fontweight='bold'
-    )
-
-    ax.spines['left'].set_linewidth(2)
-    ax.spines['bottom'].set_linewidth(2)
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
-
-    plt.tight_layout()
-    plt.savefig(SAVE_PATH / f'non_responsive_intervals.png', dpi=300, bbox_inches='tight')
-    plt.close()
-
-def plot_non_responsive_interval_counts(threshold=20):
-    non_responsive_df, _, _ = get_non_responsive_intervals(threshold=threshold)
-    all_participants = get_all_participants()
-    participant_colors = get_participant_colors()
-    participants = get_all_participants()['participant'].unique()
-
-    observed_counts = (
-        non_responsive_df
-        .groupby("participant")
-        .size()
-        .reset_index(name="n_events")
-    )
-    participant_counts = (
-        all_participants
-        .merge(observed_counts, on="participant", how="left")
-        .fillna({"n_events": 0})
-    )
-    participant_counts["n_events"] = participant_counts["n_events"].astype(int)
-
-    participant_counts = participant_counts.sort_values("n_events", ascending=False).copy()
-    participant_counts['participant_num'] = participant_counts['participant'].str.split('_').str[-1].astype(int)
-
-    fig, ax = plt.subplots(figsize=(8, 4))
-    bar_colors = [participant_colors[p] for p in participant_counts["participant"]]
-
-    bars = ax.bar(participant_counts["participant_num"].astype(str), participant_counts["n_events"] , color=bar_colors)
-
-    for bar in bars:
-        height = bar.get_height()
-
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            height,
-            f"{int(height)}",
-            ha="center",
-            va="bottom",
-        )
-
-    ax.set_xlabel("Participant")
-    ax.set_ylabel(f"Number of BP intervals ≥ {threshold} TRs")
-    ax.set_title(f"Non-responsive BP intervals per participant ≥ {threshold}-TR threshold")
-
-    ax.tick_params(axis="x")
-
-    plt.tight_layout()
-    plt.savefig(SAVE_PATH / f"non_responsive_intervals_per_participant.png", dpi=300)
-    plt.show()
-    plt.close()
-
-def print_non_responsive_summary(threshold=20):
-    non_responsive_df, whole_runs_df, end_intervals_df = get_non_responsive_intervals(threshold=threshold)
-
-    total_intervals = len(non_responsive_df)
-    total_whole_runs = len(whole_runs_df)
-    total_end_intervals = len(end_intervals_df)
-
-    print(f"Total non-responsive intervals ≥ {threshold} TRs: {total_intervals}")
-    print(f"Total whole-run non-responsive intervals ≥ {threshold} TRs: {total_whole_runs}")
-    print(f"Total end non-responsive intervals ≥ {threshold} TRs: {total_end_intervals}")
-
-if __name__ == '__main__' and not any(flag in sys.argv for flag in ('--plot-bp-intervals', '--plot-hazard-persistence', '--plot-nonresponsive-pooled', '--plot-nonresponsive-by-run')):
-    scatter_non_responsive_intervals(threshold=20)
-    plot_non_responsive_interval_counts(threshold=20)
-    print_non_responsive_summary(threshold=20)
-    pass
-    # button_press_intervals_df = pd.read_csv(Path('plots/analyze_button_presses') / 'bp_intervals.csv')
-    # participant_run_bp_intervals = get_participant_run_bp_intervals(button_press_intervals_df)
-    # participant_bp_intervals = get_participant_bp_intervals(button_press_intervals_df)
-    
-    # plot_interval_frequency_distribution(participant_bp_intervals, max_interval=15)
-    # summarize_hazards(participant_bp_intervals, max_interval=50, min_at_risk=20)
-    # plot_participant_contributions(participant_bp_intervals, max_interval=50, min_at_risk=20)
-    # plot_hazard(participant_bp_intervals, participant='AAN_01', max_interval=50)
-    # plot_hazard(participant_bp_intervals, participant='AAN_03', max_interval=50)
-    # plot_hazard(participant_bp_intervals, participant='AAN_20', max_interval=50)
-    # plot_hazard(participant_bp_intervals, participant='AAN_12', max_interval=50)
-
-    # plot_all_participant_hazards(participant_bp_intervals, max_interval=50, min_at_risk=20)
-
-    # plot_hazard_summary(participant_bp_intervals, max_interval=50, min_at_risk=20)
-    # plot_participant_contributions(participant_bp_intervals, max_interval=50, min_at_risk=20)
-    
-    # plot_persistence_summary(participant_bp_intervals, plot_future_TRs=[5, 10], min_at_risk=20)
-    # get_participant_balanced_persistence_summary(participant_bp_intervals, future_TRs=5, min_at_risk=20)
-    # get_participant_balanced_persistence_summary(participant_bp_intervals, future_TRs=10, min_at_risk=20)
-
-    # sensitivity_summary = get_threshold_sensitivity_summary(participant_run_bp_intervals, thresholds=[15, 20, 25, 30])
-
-    # get_participant_threshold_counts(participant_run_bp_intervals, thresholds=[15, 20, 25, 30])
-    # get_run_threshold_counts(participant_run_bp_intervals, thresholds=[15, 20, 25, 30])
-    # get_run_threshold_fractions(participant_run_bp_intervals, thresholds=[15, 20, 25, 30])
-
-    # plot_total_events_vs_threshold(sensitivity_summary)
-    # plot_participant_counts_vs_threshold(sensitivity_summary)
-    # plot_run_counts_vs_threshold(sensitivity_summary)
-
-
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Participant-pooled button-press interval plots")
@@ -1067,9 +736,13 @@ if __name__ == "__main__":
     parser.add_argument("--plot-hazard-persistence", action="store_true")
     parser.add_argument("--plot-nonresponsive-by-run", action="store_true")
     parser.add_argument("--plot-nonresponsive-pooled", action="store_true")
-    parser.add_argument("--bp_TR_snap", choices=("nearest", "preceding"), default="preceding")
+    parser.add_argument("--bp_TR_snap", choices=("nearest",), default="nearest")
+    parser.add_argument("--threshold-sensitivity", action="store_true")
     parser.add_argument("--max-interval", type=int, default=20)
     args = parser.parse_args()
+    if not any([args.plot_bp_intervals, args.plot_hazard_persistence, args.plot_nonresponsive_by_run,
+                args.plot_nonresponsive_pooled, args.threshold_sensitivity]):
+        args.plot_nonresponsive_by_run = args.plot_nonresponsive_pooled = True
     if args.plot_bp_intervals:
         if args.max_interval < 1:
             parser.error("--max-interval must be positive")
@@ -1083,3 +756,16 @@ if __name__ == "__main__":
 
     if args.plot_nonresponsive_pooled:
         plot_nonresponsive_intervals_pooled(args.bp_TR_snap)
+
+    if args.threshold_sensitivity:
+        source = SAVE_PATH / "bp_intervals.csv"
+        if not source.exists():
+            plot_pooled_bp_intervals()
+        grouped = get_participant_run_bp_intervals(pd.read_csv(source))
+        summary = get_threshold_sensitivity_summary(grouped)
+        get_participant_threshold_counts(grouped)
+        get_run_threshold_counts(grouped)
+        get_run_threshold_fractions(grouped)
+        plot_total_events_vs_threshold(summary)
+        plot_participant_counts_vs_threshold(summary)
+        plot_run_counts_vs_threshold(summary)

@@ -16,31 +16,14 @@ def format_rate(value):
     return f"{value:.0e}".replace("e-0", "e-").replace("e+0", "e+")
 
 
-def return_config_folder(rois="all_rois", W=30, S=1, N_min=8, G_max=4, T_min=20,
-                         TR=10, SW=10, trim=False, model="GRU", pool="final", hidden=64,
-                         drop=0.2, epochs=30, batch=32, LR=1e-3, WD=1e-2,
-                         analysis="lopo", balance="participant", innerCV=0, C=0.01, FD=0.25, BP="preceding"):
-    """Return the results folder matching a training configuration."""
-    trim_suffix = (",trim" if trim else "") + (",BP=nearest" if BP == "nearest" else "")
-    segment = f"R(W={W},S={S},N_min={N_min},G_max={G_max}):NR(T_min={T_min}):Segment(TR={TR},SW={SW}{trim_suffix})"
-    analysis_dir = analysis.upper()
-    if model in ("GRU", "GRU_time_shuffle"):
-        model_dir = (f"model=GRU,pool={pool},hidden={hidden},drop={drop},epochs={epochs},"
-                     f"batch={batch},LR={format_rate(LR)},WD={format_rate(WD)}")
-        if innerCV > 0:
-            analysis_dir += f",innerCV={innerCV}"
-        if balance == "class":
-            analysis_dir += ",balance=class"
-        return PROJECT_DIR / "plots" / model / "segments" / segment / rois / model_dir / analysis_dir
-    if model == "MLP":
-        model_dir = (f"model=MLP,hidden={hidden},drop={drop:g},epochs={epochs},batch={batch},"
-                     f"LR={LR:g},WD={WD:g}")
-        return PROJECT_DIR / "plots" / "MLP" / segment / rois / model_dir / analysis_dir
-    if model == "LR":
-        return PROJECT_DIR / "plots" / "LR" / segment / rois / analysis_dir / f"C={C:g}"
-    if model == "motion_LR":
-        return PROJECT_DIR / "plots" / "motion_classifier" / segment / f"FD={FD:g}" / f"model=LR,C={C:g}" / analysis_dir
-    raise ValueError(f"Unsupported model: {model}")
+def return_config_folder(model="GRU", TR=40, hidden=64, WD=1e-2):
+    """Locate one nearest-TR all-ROI fixed LOPO configuration."""
+    if model not in ("GRU", "GRU_time_shuffle"):
+        raise ValueError(f"Unsupported segment-length model: {model}")
+    segment = f"R(W=30,S=1,N_min=8,G_max=4):NR(T_min=20):Segment(TR={TR},SW={TR},BP=nearest)"
+    configuration = f"model=GRU,pool=final,hidden={hidden},drop=0.2,epochs=30,batch=32,LR=1e-3,WD={format_rate(WD)}"
+    result_dir = "fixed_LOPO" if model == "GRU" else "segments"
+    return PROJECT_DIR / "plots" / model / result_dir / segment / "all_rois" / configuration / "LOPO"
 
 
 def load_predictions(config_folder, analysis):
@@ -124,7 +107,7 @@ def bootstrap_output_path(config_folder, prediction_paths):
 
 
 def load_or_create_samples(participants, n_bootstrap, bootstrap_seed):
-    sample_dir = PROJECT_DIR / "plots" / "GRU" / "bootstrap_samples"
+    sample_dir = PROJECT_DIR / "plots" / "bootstrap_samples"
     sample_dir.mkdir(parents=True, exist_ok=True)
     sample_path = sample_dir / f"participant_samples_B={n_bootstrap},seed={bootstrap_seed}.csv"
     if sample_path.exists():
@@ -170,18 +153,6 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument("results_path", nargs="?", type=Path,
                         help="Results directory containing SEED=*/lopo_predictions.csv; relative to the current directory")
-    specs = {
-        "rois": (str, "all_rois"), "W": (int, 30), "S": (int, 1), "N_min": (int, 8),
-        "G_max": (int, 4), "T_min": (int, 20), "TR": (int, 10), "SW": (int, 10),
-        "model": (str, "GRU"), "pool": (str, "final"), "hidden": (int, 64),
-        "drop": (float, 0.2), "epochs": (int, 30), "batch": (int, 32),
-        "LR": (float, 1e-3), "WD": (float, 1e-2), "analysis": (str, "lopo"),
-        "balance": (str, "participant"), "innerCV": (int, 0),
-        "C": (float, 0.01), "FD": (float, 0.25),
-    }
-    for name, (kind, default) in specs.items():
-        parser.add_argument(f"--{name}", type=kind, default=default)
-    parser.add_argument("--trim", action="store_true")
     parser.add_argument("--predictions-folder", type=Path,
                         help="Folder containing prediction CSVs; overrides the model configuration path")
     parser.add_argument("--n-bootstrap", type=int, default=B)
@@ -191,6 +162,8 @@ def parse_args(argv=None):
         if args.predictions_folder is not None:
             parser.error("Use either results_path or --predictions-folder, not both")
         args.predictions_folder = args.results_path
+    if args.predictions_folder is None:
+        parser.error("Specify a predictions folder.")
     if args.n_bootstrap < 1:
         parser.error("--n-bootstrap must be at least 1")
     return args
@@ -198,12 +171,8 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    config_names = ["rois", "W", "S", "N_min", "G_max", "T_min", "TR", "SW", "trim", "model",
-                    "pool", "hidden", "drop", "epochs", "batch", "LR", "WD", "analysis", "balance",
-                    "innerCV", "C", "FD"]
-    config_folder = args.predictions_folder or return_config_folder(
-        **{name: getattr(args, name) for name in config_names})
-    predictions, participants, paths = load_predictions(config_folder, args.analysis)
+    config_folder = args.predictions_folder
+    predictions, participants, paths = load_predictions(config_folder, "lopo")
     samples, sample_path = load_or_create_samples(participants, args.n_bootstrap, args.bootstrap_seed)
     metrics = bootstrap_metrics(predictions, participants, samples)
     intervals = {name: np.percentile(values, [2.5, 97.5]) for name, values in metrics.items()}

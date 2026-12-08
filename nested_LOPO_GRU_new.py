@@ -8,14 +8,13 @@ final pooling and participant-first/class-second training balance.
 import argparse
 from functools import lru_cache
 from pathlib import Path
-import fcntl
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 
-from GRU import ArousalDataset, get_segment_dir, load_segments, resolve_rois, run_fold
-from nested_LOPO_GRU_old import SEEDS, scientific, training_args, fold_metrics
+from GRU import ArousalDataset, load_segments, resolve_rois, run_fold
+from gru_config import SEEDS, scientific, training_args, fold_metrics
 from all_rois import all_rois
 
 ROOT = Path("plots/GRU/nested_LOPO,BP=nearest")
@@ -50,13 +49,9 @@ def model_args(roi, wd, seed, hidden_size=64):
 
 @lru_cache(maxsize=1)
 def load_data():
-    """Load all ROI columns once per process; serialize first-time cache builds."""
+    """Load all ROI columns once per process."""
     args = model_args("all_rois", WEIGHT_DECAYS[0], SEEDS[0])
-    segment_dir = get_segment_dir(args)
-    # Different array tasks may start simultaneously with an absent segment cache.
-    with (segment_dir / ".nested_inner_cache.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        X, y, metadata = load_segments(args)
+    X, y, metadata = load_segments(args)
     y = np.asarray(y, dtype=int)
     metadata = metadata.reset_index(drop=True)
     if len(X) != len(y) or len(y) != len(metadata):
@@ -515,6 +510,7 @@ def visualize_results():
 
     root.mkdir(parents=True, exist_ok=True)
     output = root / "nested_lopo_roi_comparison.png"
+    output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {output}", flush=True)

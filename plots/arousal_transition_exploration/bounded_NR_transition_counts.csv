@@ -1,0 +1,6 @@
+transition,n_intervals
+NR_to_NR,172
+NR_to_R,58
+NR_to_unlabeled_to_NR,328
+NR_to_unlabeled_to_R,44
+NR_to_unlabeled_to_run_end,9

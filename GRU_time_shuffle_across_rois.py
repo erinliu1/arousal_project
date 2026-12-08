@@ -11,7 +11,6 @@ permutation banks; training also creates a missing bank automatically.
     python GRU_time_shuffle_across_rois.py --summarize
 """
 import argparse
-import json
 import fcntl
 from pathlib import Path
 
@@ -20,12 +19,12 @@ import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 from GRU import ArousalDataset, run_fold, get_segment_dir_name
 from all_rois import all_rois
-from nested_LOPO_GRU_old import SEEDS, scientific, fold_metrics, training_args as gru_training_args
+from gru_config import SEEDS, scientific, fold_metrics, training_args as gru_training_args
 from nested_LOPO_GRU_new import load_data as load_nearest_data, PARTICIPANTS
+from segment_permutations import IDENTITY_COLUMNS
 
 ROOT = Path("plots/GRU_time_shuffle_across_rois/nested_LOPO,BP=nearest")
-OUTPUT_DIR = ROOT / "segments"
-IDENTITY_COLUMNS = ["participant", "run", "label", "segment_start_TR", "segment_end_TR_exclusive"]
+OUTPUT_DIR = ROOT / "segments_permutations"
 HIDDEN_SIZES = (16,32,64)
 WEIGHT_DECAYS = (.01,.003,.001)
 COLUMNS = ["outer_held_out_participant", "roi", "hidden", "WD", "seed",
@@ -55,7 +54,7 @@ def parse_args():
 
 def nearest_metadata():
     args=gru_training_args(argparse.Namespace(rois=list(all_rois),roi_label="all_rois",bp_TR_snap="nearest"),64,.001,42)
-    path=Path("plots/GRU/segments") / get_segment_dir_name(args) / "all_segment_metadata.csv"
+    path=Path("plots/segments_metadata") / get_segment_dir_name(args) / "all_segment_metadata.csv"
     metadata=pd.read_csv(path).reset_index(drop=True)
     if not (metadata.segment_end_TR_exclusive-metadata.segment_start_TR).eq(40).all():
         raise ValueError("Expected 40-TR nearest segments")

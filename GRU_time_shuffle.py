@@ -10,13 +10,13 @@ import pandas as pd
 
 from sklearn.metrics import balanced_accuracy_score
 from GRU import ArousalDataset, run_fold, get_segment_dir_name
-from nested_LOPO_GRU_old import SEEDS, scientific, fold_metrics, training_args as gru_training_args
+from gru_config import SEEDS, scientific, fold_metrics, training_args as gru_training_args
 from nested_LOPO_GRU_new import load_data as load_nearest_data, PARTICIPANTS
+from segment_permutations import read_permutations, write_permutations
 
 
 ROOT = Path("plots/GRU_time_shuffle/nested_LOPO,BP=nearest")
-OUTPUT_DIR = ROOT / "segments"
-IDENTITY_COLUMNS = ["participant", "run", "label", "segment_start_TR", "segment_end_TR_exclusive"]
+OUTPUT_DIR = ROOT / "segments_permutations"
 HIDDEN_SIZES = (16, 32, 64)
 WEIGHT_DECAYS = (1e-2, 3e-3, 1e-3)
 COLUMNS = ["outer_held_out_participant", "roi", "hidden", "WD", "seed",
@@ -25,7 +25,7 @@ COLUMNS = ["outer_held_out_participant", "roi", "hidden", "WD", "seed",
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run_fixed", action="store_true", help="Fixed HD32/WD0.01 segment sweep on the original preceding cohort")
+    parser.add_argument("--run_fixed", action="store_true", help="Fixed HD32/WD0.01 segment sweep on the nearest-TR cohort")
     parser.add_argument("--segment-length", type=int, choices=(10,20,30,40,50,60), default=40)
     parser.add_argument("--summarize", action="store_true", help="Summarize all ten outer-evaluation seeds and bootstrap participants")
     parser.add_argument("--get_best_starting_config", action="store_true")
@@ -51,14 +51,14 @@ def parse_args():
 
 
 def run_fixed_segment_sweep(seed, segment_length):
-    """Fixed all-ROI outer LOPO on the existing preceding segment-length cohort."""
+    """Fixed all-ROI outer LOPO on the nearest-TR cohort."""
     from all_rois import all_rois
     from GRU import load_segments
     from bootstrap import return_config_folder
     if seed not in SEEDS or segment_length not in (10,20,30,40,50,60):
         raise ValueError("Use a canonical seed and sweep segment length")
     args = gru_training_args(argparse.Namespace(rois=list(all_rois), roi_label="all_rois",
-                                               bp_TR_snap="preceding"),32,.01,seed)
+                                               bp_TR_snap="nearest"),32,.01,seed)
     args.segment_length = args.segment_stride = segment_length
     X,y,metadata = load_segments(args)
     metadata = metadata.reset_index(drop=True)
@@ -67,7 +67,7 @@ def run_fixed_segment_sweep(seed, segment_length):
     if (X.shape != (len(metadata),segment_length,42) or len(y) != len(metadata)
             or set(participants) != set(PARTICIPANTS)
             or not np.array_equal(y,metadata.label.map({"responsive":0,"non-responsive":1}))):
-        raise ValueError("Expected aligned original-cohort segment arrays")
+        raise ValueError("Expected aligned nearest-cohort segment arrays")
     permutations = np.argsort(np.random.default_rng(seed).random((len(X),segment_length)),axis=1)
     dataset = ArousalDataset(np.take_along_axis(X,permutations[:,:,None],axis=1),y)
     frames,folds = [],[]
@@ -91,8 +91,7 @@ def run_fixed_segment_sweep(seed, segment_length):
     predictions=pd.concat(frames).sort_values("segment_index").reset_index(drop=True)
     if predictions.segment_index.tolist()!=list(range(len(y))):
         raise ValueError("Outer prediction coverage mismatch")
-    output=return_config_folder(model="GRU_time_shuffle",TR=segment_length,SW=segment_length,
-                               hidden=32,WD=.01,epochs=30)/f"SEED={seed}"
+    output=return_config_folder(model="GRU_time_shuffle", TR=segment_length, hidden=32)/f"SEED={seed}"
     output.mkdir(parents=True,exist_ok=True)
     settings={**vars(args),"model":"GRU_time_shuffle","shuffle_seed":seed,
               "shuffle":"independent per segment; shared across ROI columns; fixed across folds"}
@@ -108,47 +107,19 @@ def generate(seed):
     from all_rois import all_rois
     args = gru_training_args(argparse.Namespace(rois=list(all_rois), roi_label="all_rois",
                                                bp_TR_snap="nearest"), 64, .001, seed)
-    metadata_path = Path("plots/GRU/segments") / get_segment_dir_name(args) / "all_segment_metadata.csv"
+    metadata_path = Path("plots/segments_metadata") / get_segment_dir_name(args) / "all_segment_metadata.csv"
     metadata = pd.read_csv(metadata_path).reset_index(drop=True)
     if not (metadata.segment_end_TR_exclusive - metadata.segment_start_TR).eq(40).all():
         raise ValueError("Expected only 40-TR nearest-snapped segments")
-    participants = metadata["participant"].astype(str)
-    unique_participants = np.unique(participants)
-    folds = {participant: fold for fold, participant in enumerate(unique_participants, start=1)}
-    rng = np.random.default_rng(seed)
-    permutations = np.argsort(rng.random((len(metadata), 40)), axis=1)
-    output = pd.DataFrame({
-        "segment_index": metadata.index.to_numpy(),
-        "fold": participants.map(folds).to_numpy(),
-        "participant": metadata["participant"].to_numpy(),
-        "run": metadata["run"].to_numpy(),
-        "permuted_TR_indices": [json.dumps(row.tolist()) for row in permutations],
-    })
-    for column in IDENTITY_COLUMNS:
-        output[column] = metadata[column].to_numpy()
-    output["BP"] = "nearest"
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    permutations = np.argsort(np.random.default_rng(seed).random((len(metadata), 40)), axis=1)
     path = OUTPUT_DIR / f"seed={seed}.csv"
-    output.to_csv(path, index=False)
-    print(f"Saved {len(output)} segment permutations to {path}.")
+    write_permutations(path, metadata, permutations)
+    print(f"Saved {len(metadata)} segment permutations to {path}.")
 
 
 def shuffle_segments(X, seed, metadata):
-    """Apply saved nearest-cohort permutations after checking segment identities."""
     path = OUTPUT_DIR / f"seed={seed}.csv"
-    saved = pd.read_csv(path)
-    if saved.segment_index.duplicated().any() or set(saved.segment_index) != set(range(len(X))):
-        raise ValueError(f"Saved permutation indices must cover the nearest cohort exactly: {path}")
-    saved = saved.set_index("segment_index").loc[np.arange(len(X))]
-    if not saved[IDENTITY_COLUMNS].reset_index(drop=True).equals(metadata[IDENTITY_COLUMNS].reset_index(drop=True)):
-        raise ValueError(f"Saved permutations do not match nearest segment identities: {path}")
-    if not saved.BP.eq("nearest").all():
-        raise ValueError(f"Expected nearest-snapped permutations: {path}")
-    permutations = np.asarray([json.loads(value) for value in saved.permuted_TR_indices])
-    if (permutations.shape != (len(X), X.shape[1])
-            or not np.issubdtype(permutations.dtype, np.integer)
-            or not np.all(np.sort(permutations, axis=1) == np.arange(X.shape[1]))):
-        raise ValueError(f"Invalid saved time permutations: {path}")
+    permutations = read_permutations(path, metadata, X.shape[1])
     return np.take_along_axis(X, permutations[:, :, None], axis=1)
 
 

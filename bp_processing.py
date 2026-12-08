@@ -1,6 +1,7 @@
 from scipy.io import loadmat
 import numpy as np
 import os
+from pathlib import Path
 import re
 
 nicks_dir = '/orcd/data/ldlewis/001/om/erinliu/Arousal_Project/nicks_data'
@@ -134,22 +135,23 @@ def load_bps(participant, run, data_dir=nicks_dir):
         bps = load_bps_mat(participant, run, data_dir=data_dir)
     return bps
 
-def load_nearest_preceding_TR(list_of_timestamps, TR=0.98):
-    """
-    Return a list of TR indices corresponding to the nearest TR timestamp preceding each timestamp in the input list.
-    """
-    TRs = np.floor(list_of_timestamps / TR).astype(int)
-    return TRs
+def load_bp_TRs(run_dir, bp_TR_snap="nearest"):
+    """Round press times to the nearest 0.98-s TR, with ties rounding forward."""
+    if bp_TR_snap != "nearest":
+        raise ValueError(f"Unknown button-press snapping mode: {bp_TR_snap}")
+    presses = np.asarray(np.load(Path(run_dir) / "bps.npy"), dtype=float)
+    if not np.isfinite(presses).all():
+        raise ValueError(f"Nonfinite button-press times in {run_dir}")
+    return np.floor(presses / 0.98 + 0.5).astype(int)
+
 
 def main(nicks_dir=nicks_dir, my_dir=my_dir):
     for participant in sorted(os.listdir(nicks_dir)):
         for run in sorted(os.listdir(os.path.join(nicks_dir, participant))):
             bps = load_bps(participant, run, data_dir=nicks_dir)
-            bp_TRs = load_nearest_preceding_TR(bps)
             save_dir = os.path.join(my_dir, participant, run)
             os.makedirs(save_dir, exist_ok=True)
             np.save(os.path.join(save_dir, 'bps.npy'), bps)
-            np.save(os.path.join(save_dir, 'bp_TRs.npy'), bp_TRs)
             print(f'Processed {participant} {run}')
 
 # if __name__ == '__main__':

@@ -14,10 +14,10 @@ EXAMPLES=(('NR_to_NR','AAN_07','run01',2594),('NR_to_NR','AAN_09','run03',1925),
 
 
 def main():
-    root=Path('plots/GRU/non_responsiveness/T_min=20,BP=nearest')
+    root=Path('plots/non_responsiveness/T_min=20,BP=nearest')
     nr=pd.concat([pd.read_csv(root/name) for name in
         ('non_responsive_intervals.csv','non_responsive_end_intervals.csv','non_responsive_whole_runs.csv')])
-    r=pd.read_csv('plots/GRU/responsiveness/W=30,S=1,N_min=8,G_max=4,BP=nearest/responsive_intervals.csv')
+    r=pd.read_csv('plots/responsiveness/W=30,S=1,N_min=8,G_max=4,BP=nearest/responsive_intervals.csv')
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
     for category,participant,run,start in EXAMPLES:
         n=nr.loc[nr.participant.eq(participant)&nr.run.eq(run)].sort_values('start_TR')

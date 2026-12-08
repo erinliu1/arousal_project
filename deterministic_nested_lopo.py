@@ -19,7 +19,6 @@ def add_arguments(parser):
     parser.add_argument("--get_best_starting_config", action="store_true")
     parser.add_argument("--eval", action="store_true")
     parser.add_argument("--c-grid", nargs="+", type=float, default=DEFAULT_C_GRID)
-    parser.add_argument("--summarize-legacy", action="store_true")
 
 
 def validate_arguments(parser, args):
@@ -47,12 +46,11 @@ class NestedLOPO:
         self.settings = dict(roi=label, BP="nearest", features=getattr(args, "features", "fd_summaries"),
                              fd_threshold=getattr(args, "fd_threshold", None), max_iter=args.max_iter,
                              c_grid=list(args.c_grid))
-        # Build canonical arguments independently of legacy CLI defaults.
         self.data_args = argparse.Namespace(**{**vars(args),
             "bp_TR_snap": "nearest", "segment_length": 40, "segment_stride": 40,
             "responsive_window_size": 30, "responsive_window_stride": 1,
             "responsive_min_bp_trs": 8, "responsive_max_bp_gap": 4,
-            "trim_responsive_intervals": False, "nonresponsive_min_gap": 20,
+            "nonresponsive_min_gap": 20,
             "rebuild_segment_arrays": False})
 
     def data(self):

@@ -15,7 +15,7 @@ import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 
 from GRU import ArousalDataset, resolve_rois, run_fold
-from nested_LOPO_GRU_old import scientific, training_args
+from gru_config import scientific, training_args
 from nested_LOPO_GRU_new import load_data, SEEDS, PARTICIPANTS, WEIGHT_DECAYS
 
 SOURCE = Path("plots/GRU/nested_LOPO,BP=nearest")
@@ -57,6 +57,7 @@ def selected_wd(outer):
         raise ValueError(f"Unknown outer participant: {outer}")
     path = SOURCE / "inner_LOPO" / outer / "best_configurations.csv"
     ranking = pd.read_csv(path)
+    ranking = ranking.loc[ranking.roi.eq(BASE) & ranking.hidden.eq(64)]
     if ranking.empty:
         raise ValueError(f"Empty initial ranking: {path}")
     top = ranking.iloc[0]

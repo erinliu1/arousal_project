@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-RAW_DATA = Path('/orcd/data/ldlewis/001/om/erinliu/Arousal_Project/raw_data')
+RAW_DATA = Path('raw_data')
 SAVE_PATH = Path('plots/analyze_scan_lengths')
 SAVE_PATH.mkdir(parents=True, exist_ok=True)
 
@@ -122,16 +122,4 @@ def plot_scan_lengths(scan_lengths_df):
     plt.savefig(SAVE_PATH / 'scan_lengths.png', dpi=300, bbox_inches='tight')
 
 if __name__ == '__main__':
-    # which participant-runs where EEG length is less than fMRI length?
-    # scan_lengths_df = get_scan_lengths()
-    # print(scan_lengths_df[scan_lengths_df['eeg_length'] >= scan_lengths_df['fMRI_length']])
-    
-    # which participant-runs are missing any of the three lengths?
-    # length_cols = ['fMRI_length', 'bps_length', 'eeg_length']
-    # n_complete = scan_lengths_df[length_cols].notna().all(axis=1).sum()
-    # n_missing = scan_lengths_df[length_cols].isna().any(axis=1).sum()
-    # print(f"Runs with all 3: {n_complete}")
-    # print(f"Runs missing at least one: {n_missing}")
-    # print(f"Total runs: {len(scan_lengths_df)}")
-
-    # plot_scan_lengths(scan_lengths_df)
+    plot_scan_lengths(get_scan_lengths())

@@ -2,7 +2,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 from framewise_displacement import framewise_displacement, get_motion_TRs
-from all_rois import all_rois, aan_rois, cortical_rois, motor_regions, thalamic_rois
+from all_rois import all_rois, aan_rois, cortical_rois, thalamic_rois
 from roi_processing import filepath_lookup, load_txt_boi, roi_dict_lookup, roi_filepath
 
 """
@@ -139,12 +139,11 @@ def save_mean_zbold(participant, run, my_dir=RAW_DATA_DIR):
         roi: np.load(os.path.join(run_dir, 'z_scored', f'{roi}.npy'))
         for roi in all_rois
     }
-    cortical_nonmotor_rois = [roi for roi in cortical_rois if roi not in motor_regions]
     roi_groups = {
         'mean_zBOLD.npy': all_rois,
         'mean_zAAN.npy': aan_rois,
         'mean_zThal.npy': thalamic_rois,
-        'mean_zCort.npy': cortical_nonmotor_rois,
+        'mean_zCort.npy': cortical_rois,
     }
     for filename, rois in roi_groups.items():
         mean_zbold = np.mean(np.stack([zscored_by_roi[roi] for roi in rois]), axis=0)
@@ -162,4 +161,3 @@ def save_all_mean_zbold(my_dir=RAW_DATA_DIR):
 
 if __name__ == "__main__":
     save_all_mean_zbold()
-    

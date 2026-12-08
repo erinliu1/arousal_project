@@ -13,11 +13,12 @@ EXAMPLES=(('AAN_03','run01',788),('AAN_05','run02',2238))
 
 
 def main():
-    transitions=pd.read_csv(OUTPUT_DIR/'NR_to_unlabeled_to_R_intervals.csv')
-    root=Path('plots/GRU/non_responsiveness/T_min=20,BP=nearest')
+    transitions=pd.read_csv(OUTPUT_DIR/'all_bounded_NR_transitions.csv')
+    transitions=transitions.loc[transitions.transition.eq('NR_to_unlabeled_to_R')]
+    root=Path('plots/non_responsiveness/T_min=20,BP=nearest')
     nr=pd.concat([pd.read_csv(root/name) for name in
         ('non_responsive_intervals.csv','non_responsive_end_intervals.csv','non_responsive_whole_runs.csv')])
-    r=pd.read_csv('plots/GRU/responsiveness/W=30,S=1,N_min=8,G_max=4,BP=nearest/responsive_intervals.csv')
+    r=pd.read_csv('plots/responsiveness/W=30,S=1,N_min=8,G_max=4,BP=nearest/responsive_intervals.csv')
     for participant,run,start in EXAMPLES:
         selected=transitions.loc[transitions.participant.eq(participant)&transitions.run.eq(run)&transitions.nonresponsive_start_TR.eq(start)]
         assert len(selected)==1

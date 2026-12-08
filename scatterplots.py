@@ -186,10 +186,10 @@ def plot_lopo_recall_by_participant(result_dir):
 
 
 def visualize_leave_one_out(analysis, result_dir):
-    """Save fold-level responsive and non-responsive recall for LORO or LOPO."""
+    """Save fold-level responsive and non-responsive recall for LOPO."""
     analysis = analysis.strip().lower()
-    if analysis not in {"loro", "lopo"}:
-        raise ValueError('analysis must be "loro" or "lopo"')
+    if analysis != "lopo":
+        raise ValueError("Expected LOPO fold results.")
 
     result_dir = Path(result_dir)
     results_path = result_dir / f"{analysis}_fold_results.csv"
@@ -197,22 +197,16 @@ def visualize_leave_one_out(analysis, result_dir):
         raise FileNotFoundError(f"Fold results not found: {results_path}")
     results = pd.read_csv(results_path)
     required = {"participant", "n_responsive", "n_nonresponsive", "responsive_recall", "nonresponsive_recall"}
-    if analysis == "loro":
-        required.add("run")
     if missing := required.difference(results.columns):
         raise ValueError(f"Fold results are missing columns: {', '.join(sorted(missing))}")
 
     results["_participant_num"] = pd.to_numeric(
         results["participant"].astype(str).str.extract(r"(\d+)$")[0], errors="coerce")
-    sort_columns = ["_participant_num"]
-    if analysis == "loro":
-        results["_run_num"] = pd.to_numeric(results["run"].astype(str).str.extract(r"(\d+)$")[0], errors="coerce")
-        sort_columns.append("_run_num")
-    results = results.sort_values(sort_columns).reset_index(drop=True)
+    results = results.sort_values("_participant_num").reset_index(drop=True)
 
     participants = results["participant"].drop_duplicates().tolist()
     colors = dict(zip(participants, plt.cm.tab20(np.linspace(0, 1, len(participants)))))
-    fig, ax = plt.subplots(figsize=(27, 9) if analysis == "loro" else (18, 9))
+    fig, ax = plt.subplots(figsize=(18, 9))
     ax.axhline(0.5, color="lightgray", linestyle=":", linewidth=2, zorder=0)
     metrics = (("responsive_recall", "n_responsive", -0.2, True, "Responsive recall"),
                ("nonresponsive_recall", "n_nonresponsive", 0.2, False, "Non-responsive recall"))
@@ -226,7 +220,7 @@ def visualize_leave_one_out(analysis, result_dir):
     centers, labels, x = [], [], 0
     for participant_index, (participant, participant_df) in enumerate(results.groupby("participant", sort=False)):
         participant_xs = []
-        for row_index, (_, row) in enumerate(participant_df.iterrows()):
+        for _, row in participant_df.iterrows():
             for metric, count_column, offset, filled, _ in metrics:
                 if row[count_column] == 0 or pd.isna(row[metric]):
                     continue
@@ -234,8 +228,6 @@ def visualize_leave_one_out(analysis, result_dir):
                            facecolors=colors[participant] if filled else "none", edgecolors=colors[participant],
                            alpha=0.85, linewidths=2, zorder=3)
             participant_xs.append(x)
-            if analysis == "loro" and row_index < len(participant_df) - 1:
-                ax.axvline(x + 0.5, color="lightgray", linewidth=2, zorder=0)
             x += 1
         centers.append(np.mean(participant_xs))
         participant_number = participant_df["_participant_num"].iloc[0]

@@ -104,6 +104,7 @@ def visualize_results():
 
     root.mkdir(parents=True, exist_ok=True)
     output = root / "nested_lopo_roi_comparison.png"
+    output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {output}", flush=True)
