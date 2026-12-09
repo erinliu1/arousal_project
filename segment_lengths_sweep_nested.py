@@ -222,9 +222,10 @@ def run_task(model, length, seed, stage="inner", pending=None):
     return folder
 
 
-def run_inner_job(job_id, dry_run=False):
+def run_inner_job(job_id, dry_run=False, manifest_path=None):
     groups = defaultdict(set)
-    with (ROOT / "gru_inner_jobs.csv").open(newline="") as manifest:
+    manifest_path = manifest_path or ROOT / "gru_inner_jobs.csv"
+    with manifest_path.open(newline="") as manifest:
         for row in csv.DictReader(manifest):
             if int(row["job_id"]) == job_id:
                 key = row["model"], int(row["segment_length"]), int(row["seed"])
@@ -245,14 +246,17 @@ def main(argv=None):
     actions.add_argument("--audit", action="store_true")
     actions.add_argument("--migrate", action="store_true")
     parser.add_argument("--stage", choices=("inner", "outer"), default="inner")
+    parser.add_argument("--inner-manifest", type=Path, help="Job assignment CSV for --inner-job-id")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if args.inner_manifest is not None and args.inner_job_id is None:
+        parser.error("--inner-manifest requires --inner-job-id")
     if args.audit or args.migrate:
         return audit(migrate=args.migrate)
     if args.inner_job_id is not None:
         if args.stage != "inner":
             parser.error("--inner-job-id is only for inner LOPO")
-        return run_inner_job(args.inner_job_id, dry_run=args.dry_run)
+        return run_inner_job(args.inner_job_id, dry_run=args.dry_run, manifest_path=args.inner_manifest)
     if not 0 <= args.task_id < len(TASKS):
         parser.error(f"--task-id must be between 0 and {len(TASKS) - 1}")
     task = TASKS[args.task_id]
