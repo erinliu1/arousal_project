@@ -5,10 +5,10 @@ segment-lengths
 
 roi-comparison
     plot roi comparison for a given model and segment length
-    cannot do this with the LR_motion_only model
+    compares the available ROI groups; motion-only has just one group
 
 --model
-    'LR_mean_sd' (need to specify --rois)
+    'LR_mean_sd' (defaults to all_rois)
     'LR_motion_only'
     'LR_ordered' (accepts the same ROI selections as LR_mean_sd)
 
@@ -26,6 +26,7 @@ Example: Plot ordered LR across lengths:
 
 Example: Compare completed ROI groups for one model and segment length:
     python LR_plotting.py roi-comparison --model LR_mean_sd --length 40
+    python LR_plotting.py roi-comparison --model LR_ordered --length 40
 
 Notes:
 - Outputs are under plots/segment_lengths/BP=nearest/nested/<model>/.
@@ -211,7 +212,7 @@ def plot_segment_lengths(model, rois):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="plot", required=True)
     sweep = commands.add_parser("segment-lengths", help="Plot all lengths for one model and ROI selection")
     sweep.add_argument("--model", required=True, choices=MODELS)

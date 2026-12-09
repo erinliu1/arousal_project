@@ -1,23 +1,31 @@
-"""Train and evaluate one logistic regression baseline at one segment length. Run from the project root. 
+"""Train and evaluate one logistic regression baseline at one segment length. Run from the project root.
 
 --model
-    'LR_mean_sd' (uses each selected ROI's temporal mean and population SD; default)
+    'LR_mean_sd' (uses each selected ROI's temporal mean and population SD)
     'LR_motion_only' (uses framewise displacement features; no ROIs)
+    'LR_ordered' (uses every TR-by-ROI value in time order, with canonical
+    ROI order within each TR; 1,680 features at 40 TR with all 42 ROIs)
 
 --rois
     default is 'all_rois'
-    can use group names, individual ROI names, or both. 
+    can use group names, individual ROI names, or both.
     see GRU.resolve_rois to determine feature order and the folder label
     not relevant for the --model LR_motion_only configuration
 
---lengths
+--length/tr
     10, 20, 30, 40, 50, or 60 TRs
     segments use nearest-TR BP alignment and a stride equal to their length.
 
 --mode
     'fixed' (use a single fixed C for every held-out participant, e.g. --mode fixed --c 0.01)
-    'nested' (runs nested LOPO with default grid C = 0.001, 0.01, 0.1, 1, 10, or specify a custom c-grid, e.g. --mode nested --c-grid 0.01 0.01 1)
+    'nested' (runs nested LOPO with default grid C = 0.001, 0.01, 0.1, 1, 10, or specify a custom c-grid, e.g. --mode nested --c-grid 0.01 0.1 1)
 
+
+Example: Run ordered LR at 40 TR with all ROIs and the default five C values:
+    python LR.py --model LR_ordered --length 40 --rois all_rois --mode nested
+
+Example: Run ordered LR with fixed C on an ROI combination:
+    python LR.py --model LR_ordered --length 40 --rois cortical_rois aan_rois --mode fixed --c 0.01
 
 Example: Run nested LOPO on all ROIs with the default grid (C = 0.001, 0.01, 0.1, 1, 10):
     python LR.py --model LR_mean_sd --length 40 --mode nested
@@ -34,7 +42,7 @@ Example: Preview the selected options and output path without training or writin
 Notes:
 - Nested mode uses inner pooled balanced accuracy to select C per outer participant, then runs outer evaluation and participant bootstrap summaries.
 - Results are stored under plots/segment_lengths/BP=nearest/nested/<model>/TR=<length>, under which there are inner_LOPO, outer_LOPO, and evaluation folders organized by ROI.
-- Fixed runs write outer_LOPO and evaluation under fixed/C=<value>/ within the same length folder. 
+- Fixed runs write outer_LOPO and evaluation under fixed/C=<value>/ within the same length folder.
 - Rerunning a nested model/length/ROI with another grid overrides that selection's saved results.
 """
 import argparse
@@ -211,7 +219,7 @@ def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
 def main(argv=None):
     from LR_nested_LOPO import DEFAULT_C_GRID
 
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", required=True, choices=MODELS)
     parser.add_argument("--length", "--tr", type=int, required=True, choices=LENGTHS)
     parser.add_argument("--rois", nargs="+", help="ROI groups or names for ROI-based models (default: all_rois)")
