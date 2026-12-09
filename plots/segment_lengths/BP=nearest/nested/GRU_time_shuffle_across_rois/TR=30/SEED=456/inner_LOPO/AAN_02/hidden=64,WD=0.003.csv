@@ -1,0 +1,2 @@
+model,segment_length,seed,outer_held_out_participant,hidden,WD,n_validation_segments,segment_pooled_balanced_accuracy
+GRU_time_shuffle_across_rois,30,456,AAN_02,64,0.003,3346,0.5947866892299319

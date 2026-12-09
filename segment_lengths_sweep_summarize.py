@@ -1,18 +1,22 @@
-"""Summarize fixed all-ROI LOPO GRUs across segment lengths."""
+"""Summarize nested LOPO segment sweeps with participant-bootstrap intervals."""
 
 import argparse
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
-from bootstrap import NESTED_GRU_SEEDS, bootstrap_metrics, load_or_create_samples, load_predictions
-from segment_lengths_sweep_fixed import CONFIGS, LENGTHS, prediction_folder
+from bootstrap import NESTED_GRU_SEEDS, bootstrap_metrics, load_or_create_samples
+from segment_lengths_sweep_nested import LENGTHS
 
 
-ROOT = Path("plots/segment_lengths")
+ROOT = Path("plots/segment_lengths/BP=nearest")
+NESTED_ROOT = ROOT / "nested"
+OUTPUT_DIR = ROOT / "sweep"
 KEYS = ["participant", "run", "segment_start_TR", "segment_end_TR_exclusive"]
 
 
@@ -23,17 +27,34 @@ def collect_nearest(allow_incomplete=False):
         metadata = pd.read_csv(Path("plots/segments_metadata") / segment / "all_segment_metadata.csv")
         identity = metadata.assign(label_binary=metadata.label.map({"responsive": 0, "non-responsive": 1}))
         identity = identity.set_index(KEYS).label_binary.sort_index()
-        for model, config in CONFIGS.items():
-            folder = prediction_folder(model, length)
-            frames, participants, paths = load_predictions(folder, "lopo")
-            expected = {f"SEED={seed}" for seed in NESTED_GRU_SEEDS} if len(config) == 2 else {folder.name}
-            found = {p.parent.name for p in paths}
-            if len(paths) != len(found) or not found <= expected or (found != expected and not allow_incomplete):
-                raise ValueError(f"Unexpected prediction sets in {folder}")
-            for frame in frames:
+        for model in COLORS:
+            folder = NESTED_ROOT / model / f"TR={length}"
+            is_gru = model.startswith("GRU")
+            expected = ([folder / f"SEED={seed}" / "lopo_predictions.csv" for seed in NESTED_GRU_SEEDS]
+                        if is_gru else [folder / "lopo_predictions.csv"])
+            paths = [path for path in expected if path.is_file()]
+            missing = [path for path in expected if not path.is_file()]
+            if missing and not allow_incomplete:
+                raise FileNotFoundError(f"Missing nested LOPO predictions: {missing[0]}")
+            if not paths:
+                continue
+            if is_gru:
+                found = {path.parent.name for path in folder.glob("SEED=*/lopo_predictions.csv")}
+                if not found <= {path.parent.name for path in expected}:
+                    raise ValueError(f"Unexpected nested model seeds in {folder}")
+            frames = [pd.read_csv(path) for path in paths]
+            participants = sorted(identity.index.get_level_values("participant").astype(str).unique())
+            for frame, path in zip(frames, paths):
+                required = set(KEYS) | {"label_binary", "prediction", "outer_held_out_participant"}
+                if (not required.issubset(frame.columns) or frame.duplicated(KEYS).any()
+                        or not frame[["label_binary", "prediction"]].isin([0, 1]).all().all()
+                        or not frame.participant.eq(frame.outer_held_out_participant).all()):
+                    raise ValueError(f"Invalid nested outer predictions: {path}")
+                if is_gru and ("seed" not in frame or not frame.seed.eq(int(path.parent.name.split("=")[1])).all()):
+                    raise ValueError(f"Seed mismatch: {path}")
                 labels = frame.set_index(KEYS).label_binary.sort_index()
                 if not labels.astype(int).equals(identity):
-                    raise ValueError(f"Predictions do not match nearest metadata in {folder}")
+                    raise ValueError(f"Predictions do not match nearest metadata in {path}")
             samples, _ = load_or_create_samples(participants, 10000, 0)
             metrics = bootstrap_metrics(frames, participants, samples)
             recalls = np.mean([[frame.loc[frame.label_binary.eq(label), "prediction"].eq(label).mean()
@@ -41,8 +62,8 @@ def collect_nearest(allow_incomplete=False):
             intervals = {f"{metric}_ci_{bound}": value
                          for metric, key in zip(METRICS, ("spba", "responsive_recall", "nonresponsive_recall"))
                          for bound, value in zip(("2.5", "97.5"), np.percentile(metrics[key], [2.5, 97.5]))}
-            rows.append({"BP": "nearest", "model": model, "configuration": (f"H{config[0]}, WD={config[1]:g}, dropout=0.2" if len(config) == 2 else f"C={config[0]:g}"),
-                         "analysis": "lopo", "rois": "motion" if model == "LR_motion_only" else "all_rois", "segment_length": length, "segment_stride": length,
+            rows.append({"BP": "nearest", "model": model, "configuration": "Inner LOPO selected HD/WD" if is_gru else "Inner LOPO selected C",
+                         "analysis": "nested_lopo", "rois": "motion" if model == "LR_motion_only" else "all_rois", "segment_length": length, "segment_stride": length,
                          "n_model_runs": len(frames), "n_expected_runs": len(expected),
                          "n_responsive_segments": identity.eq(0).sum(),
                          "n_nonresponsive_segments": identity.eq(1).sum(),
@@ -50,6 +71,8 @@ def collect_nearest(allow_incomplete=False):
                          "responsive_recall": recalls[0], "nonresponsive_recall": recalls[1],
                          **intervals,
                          "n_bootstrap": len(samples), "bootstrap_seed": 0})
+    if not rows:
+        raise FileNotFoundError(f"No nested LOPO sweep predictions found under {NESTED_ROOT}")
     return pd.DataFrame(rows)
 
 
@@ -164,46 +187,19 @@ def save_figures(results, destination):
         print(f"Saved {path}")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--original-views", action="store_true", help="Build the preceding-cohort table and figures")
-    mode.add_argument("--plot-only", type=Path, metavar="CSV", help="Regenerate both figures from a saved sweep")
-    mode.add_argument("--allow-incomplete", action="store_true", help="Summarize available seeds in a provisional directory")
-    args = parser.parse_args()
-    if args.original_views:
-        source = Path("archive4_Nov/plots/segment_lengths/all_rois_segment_sweep.csv")
-        results = pd.read_csv(source).assign(BP="preceding")
-        path = Path("plots/segment_lengths/BP=preceding/all_rois_segment_sweep.csv")
-    elif args.plot_only:
-        path = args.plot_only
-        results = pd.read_csv(path)
-    else:
-        results = collect_nearest(allow_incomplete=args.allow_incomplete)
-        destination = ROOT / "BP=nearest"
-        if args.allow_incomplete:
-            destination /= "provisional"
-        path = destination / "all_rois_segment_sweep.csv"
-    results = complete_table(results)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not args.plot_only:
-        results.to_csv(path, index=False)
-    save_figures(results, path.parent)
+    parser.add_argument("--allow-incomplete", action="store_true",
+                        help="Summarize available nested runs under sweep/provisional")
+    args = parser.parse_args(argv)
+    results = complete_table(collect_nearest(allow_incomplete=args.allow_incomplete))
+    destination = OUTPUT_DIR / "provisional" if args.allow_incomplete else OUTPUT_DIR
+    destination.mkdir(parents=True, exist_ok=True)
+    path = destination / "all_rois_segment_sweep.csv"
+    results.to_csv(path, index=False)
+    print(f"Saved {path}")
+    save_figures(results, destination)
 
-def read_sweep_results(model):
-    # look into plots/segment_lengths/BP=nearest/fixed/{model}
-    model_dir = Path(f"plots/segment_lengths/BP=nearest/fixed/{model}")
-    for TR_folder in model_dir.iterdir():
-        TR = TR_folder.name.split('=')[-1]
-        for seed_folder in TR_folder.iterdir():
-            seed = seed_folder.name.split('=')[-1]
-            predictions = pd.read_csv(seed_folder / 'lopo_predictions.csv')
-            actual = predictions['label_binary'].to_numpy()
-            pred = predictions['prediction'].to_numpy()
-            
-            return
-    # look into each of the folders, which will be titled "TR=10", "TR=20", etc.
-    # extract the numerical portion of the folder name, e.g. 10
 
 if __name__ == "__main__":
-    read_sweep_results('GRU')
+    main()

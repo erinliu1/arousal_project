@@ -1,0 +1,10 @@
+rank,model,segment_length,seed,outer_held_out_participant,hidden,WD,n_validation_segments,segment_pooled_balanced_accuracy
+1,GRU_time_shuffle,30,42,AAN_01,64,0.01,3473,0.7389516245681667
+2,GRU_time_shuffle,30,42,AAN_01,32,0.001,3473,0.7257944557133198
+3,GRU_time_shuffle,30,42,AAN_01,32,0.01,3473,0.7214971457788811
+4,GRU_time_shuffle,30,42,AAN_01,32,0.003,3473,0.7128614870206103
+5,GRU_time_shuffle,30,42,AAN_01,16,0.003,3473,0.7071922335583745
+6,GRU_time_shuffle,30,42,AAN_01,16,0.01,3473,0.7065717726445527
+7,GRU_time_shuffle,30,42,AAN_01,16,0.001,3473,0.7051951197360056
+8,GRU_time_shuffle,30,42,AAN_01,64,0.003,3473,0.6899903794078963
+9,GRU_time_shuffle,30,42,AAN_01,64,0.001,3473,0.6856409299008674
