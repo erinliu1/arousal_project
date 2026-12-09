@@ -1,6 +1,7 @@
 """Summarize nested LOPO segment sweeps with participant-bootstrap intervals."""
 
 import argparse
+import json
 from pathlib import Path
 
 import matplotlib
@@ -16,11 +17,11 @@ from segment_lengths_sweep_nested import LENGTHS
 
 ROOT = Path("plots/segment_lengths/BP=nearest")
 NESTED_ROOT = ROOT / "nested"
-OUTPUT_DIR = ROOT / "sweep"
+OUTPUT_DIR = NESTED_ROOT
 KEYS = ["participant", "run", "segment_start_TR", "segment_end_TR_exclusive"]
 
 
-def collect_nearest(allow_incomplete=False):
+def collect_nearest():
     rows = []
     for length in LENGTHS:
         segment = f"R(W=30,S=1,N_min=8,G_max=4):NR(T_min=20):Segment(TR={length},SW={length},BP=nearest)"
@@ -30,16 +31,14 @@ def collect_nearest(allow_incomplete=False):
         for model in COLORS:
             folder = NESTED_ROOT / model / f"TR={length}"
             is_gru = model.startswith("GRU")
-            expected = ([folder / f"SEED={seed}" / "lopo_predictions.csv" for seed in NESTED_GRU_SEEDS]
+            expected = ([folder / "outer_LOPO" / "all_rois" / f"seed={seed}" / "predictions.csv" for seed in NESTED_GRU_SEEDS]
                         if is_gru else [folder / "lopo_predictions.csv"])
-            paths = [path for path in expected if path.is_file()]
+            paths = expected
             missing = [path for path in expected if not path.is_file()]
-            if missing and not allow_incomplete:
+            if missing:
                 raise FileNotFoundError(f"Missing nested LOPO predictions: {missing[0]}")
-            if not paths:
-                continue
             if is_gru:
-                found = {path.parent.name for path in folder.glob("SEED=*/lopo_predictions.csv")}
+                found = {path.parent.name for path in folder.glob("outer_LOPO/all_rois/seed=*/predictions.csv")}
                 if not found <= {path.parent.name for path in expected}:
                     raise ValueError(f"Unexpected nested model seeds in {folder}")
             frames = [pd.read_csv(path) for path in paths]
@@ -57,18 +56,58 @@ def collect_nearest(allow_incomplete=False):
                     raise ValueError(f"Predictions do not match nearest metadata in {path}")
             samples, _ = load_or_create_samples(participants, 10000, 0)
             metrics = bootstrap_metrics(frames, participants, samples)
-            recalls = np.mean([[frame.loc[frame.label_binary.eq(label), "prediction"].eq(label).mean()
-                                for label in (0, 1)] for frame in frames], axis=0)
+            config_columns = ["hidden", "WD"] if is_gru else ["C"]
+            selected = None
+            seed_rows = []
+            for frame, path in zip(frames, paths):
+                choices = frame[["outer_held_out_participant", *config_columns]].drop_duplicates()
+                choices = choices.set_index("outer_held_out_participant").sort_index()
+                if not choices.index.is_unique or not np.isfinite(choices.to_numpy()).all():
+                    raise ValueError(f"Invalid selected configuration in {path}")
+                if selected is None:
+                    selected = choices
+                elif not selected.equals(choices):
+                    raise ValueError(f"Selected configurations differ across seeds in {path}")
+                roi = "motion" if model == "LR_motion_only" else "all_rois"
+                fold_path = (path.parent if is_gru else folder / "outer_LOPO" / roi) / "fold_results.csv"
+                folds = pd.read_csv(fold_path)
+                correct = frame.prediction.eq(frame.label_binary)
+                responsive = correct[frame.label_binary.eq(0)].mean()
+                nonresponsive = correct[frame.label_binary.eq(1)].mean()
+                seed_rows.append({
+                    "seed": int(frame.seed.iloc[0]) if is_gru else None,
+                    "pooled_train_accuracy": np.average(folds.train_accuracy, weights=folds.n_train_segments),
+                    "pooled_test_accuracy": correct.mean(),
+                    "participant_averaged_accuracy": correct.groupby(frame.participant).mean().mean(),
+                    "responsive_recall": responsive,
+                    "nonresponsive_recall": nonresponsive,
+                    "segment_weighted_balanced_accuracy": (responsive + nonresponsive) / 2,
+                })
+            seed_summary = pd.DataFrame(seed_rows)
+            mean_std = seed_summary.drop(columns="seed").agg(["mean", "std"]).rename_axis("statistic").reset_index()
+            recalls = seed_summary[["responsive_recall", "nonresponsive_recall"]].mean()
+            bootstrap = {"n_bootstrap": len(samples), "bootstrap_seed": 0, "n_participants": len(participants),
+                         ("n_model_seeds" if is_gru else "n_prediction_sets"): len(frames)}
+            for metric, values in metrics.items():
+                lower, upper = np.percentile(values, [2.5, 97.5])
+                prefix = "" if metric == "spba" else f"{metric}_"
+                bootstrap.update({f"bootstrap_mean_{metric}": values.mean(),
+                                  f"{prefix}ci_2.5": lower, f"{prefix}ci_97.5": upper})
+            evaluation = folder / "evaluation"
+            evaluation.mkdir(parents=True, exist_ok=True)
+            seed_summary.to_csv(evaluation / "seed_summary.csv", index=False)
+            mean_std.to_csv(evaluation / "seed_mean_std.csv", index=False)
+            pd.DataFrame([bootstrap]).to_csv(evaluation / "bootstrap_ci.csv", index=False)
             intervals = {f"{metric}_ci_{bound}": value
                          for metric, key in zip(METRICS, ("spba", "responsive_recall", "nonresponsive_recall"))
                          for bound, value in zip(("2.5", "97.5"), np.percentile(metrics[key], [2.5, 97.5]))}
-            rows.append({"BP": "nearest", "model": model, "configuration": "Inner LOPO selected HD/WD" if is_gru else "Inner LOPO selected C",
+            rows.append({"BP": "nearest", "model": model, "configuration": json.dumps(selected.to_dict(orient="index"), sort_keys=True),
                          "analysis": "nested_lopo", "rois": "motion" if model == "LR_motion_only" else "all_rois", "segment_length": length, "segment_stride": length,
                          "n_model_runs": len(frames), "n_expected_runs": len(expected),
                          "n_responsive_segments": identity.eq(0).sum(),
                          "n_nonresponsive_segments": identity.eq(1).sum(),
                          "segment_pooled_balanced_accuracy": recalls.mean(),
-                         "responsive_recall": recalls[0], "nonresponsive_recall": recalls[1],
+                         "responsive_recall": recalls["responsive_recall"], "nonresponsive_recall": recalls["nonresponsive_recall"],
                          **intervals,
                          "n_bootstrap": len(samples), "bootstrap_seed": 0})
     if not rows:
@@ -172,11 +211,8 @@ def complete_table(results):
 
 def save_figures(results, destination):
     alignment, = results.BP.unique()
-    partial = results.status.eq("partial").any()
     for models, suffix in ((tuple(COLORS), ""), (GRU_MODELS, "_gru_only")):
         fig, axes = plot_original_panels(results, models)
-        title = "Provisional (incomplete seed coverage)" if partial else ""
-        fig.suptitle(title, y=.995)
         if suffix:
             for ax in axes[:3]:
                 ax.set_ylim(.4, 1)
@@ -189,11 +225,9 @@ def save_figures(results, destination):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allow-incomplete", action="store_true",
-                        help="Summarize available nested runs under sweep/provisional")
-    args = parser.parse_args(argv)
-    results = complete_table(collect_nearest(allow_incomplete=args.allow_incomplete))
-    destination = OUTPUT_DIR / "provisional" if args.allow_incomplete else OUTPUT_DIR
+    parser.parse_args(argv)
+    results = complete_table(collect_nearest())
+    destination = OUTPUT_DIR
     destination.mkdir(parents=True, exist_ok=True)
     path = destination / "all_rois_segment_sweep.csv"
     results.to_csv(path, index=False)
