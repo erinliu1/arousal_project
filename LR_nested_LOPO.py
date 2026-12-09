@@ -1,6 +1,34 @@
-"""Shared nested LOPO engine for the two logistic regression baselines:
-- LR_mean_std.py supplies ROI mean + SD features.
-- LR_motion_only.py supplies motion summary features."""
+"""Shared LOPO engine for deterministic logistic regression.
+
+This is an importable module. Use LR.py for command-line runs, for example:
+    python LR.py --model LR_ordered --length 40 --rois all_rois --mode nested
+
+For a Python caller, supply a results root, a canonical ROI label, a
+configuration namespace, and the two callbacks. The loader takes the
+data configuration and returns (X, y, metadata). The fold fitter takes
+(X, y, participants, train_indices, test_indices, args) and returns
+predictions, probabilities, and train_accuracy. args.c is the fold's C.
+
+Example inside a caller with load_features and fit_fold already defined:
+    from argparse import Namespace
+    import pandas as pd
+    from LR_nested_LOPO import DEFAULT_C_GRID, PARTICIPANTS, NestedLOPO, atomic_csv
+
+    args = Namespace(c_grid=DEFAULT_C_GRID, max_iter=5000, segment_length=40)
+    runner = NestedLOPO(output_root, "all_rois", args, load_features, fit_fold)
+    winners = [runner.run_inner(outer, ranked_only=True).iloc[[0]]
+               for outer in PARTICIPANTS]
+    selected = pd.concat(winners, ignore_index=True)
+    atomic_csv(selected, runner.root / "evaluation/all_rois/best_configurations.csv")
+    runner.evaluate(selected=selected)
+    runner.summarize()
+
+For fixed C, pass evaluate() a table with outer_held_out_participant and C
+columns, with the same C on each row. This skips the inner search.
+evaluate() writes predictions, fold results, and a summary under outer_LOPO.
+summarize() validates those predictions and writes model_summary.csv and
+bootstrap_ci.csv under evaluation/<roi>.
+"""
 import argparse
 from pathlib import Path
 import subprocess
@@ -57,7 +85,8 @@ class NestedLOPO:
                              fd_threshold=getattr(args, "fd_threshold", None), max_iter=args.max_iter,
                              c_grid=list(args.c_grid))
         self.data_args = argparse.Namespace(**{**vars(args),
-            "bp_TR_snap": "nearest", "segment_length": 40, "segment_stride": 40,
+            "bp_TR_snap": "nearest", "segment_length": getattr(args, "segment_length", 40),
+            "segment_stride": getattr(args, "segment_length", 40),
             "responsive_window_size": 30, "responsive_window_stride": 1,
             "responsive_min_bp_trs": 8, "responsive_max_bp_gap": 4,
             "nonresponsive_min_gap": 20,

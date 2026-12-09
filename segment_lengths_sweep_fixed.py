@@ -29,8 +29,7 @@ def run_task(model, length, seed):
     from all_rois import all_rois
     from GRU import ArousalDataset, get_folds, load_segments, run_fold
     from GRU_config import training_args
-    from LR_mean_std import extract_features
-    from LR_motion_only import load_segments as load_motion, run_fold as run_lr
+    from LR import extract_features, load_motion_segments as load_motion, run_fold as run_lr
 
     config = CONFIGS[model]
     args = training_args(argparse.Namespace(rois=all_rois, roi_label="all_rois"),

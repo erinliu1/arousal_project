@@ -84,7 +84,6 @@ def collect_nearest():
                     "segment_weighted_balanced_accuracy": (responsive + nonresponsive) / 2,
                 })
             seed_summary = pd.DataFrame(seed_rows)
-            mean_std = seed_summary.drop(columns="seed").agg(["mean", "std"]).rename_axis("statistic").reset_index()
             recalls = seed_summary[["responsive_recall", "nonresponsive_recall"]].mean()
             bootstrap = {"n_bootstrap": len(samples), "bootstrap_seed": 0, "n_participants": len(participants),
                          ("n_model_seeds" if is_gru else "n_prediction_sets"): len(frames)}
@@ -93,10 +92,15 @@ def collect_nearest():
                 prefix = "" if metric == "spba" else f"{metric}_"
                 bootstrap.update({f"bootstrap_mean_{metric}": values.mean(),
                                   f"{prefix}ci_2.5": lower, f"{prefix}ci_97.5": upper})
-            evaluation = folder / "evaluation"
+            evaluation = folder / "evaluation" / roi
             evaluation.mkdir(parents=True, exist_ok=True)
-            seed_summary.to_csv(evaluation / "seed_summary.csv", index=False)
-            mean_std.to_csv(evaluation / "seed_mean_std.csv", index=False)
+            model_metrics = seed_summary.drop(columns="seed")
+            if is_gru:
+                mean_std = model_metrics.agg(["mean", "std"]).rename_axis("statistic").reset_index()
+                seed_summary.to_csv(evaluation / "seed_summary.csv", index=False)
+                mean_std.to_csv(evaluation / "seed_mean_std.csv", index=False)
+            else:
+                model_metrics.to_csv(evaluation / "model_summary.csv", index=False)
             pd.DataFrame([bootstrap]).to_csv(evaluation / "bootstrap_ci.csv", index=False)
             intervals = {f"{metric}_ci_{bound}": value
                          for metric, key in zip(METRICS, ("spba", "responsive_recall", "nonresponsive_recall"))
@@ -128,7 +132,7 @@ METRICS = {
 }
 
 
-def plot_original_panels(results, models):
+def plot_original_panels(results, models, *, colors=COLORS, labels=LABELS):
     """Plot LOPO means and participant-clustered 95% intervals by segment length."""
     available = set(results.loc[results.status.ne("missing"), "model"])
     with plt.rc_context({"font.size": 18, "axes.labelsize": 20, "xtick.labelsize": 16,
@@ -145,9 +149,9 @@ def plot_original_panels(results, models):
                 lengths, means = selected["segment_length"].to_numpy(), selected[metric].to_numpy()
                 lower = selected[f"{metric}_ci_2.5"].to_numpy()
                 upper = selected[f"{metric}_ci_97.5"].to_numpy()
-                ax.plot(lengths, means, color=COLORS[model], linewidth=4,
-                        marker="o", markersize=6, label=LABELS[model])
-                ax.fill_between(lengths, lower, upper, color=COLORS[model], alpha=0.1, linewidth=0)
+                ax.plot(lengths, means, color=colors[model], linewidth=4,
+                        marker="o", markersize=6, label=labels[model])
+                ax.fill_between(lengths, lower, upper, color=colors[model], alpha=0.1, linewidth=0)
             panel_title = "Non-responsive Recall" if metric == "nonresponsive_recall" else title
             ax.set_title(panel_title, fontsize=18, pad=7)
             ax.set_ylabel("Balanced Accuracy" if row == 0 else "Recall")
@@ -185,8 +189,8 @@ def plot_original_panels(results, models):
         axes[-1].set_xlabel("Segment length (TRs)")
         for ax in axes[:-1]:
             ax.tick_params(axis="x", which="both", bottom=False, labelbottom=False)
-        handles = [Line2D([], [], color=COLORS[model], linewidth=4, marker="o", markersize=6,
-                          label=LABELS[model] + ("" if model in available else "\n(no sweep results)"),
+        handles = [Line2D([], [], color=colors[model], linewidth=4, marker="o", markersize=6,
+                          label=labels[model] + ("" if model in available else "\n(no sweep results)"),
                           alpha=1 if model in available else .4) for model in models]
         fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.71, 0.5),
                    fontsize=16, handlelength=1.8, labelspacing=1.0, frameon=True,
