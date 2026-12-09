@@ -1,4 +1,4 @@
-"""Nested LOPO motion-only logistic regression on nearest-TR behavioral segments."""
+"""Nested LOPO motion-only logistic regression."""
 
 import argparse
 from pathlib import Path

@@ -10,7 +10,7 @@ import pandas as pd
 
 from sklearn.metrics import balanced_accuracy_score
 from GRU import ArousalDataset, run_fold, get_segment_dir_name
-from gru_config import SEEDS, scientific, fold_metrics, training_args as gru_training_args
+from GRU_config import SEEDS, scientific, fold_metrics, training_args as gru_training_args
 from nested_LOPO_GRU_new import load_data as load_nearest_data, PARTICIPANTS
 from segment_permutations import read_permutations, write_permutations
 

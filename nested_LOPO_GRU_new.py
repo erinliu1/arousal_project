@@ -14,7 +14,7 @@ import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 
 from GRU import ArousalDataset, load_segments, resolve_rois, run_fold
-from gru_config import SEEDS, scientific, training_args, fold_metrics
+from GRU_config import SEEDS, scientific, training_args, fold_metrics
 from all_rois import all_rois
 
 ROOT = Path("plots/GRU/nested_LOPO,BP=nearest")

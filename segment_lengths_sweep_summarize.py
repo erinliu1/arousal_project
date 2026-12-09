@@ -31,8 +31,9 @@ def collect_nearest():
         for model in COLORS:
             folder = NESTED_ROOT / model / f"TR={length}"
             is_gru = model.startswith("GRU")
+            roi = "motion" if model == "LR_motion_only" else "all_rois"
             expected = ([folder / "outer_LOPO" / "all_rois" / f"seed={seed}" / "predictions.csv" for seed in NESTED_GRU_SEEDS]
-                        if is_gru else [folder / "lopo_predictions.csv"])
+                        if is_gru else [folder / "outer_LOPO" / roi / "predictions.csv"])
             paths = expected
             missing = [path for path in expected if not path.is_file()]
             if missing:
@@ -68,8 +69,7 @@ def collect_nearest():
                     selected = choices
                 elif not selected.equals(choices):
                     raise ValueError(f"Selected configurations differ across seeds in {path}")
-                roi = "motion" if model == "LR_motion_only" else "all_rois"
-                fold_path = (path.parent if is_gru else folder / "outer_LOPO" / roi) / "fold_results.csv"
+                fold_path = path.with_name("fold_results.csv")
                 folds = pd.read_csv(fold_path)
                 correct = frame.prediction.eq(frame.label_binary)
                 responsive = correct[frame.label_binary.eq(0)].mean()

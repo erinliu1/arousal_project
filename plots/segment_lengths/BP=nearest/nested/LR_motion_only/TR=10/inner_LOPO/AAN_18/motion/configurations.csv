@@ -1,6 +1,0 @@
-outer_held_out_participant,roi,C,n_validation_segments,segment_pooled_balanced_accuracy
-AAN_18,motion,0.001,11241,0.5769100702143597
-AAN_18,motion,0.01,11241,0.5813665795521712
-AAN_18,motion,0.1,11241,0.582272162015409
-AAN_18,motion,1.0,11241,0.5813306634247711
-AAN_18,motion,10.0,11241,0.5814140384456148

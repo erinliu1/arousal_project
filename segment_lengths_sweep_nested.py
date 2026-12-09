@@ -119,7 +119,7 @@ def run_task(model, length, seed, stage="inner", pending=None):
     from sklearn.metrics import balanced_accuracy_score
     from all_rois import all_rois
     from GRU import ArousalDataset, load_segments, run_fold
-    from gru_config import training_args, fold_metrics
+    from GRU_config import training_args, fold_metrics
 
     if (model, length, seed) not in TASKS:
         raise ValueError("Expected a canonical model, segment length, and seed")

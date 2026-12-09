@@ -41,6 +41,14 @@ def atomic_csv(frame, path):
     temporary.replace(path)
 
 
+def rank_configurations(frame):
+    ranking = frame.sort_values(
+        ["segment_pooled_balanced_accuracy", "C"], ascending=[False, True]
+    ).reset_index(drop=True)
+    ranking.insert(0, "rank", range(1, len(ranking) + 1))
+    return ranking
+
+
 class NestedLOPO:
     def __init__(self, root, label, args, loader, fit_fold):
         self.root, self.label, self.args = Path(root), label, args
@@ -76,7 +84,7 @@ class NestedLOPO:
             raise ValueError("Invalid held-out predictions")
         return result
 
-    def run_inner(self, outer):
+    def run_inner(self, outer, *, ranked_only=False):
         X, y, metadata, participants = self.data()
         rows = []
         for c in self.args.c_grid:
@@ -94,6 +102,10 @@ class NestedLOPO:
                              n_validation_segments=len(indices),
                              segment_pooled_balanced_accuracy=balanced_accuracy_score(y[indices], predicted)))
         folder = self.root / "inner_LOPO" / outer / self.label
+        if ranked_only:
+            ranking = rank_configurations(pd.DataFrame(rows))
+            atomic_csv(ranking, folder / "best_configurations.csv")
+            return ranking
         import json
         atomic_csv(pd.DataFrame(rows), folder / "configurations.csv")
         (folder / "settings.json").write_text(json.dumps(self.settings, sort_keys=True, indent=2)+"\n")
@@ -114,9 +126,7 @@ class NestedLOPO:
                     or not frame.segment_pooled_balanced_accuracy.between(0, 1).all()
                     or frame.n_validation_segments.nunique() != 1 or (frame.n_validation_segments <= 0).any()):
                 raise ValueError(f"Invalid inner results: {folder}")
-            ranking = frame.sort_values(["segment_pooled_balanced_accuracy", "C"], ascending=[False, True]).reset_index(drop=True)
-            ranking.insert(0, "rank", np.arange(1, len(ranking)+1))
-            rankings[outer] = ranking
+            rankings[outer] = rank_configurations(frame)
         for outer, ranking in rankings.items():
             atomic_csv(ranking, self.root / "inner_LOPO" / outer / self.label / "best_configurations.csv")
             print(f"{outer}: best C={ranking.iloc[0].C:g}, pooled inner BA={ranking.iloc[0].segment_pooled_balanced_accuracy:.6f}", flush=True)
@@ -125,9 +135,10 @@ class NestedLOPO:
         atomic_csv(pd.concat([f.iloc[[0]] for f in rankings.values()], ignore_index=True), path)
         return path
 
-    def evaluate(self):
-        # Validate all inner inputs, and write the selected configurations before fitting.
-        selected = pd.read_csv(self.select()).set_index("outer_held_out_participant")
+    def evaluate(self, selected=None):
+        if selected is None:
+            selected = pd.read_csv(self.select())
+        selected = selected.set_index("outer_held_out_participant", verify_integrity=True)
         X, y, metadata, participants = self.data()
         frames, folds = [], []
         for fold, outer in enumerate(PARTICIPANTS, 1):

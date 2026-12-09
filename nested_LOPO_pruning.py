@@ -15,7 +15,7 @@ import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 
 from GRU import ArousalDataset, resolve_rois, run_fold
-from gru_config import scientific, training_args
+from GRU_config import scientific, training_args
 from nested_LOPO_GRU_new import load_data, SEEDS, PARTICIPANTS, WEIGHT_DECAYS
 
 SOURCE = Path("plots/GRU/nested_LOPO,BP=nearest")
