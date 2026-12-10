@@ -1,0 +1,6 @@
+rank,outer_held_out_participant,roi,C,n_validation_segments,segment_pooled_balanced_accuracy
+1,AAN_14,thalamic_rois,0.1,2307,0.697497463773602
+2,AAN_14,thalamic_rois,0.03,2307,0.687337795072907
+3,AAN_14,thalamic_rois,0.01,2307,0.6741539602985933
+4,AAN_14,thalamic_rois,0.003,2307,0.653254697696955
+5,AAN_14,thalamic_rois,0.001,2307,0.6218925548506277

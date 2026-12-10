@@ -1,0 +1,6 @@
+rank,outer_held_out_participant,roi,C,n_validation_segments,segment_pooled_balanced_accuracy
+1,AAN_21,thalamic_rois+cortical_rois,0.003,2342,0.8660000941320438
+2,AAN_21,thalamic_rois+cortical_rois,0.01,2342,0.8659125807476438
+3,AAN_21,thalamic_rois+cortical_rois,0.03,2342,0.8586276430512902
+4,AAN_21,thalamic_rois+cortical_rois,0.001,2342,0.8495725816889642
+5,AAN_21,thalamic_rois+cortical_rois,0.1,2342,0.8447703766458399

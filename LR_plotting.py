@@ -50,11 +50,13 @@ from segment_lengths_sweep_summarize import plot_original_panels
 
 MODEL_LABELS = {
     "LR_mean_sd": "LR (mean + SD)",
+    "LR_mean_sd_corr": "LR (mean + SD + correlations)",
     "LR_motion_only": "LR (motion only)",
     "LR_ordered": "LR (ordered)",
     "LR_binned_mean_sd": "LR (four-bin mean + SD)",
 }
-MODEL_COLORS = {"LR_mean_sd": "tab:purple", "LR_motion_only": "tab:orange", "LR_ordered": "tab:red",
+MODEL_COLORS = {"LR_mean_sd": "tab:purple", "LR_mean_sd_corr": "tab:pink",
+                "LR_motion_only": "tab:orange", "LR_ordered": "tab:red",
                 "LR_binned_mean_sd": "tab:brown"}
 
 
@@ -206,10 +208,14 @@ def plot_segment_lengths(model, rois):
     results = pd.DataFrame(rows)
     stem = f"{'motion_only' if label == 'motion' else label}_segment_lengths"
     results.to_csv(root / f"{stem}.csv", index=False)
-    fig, _ = plot_original_panels(results, (model,), colors=MODEL_COLORS, labels=MODEL_LABELS)
-    fig.suptitle(label.replace("_", " "), y=.995)
+    fig, axes = plot_original_panels(results, (model,), colors=MODEL_COLORS, labels=MODEL_LABELS)
+    if results["segment_pooled_balanced_accuracy_ci_97.5"].max() > axes[0].get_ylim()[1]:
+        axes[0].set_ylim(top=1.0)
+    if label != "all_rois":
+        fig.subplots_adjust(top=0.93)
+        fig.suptitle(label.replace("_", " "), x=(fig.subplotpars.left + fig.subplotpars.right) / 2, y=.99)
     output = root / f"{stem}.png"
-    fig.savefig(output, dpi=250)
+    fig.savefig(output, dpi=250, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {output}")
 

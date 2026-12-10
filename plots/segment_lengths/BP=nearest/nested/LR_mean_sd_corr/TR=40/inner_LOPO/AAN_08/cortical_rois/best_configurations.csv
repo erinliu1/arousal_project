@@ -1,0 +1,6 @@
+rank,outer_held_out_participant,roi,C,n_validation_segments,segment_pooled_balanced_accuracy
+1,AAN_08,cortical_rois,0.1,2104,0.7955917383273511
+2,AAN_08,cortical_rois,0.03,2104,0.7868099157422168
+3,AAN_08,cortical_rois,0.01,2104,0.7743067980957958
+4,AAN_08,cortical_rois,0.003,2104,0.7616771672612787
+5,AAN_08,cortical_rois,0.001,2104,0.7316736610386372

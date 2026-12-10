@@ -2,6 +2,8 @@
 
 --model
     'LR_mean_sd' (uses each selected ROI's temporal mean and population SD)
+    'LR_mean_sd_corr' (mean, population SD, and unique pairwise Pearson
+    correlations at matching TRs)
     'LR_motion_only' (uses framewise displacement features; no ROIs)
     'LR_binned_mean_sd' (four consecutive, near-equal bins; mean and population
     SD per ROI per bin; 336 features at 40 TR with all 42 ROIs)
@@ -26,6 +28,9 @@
 Example: Run four-bin mean + SD LR at 40 TR with the default nested C grid:
     python LR.py --model LR_binned_mean_sd --length 40 --rois all_rois --mode nested
 
+Example: Run mean + SD + pairwise correlation LR at 40 TR with fixed C:
+    python LR.py --model LR_mean_sd_corr --length 40 --mode fixed --c 0.01
+
 Example: Run ordered LR at 40 TR with all ROIs and the default five C values:
     python LR.py --model LR_ordered --length 40 --rois all_rois --mode nested
 
@@ -47,7 +52,8 @@ Example: Preview the selected options and output path without training or writin
 Notes:
 - Nested mode uses inner pooled balanced accuracy to select C per outer participant, then runs outer evaluation and participant bootstrap summaries.
 - Results are stored under plots/segment_lengths/BP=nearest/nested/<model>/TR=<length>, under which there are inner_LOPO, outer_LOPO, and evaluation folders organized by ROI.
-- Fixed runs write outer_LOPO and evaluation under fixed/C=<value>/ within the same length folder.
+- Fixed runs write outer_LOPO and evaluation under
+  plots/segment_lengths/BP=nearest/fixed/<model>/TR=<length>/C=<value>.
 - Rerunning a nested model/length/ROI with another grid overrides that selection's saved results.
 """
 import argparse
@@ -63,13 +69,16 @@ from sklearn.preprocessing import StandardScaler
 
 FEATURES_BY_MODEL = {
     "LR_mean_sd": "mean_sd",
+    "LR_mean_sd_corr": "mean_sd_corr",
     "LR_motion_only": "fd_summaries",
     "LR_ordered": "ordered",
     "LR_binned_mean_sd": "binned_mean_sd",
 }
 MODELS = tuple(FEATURES_BY_MODEL)
 LENGTHS = tuple(range(10, 61, 10))
-ROOT = Path("plots/segment_lengths/BP=nearest/nested")
+SEGMENT_LENGTH_ROOT = Path("plots/segment_lengths/BP=nearest")
+ROOT = SEGMENT_LENGTH_ROOT / "nested"
+FIXED_ROOT = SEGMENT_LENGTH_ROOT / "fixed"
 
 
 RAW_DATA_DIR = Path("raw_data")
@@ -83,6 +92,22 @@ def extract_features(X, rois):
     if X.ndim != 3 or X.shape[1] < 2 or X.shape[2] != len(rois) or not np.isfinite(X).all():
         raise ValueError("Expected finite arrays shaped (segments, at least two TRs, ROIs).")
     return np.concatenate([X.mean(axis=1), X.std(axis=1)], axis=1)
+
+
+def extract_correlation_features(X, rois):
+    """Append within-segment Pearson correlations for each unique ROI pair."""
+    X = np.asarray(X, dtype=np.float64)
+    summaries = extract_features(X, rois)
+    means, sds = np.split(summaries, 2, axis=1)
+    centered = X - means[:, None, :]
+    # Encode undefined correlations from constant ROI signals as zero.
+    valid = (sds > 0) & (np.ptp(X, axis=1) > 0)
+    standardized = np.divide(centered, sds[:, None, :], out=np.zeros_like(centered),
+                             where=valid[:, None, :])
+    correlation = (standardized.transpose(0, 2, 1) @ standardized) / X.shape[1]
+    rows, cols = np.triu_indices(len(rois), k=1)
+    pairs = np.clip(correlation[:, rows, cols], -1.0, 1.0)
+    return np.concatenate([summaries, pairs], axis=1)
 
 
 def extract_binned_features(X, rois):
@@ -104,6 +129,7 @@ def extract_ordered_features(X, rois):
 
 ROI_FEATURE_EXTRACTORS = {
     "LR_mean_sd": extract_features,
+    "LR_mean_sd_corr": extract_correlation_features,
     "LR_binned_mean_sd": extract_binned_features,
     "LR_ordered": extract_ordered_features,
 }
@@ -202,9 +228,9 @@ def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
         from GRU import resolve_rois
         roi_names, label = resolve_rois(rois)
 
-    root = ROOT / model / f"TR={length}"
+    root = (FIXED_ROOT if mode == "fixed" else ROOT) / model / f"TR={length}"
     if mode == "fixed":
-        root = root / "fixed" / f"C={c_grid[0]!r}"
+        root = root / f"C={c_grid[0]!r}"
     if dry_run:
         print(f"model={model} length={length} mode={mode} roi={label} C={c_grid}")
         print(f"Output: {root}")
