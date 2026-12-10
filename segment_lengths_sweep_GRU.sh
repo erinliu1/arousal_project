@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=GRU_TR40_shuffles
+#SBATCH --job-name=GRU_sweep_remaining
 #SBATCH --partition=ou_bcs_normal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -13,10 +13,10 @@
 #SBATCH --error=logs/segment_sweep_%A_%a.err
 
 # Submit: sbatch segment_lengths_sweep_GRU.sh
-# Default: complete the missing inner scores for both shuffled GRU variants at 40 TR.
+# Default: complete all missing inner scores across GRU variants and segment lengths.
 # After inner jobs finish, run segment_lengths_sweep_nested.py --audit.
-# After rankings are ready, submit the shuffled 40-TR outer fits:
-# sbatch --array=90-99,150-159 segment_lengths_sweep_GRU.sh --stage outer
+# After rankings are ready, submit the outer fits for lengths other than the completed 40 TR:
+# sbatch --array=0-29,40-89,100-149,160-179 segment_lengths_sweep_GRU.sh --stage outer
 set -euo pipefail
 PROJECT_DIR=/orcd/data/ldlewis/001/om/erinliu/Arousal_Project
 source /orcd/data/ldlewis/001/om/erinliu/miniconda3/etc/profile.d/conda.sh
@@ -25,7 +25,7 @@ cd "$PROJECT_DIR"
 if [[ ${1:-} == --stage && ${2:-} == outer ]]; then
     python -u segment_lengths_sweep_nested.py --task-id "${SLURM_ARRAY_TASK_ID:?Submit with sbatch}" "$@"
 else
-    manifest=plots/segment_lengths/BP=nearest/nested/shuffled_gru_TR40_inner_jobs.csv
+    manifest=plots/segment_lengths/BP=nearest/nested/gru_inner_jobs.csv
     python -u segment_lengths_sweep_nested.py --inner-job-id "${SLURM_ARRAY_TASK_ID:?Submit with sbatch}" \
         --inner-manifest "$manifest" "$@"
 fi
