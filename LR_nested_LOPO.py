@@ -3,7 +3,7 @@
 This is an importable module. Use LR.py for command-line runs, for example:
     python LR.py --model LR_ordered --length 40 --rois all_rois --mode nested
 
-The same engine fits mean + SD, ordered, and motion-only LR. Feature
+The same engine fits mean + SD, time-binned mean + SD, ordered, and motion-only LR. Feature
 construction is provided by LR.py. For a Python caller, supply a results root, a canonical ROI label, a
 configuration namespace, and the two callbacks. The loader takes the
 data configuration and returns (X, y, metadata). The fold fitter takes

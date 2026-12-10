@@ -10,6 +10,7 @@ roi-comparison
 --model
     'LR_mean_sd' (defaults to all_rois)
     'LR_motion_only'
+    'LR_binned_mean_sd' (accepts the same ROI selections as LR_mean_sd)
     'LR_ordered' (accepts the same ROI selections as LR_mean_sd)
 
 Example: Plot all segment lengths sweep for LR_mean_sd using all rois:
@@ -51,8 +52,10 @@ MODEL_LABELS = {
     "LR_mean_sd": "LR (mean + SD)",
     "LR_motion_only": "LR (motion only)",
     "LR_ordered": "LR (ordered)",
+    "LR_binned_mean_sd": "LR (four-bin mean + SD)",
 }
-MODEL_COLORS = {"LR_mean_sd": "tab:purple", "LR_motion_only": "tab:orange", "LR_ordered": "tab:red"}
+MODEL_COLORS = {"LR_mean_sd": "tab:purple", "LR_motion_only": "tab:orange", "LR_ordered": "tab:red",
+                "LR_binned_mean_sd": "tab:brown"}
 
 
 def plot_roi_comparison(model, length):
@@ -170,7 +173,7 @@ def plot_roi_comparison(model, length):
 def plot_segment_lengths(model, rois):
     if model == "LR_motion_only":
         if rois is not None:
-            raise ValueError("--rois applies to LR_mean_sd and LR_ordered")
+            raise ValueError("--rois is only supported for ROI-based models")
         label = "motion"
     elif rois is None or rois == ["all_rois"]:
         label = "all_rois"

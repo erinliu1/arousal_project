@@ -3,6 +3,8 @@
 --model
     'LR_mean_sd' (uses each selected ROI's temporal mean and population SD)
     'LR_motion_only' (uses framewise displacement features; no ROIs)
+    'LR_binned_mean_sd' (four consecutive, near-equal bins; mean and population
+    SD per ROI per bin; 336 features at 40 TR with all 42 ROIs)
     'LR_ordered' (uses every TR-by-ROI value in time order, with canonical
     ROI order within each TR; 1,680 features at 40 TR with all 42 ROIs)
 
@@ -20,6 +22,9 @@
     'fixed' (use a single fixed C for every held-out participant, e.g. --mode fixed --c 0.01)
     'nested' (runs nested LOPO with default grid C = 0.001, 0.01, 0.1, 1, 10, or specify a custom c-grid, e.g. --mode nested --c-grid 0.01 0.1 1)
 
+
+Example: Run four-bin mean + SD LR at 40 TR with the default nested C grid:
+    python LR.py --model LR_binned_mean_sd --length 40 --rois all_rois --mode nested
 
 Example: Run ordered LR at 40 TR with all ROIs and the default five C values:
     python LR.py --model LR_ordered --length 40 --rois all_rois --mode nested
@@ -60,6 +65,7 @@ FEATURES_BY_MODEL = {
     "LR_mean_sd": "mean_sd",
     "LR_motion_only": "fd_summaries",
     "LR_ordered": "ordered",
+    "LR_binned_mean_sd": "binned_mean_sd",
 }
 MODELS = tuple(FEATURES_BY_MODEL)
 LENGTHS = tuple(range(10, 61, 10))
@@ -79,12 +85,28 @@ def extract_features(X, rois):
     return np.concatenate([X.mean(axis=1), X.std(axis=1)], axis=1)
 
 
+def extract_binned_features(X, rois):
+    """Concatenate per-ROI means and population SDs across four consecutive bins."""
+    X = np.asarray(X)
+    if X.ndim != 3 or X.shape[1] < 8:
+        raise ValueError("Four-bin mean + SD requires at least two TRs per bin.")
+    return np.concatenate([extract_features(bin_values, rois)
+                           for bin_values in np.array_split(X, 4, axis=1)], axis=1)
+
+
 def extract_ordered_features(X, rois):
     """Flatten each segment in TR-major order, with canonical ROI order within each TR."""
     X = np.asarray(X, dtype=np.float64)
     if X.ndim != 3 or X.shape[1] < 1 or X.shape[2] != len(rois) or not np.isfinite(X).all():
         raise ValueError("Expected finite arrays shaped (segments, TRs, ROIs).")
     return X.reshape(X.shape[0], X.shape[1] * X.shape[2])
+
+
+ROI_FEATURE_EXTRACTORS = {
+    "LR_mean_sd": extract_features,
+    "LR_binned_mean_sd": extract_binned_features,
+    "LR_ordered": extract_ordered_features,
+}
 
 
 def participant_class_weights(participants, y):
@@ -171,7 +193,7 @@ def run_fold(X, y, participants, train_indices, test_indices, args):
 def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
     if model == "LR_motion_only":
         if rois is not None:
-            raise ValueError("--rois applies to LR_mean_sd and LR_ordered")
+            raise ValueError("--rois is only supported for ROI-based models")
         roi_names, label = [], "motion"
     elif rois is None:
         from all_rois import all_rois
@@ -201,7 +223,7 @@ def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
         if model == "LR_motion_only":
             return load_motion_segments(runner.data_args)
         X, y, metadata = load_segments(runner.data_args)
-        extract = extract_ordered_features if model == "LR_ordered" else extract_features
+        extract = ROI_FEATURE_EXTRACTORS[model]
         return extract(X, roi_names), y, metadata
 
     runner = NestedLOPO(root, label, args, lambda _: load_features(), run_fold)
