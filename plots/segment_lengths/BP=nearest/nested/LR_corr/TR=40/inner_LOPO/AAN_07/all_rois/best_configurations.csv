@@ -1,0 +1,6 @@
+rank,outer_held_out_participant,roi,C,n_validation_segments,segment_pooled_balanced_accuracy
+1,AAN_07,all_rois,0.01,2154,0.801079048525347
+2,AAN_07,all_rois,0.03,2154,0.7973790050005538
+3,AAN_07,all_rois,0.003,2154,0.7885349240671171
+4,AAN_07,all_rois,0.1,2154,0.7805273216203086
+5,AAN_07,all_rois,0.001,2154,0.764501213722434

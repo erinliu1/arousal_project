@@ -1,0 +1,2 @@
+n_bootstrap,bootstrap_seed,n_participants,n_prediction_sets,bootstrap_mean_spba,ci_2.5,ci_97.5,bootstrap_mean_responsive_recall,responsive_recall_ci_2.5,responsive_recall_ci_97.5,bootstrap_mean_nonresponsive_recall,nonresponsive_recall_ci_2.5,nonresponsive_recall_ci_97.5
+10000,0,20,1,0.8245129423270507,0.7648010297745584,0.8776347571568405,0.9011026738213886,0.8173009171070547,0.9628446895198216,0.7479232108327126,0.6547678364215438,0.8397438366718027

@@ -25,7 +25,9 @@ MODELS = {
 }
 METRIC_PLOT_MODELS = {
     "LR_mean_sd_corr": "LR (mean + SD\n+ correlations)",
+    "LR_corr": "LR (correlations)",
     "LR_mean_sd": "LR (mean + SD)",
+    "LR_ordered": "LR (ordered)",
     "GRU": "GRU (ordered)",
     "GRU_time_shuffle": "GRU (time-shuffled\nROI aligned)",
     "GRU_time_shuffle_across_rois": "GRU (time-shuffled\nROI misaligned)",

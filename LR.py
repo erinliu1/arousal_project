@@ -4,6 +4,7 @@
     'LR_mean_sd' (uses each selected ROI's temporal mean and population SD)
     'LR_mean_sd_corr' (mean, population SD, and unique pairwise Pearson
     correlations at matching TRs)
+    'LR_corr' (unique pairwise Pearson correlations at matching TRs, at least two ROIs)
     'LR_motion_only' (uses framewise displacement features; no ROIs)
     'LR_binned_mean_sd' (four consecutive, near-equal bins; mean and population
     SD per ROI per bin; 336 features at 40 TR with all 42 ROIs)
@@ -58,7 +59,7 @@ Notes:
 """
 import argparse
 import math
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 import warnings
 
@@ -70,6 +71,7 @@ from sklearn.preprocessing import StandardScaler
 FEATURES_BY_MODEL = {
     "LR_mean_sd": "mean_sd",
     "LR_mean_sd_corr": "mean_sd_corr",
+    "LR_corr": "corr",
     "LR_motion_only": "fd_summaries",
     "LR_ordered": "ordered",
     "LR_binned_mean_sd": "binned_mean_sd",
@@ -94,8 +96,10 @@ def extract_features(X, rois):
     return np.concatenate([X.mean(axis=1), X.std(axis=1)], axis=1)
 
 
-def extract_correlation_features(X, rois):
-    """Append within-segment Pearson correlations for each unique ROI pair."""
+def extract_correlation_features(X, rois, *, include_summaries=True):
+    """Return within-segment Pearson correlations, optionally with mean and SD."""
+    if not include_summaries and len(rois) < 2:
+        raise ValueError("LR_corr requires at least two ROIs")
     X = np.asarray(X, dtype=np.float64)
     summaries = extract_features(X, rois)
     means, sds = np.split(summaries, 2, axis=1)
@@ -107,7 +111,7 @@ def extract_correlation_features(X, rois):
     correlation = (standardized.transpose(0, 2, 1) @ standardized) / X.shape[1]
     rows, cols = np.triu_indices(len(rois), k=1)
     pairs = np.clip(correlation[:, rows, cols], -1.0, 1.0)
-    return np.concatenate([summaries, pairs], axis=1)
+    return np.concatenate([summaries, pairs], axis=1) if include_summaries else pairs
 
 
 def extract_binned_features(X, rois):
@@ -130,6 +134,7 @@ def extract_ordered_features(X, rois):
 ROI_FEATURE_EXTRACTORS = {
     "LR_mean_sd": extract_features,
     "LR_mean_sd_corr": extract_correlation_features,
+    "LR_corr": partial(extract_correlation_features, include_summaries=False),
     "LR_binned_mean_sd": extract_binned_features,
     "LR_ordered": extract_ordered_features,
 }

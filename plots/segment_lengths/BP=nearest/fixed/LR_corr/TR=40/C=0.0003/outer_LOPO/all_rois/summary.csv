@@ -1,0 +1,2 @@
+pooled_test_accuracy,segment_weighted_balanced_accuracy,responsive_recall,nonresponsive_recall,pooled_train_accuracy
+0.7263540824575586,0.7483468258058081,0.9162790697674419,0.5804145818441744,0.843083861634685

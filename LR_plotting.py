@@ -51,11 +51,13 @@ from segment_lengths_sweep_summarize import plot_original_panels
 MODEL_LABELS = {
     "LR_mean_sd": "LR (mean + SD)",
     "LR_mean_sd_corr": "LR (mean + SD + correlations)",
+    "LR_corr": "LR (correlations only)",
     "LR_motion_only": "LR (motion only)",
     "LR_ordered": "LR (ordered)",
     "LR_binned_mean_sd": "LR (four-bin mean + SD)",
 }
 MODEL_COLORS = {"LR_mean_sd": "tab:purple", "LR_mean_sd_corr": "tab:pink",
+                "LR_corr": "tab:cyan",
                 "LR_motion_only": "tab:orange", "LR_ordered": "tab:red",
                 "LR_binned_mean_sd": "tab:brown"}
 
