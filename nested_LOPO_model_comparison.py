@@ -6,7 +6,7 @@ Default cohort: BP=nearest. No model training or hyperparameter selection.
     python nested_LOPO_model_comparison.py --paired-contrast
     python nested_LOPO_model_comparison.py --visualize-paired-contrast
 
-Figures go to plots/nested_LOPO_model_comparison/.
+The TR=40 metrics PNG and its matching CSV go to plots/nested_LOPO_model_comparison/.
 """
 import argparse
 from pathlib import Path
@@ -23,6 +23,15 @@ MODELS = {
     "LR_mean_sd": "LR (mean + SD)",
     "motion_classifier": "LR (motion only)",
 }
+METRIC_PLOT_MODELS = {
+    "LR_mean_sd_corr": "LR (mean + SD\n+ correlations)",
+    "LR_mean_sd": "LR (mean + SD)",
+    "GRU": "GRU (ordered)",
+    "GRU_time_shuffle": "GRU (time-shuffled\nROI aligned)",
+    "GRU_time_shuffle_across_rois": "GRU (time-shuffled\nROI misaligned)",
+    "LR_motion_only": "LR (motion only)",
+}
+NESTED_SEGMENT_ROOT = Path("plots/segment_lengths/BP=nearest/nested")
 OUTPUT_DIR = Path("plots/nested_LOPO_model_comparison")
 PAIRED_CSV = OUTPUT_DIR / "bootstrap_GRU_paired_BA_difference.csv"
 
@@ -38,55 +47,56 @@ def nearest_model_folder(model, kind):
 
 
 def visualize_nested_lopo(visible_rows=None):
-    models = tuple(MODELS)
-    labels = tuple(MODELS.values())
     metrics = (
         ("segment_weighted_balanced_accuracy", "Balanced Accuracy", "ci_2.5", "ci_97.5"),
         ("responsive_recall", "Responsive Recall", "responsive_recall_ci_2.5", "responsive_recall_ci_97.5"),
         ("nonresponsive_recall", "Non-Responsive Recall", "nonresponsive_recall_ci_2.5", "nonresponsive_recall_ci_97.5"),
     )
-    estimates, intervals = [], []
-    for model in models:
-        folder = nearest_model_folder(model, "evaluation")
+    rows = []
+    for model, label in METRIC_PLOT_MODELS.items():
+        roi = "motion" if model == "LR_motion_only" else "all_rois"
+        folder = NESTED_SEGMENT_ROOT / model / "TR=40" / "evaluation" / roi
         if model.startswith("GRU"):
             estimate = pd.read_csv(folder / "seed_mean_std.csv").set_index("statistic").loc["mean"]
         else:
             estimate = pd.read_csv(folder / "model_summary.csv").iloc[0]
-        estimates.append(estimate)
-        intervals.append(pd.read_csv(folder / "bootstrap_ci.csv").iloc[0])
+        intervals = pd.read_csv(folder / "bootstrap_ci.csv").iloc[0]
+        row = {"model": model, "label": label}
+        for metric, _, lower_column, upper_column in metrics:
+            row[metric] = estimate[metric]
+            row[f"{metric}_ci_2.5"] = intervals[lower_column]
+            row[f"{metric}_ci_97.5"] = intervals[upper_column]
+        rows.append(row)
 
-    order = sorted(range(len(models)),
-                   key=lambda i: -float(estimates[i]["segment_weighted_balanced_accuracy"]))
-    models = tuple(models[i] for i in order)
-    labels = tuple(labels[i] for i in order)
-    estimates = [estimates[i] for i in order]
-    intervals = [intervals[i] for i in order]
-
-    if visible_rows is not None and not 1 <= visible_rows <= len(models):
+    results = pd.DataFrame(rows).sort_values(
+        "segment_weighted_balanced_accuracy", ascending=False, kind="stable")
+    n_models = len(results)
+    results.insert(0, "rank", range(1, n_models + 1))
+    if visible_rows is not None and not 1 <= visible_rows <= n_models:
         raise ValueError("Invalid number of visible metric rows")
-    n_visible = len(models) if visible_rows is None else visible_rows
-    visible = np.arange(len(models)) < n_visible
-    fig, axes = plt.subplots(1, 3, figsize=(28, max(8, len(models)*1.6)), sharex=True,
+    n_visible = n_models if visible_rows is None else visible_rows
+    shown = results.iloc[:n_visible]
+    positions = np.arange(n_models)
+    visible_positions = positions[:n_visible]
+    fig, axes = plt.subplots(1, 3, figsize=(28, max(8, n_models*1.6)), sharex=True,
                              sharey=True, layout="constrained")
-    positions = np.arange(len(models))
     colors = ("tab:blue", "tab:green", "#df65a0")
-    for ax, (metric, title, lower_column, upper_column), color in zip(axes, metrics, colors):
-        points = np.array([row[metric] for row in estimates])
-        lower = np.array([row[lower_column] for row in intervals])
-        upper = np.array([row[upper_column] for row in intervals])
+    for ax, (metric, title, _, _), color in zip(axes, metrics, colors):
+        points = shown[metric]
+        lower = shown[f"{metric}_ci_2.5"]
+        upper = shown[f"{metric}_ci_97.5"]
         # Draw intervals independently so percentile CIs need not contain the estimate.
-        ax.hlines(positions[visible], lower[visible], upper[visible], color=color, linewidth=7)
-        ax.plot(lower[visible], positions[visible], "|", color=color, markersize=26, markeredgewidth=5)
-        ax.plot(upper[visible], positions[visible], "|", color=color, markersize=26, markeredgewidth=5)
-        ax.plot(points[visible], positions[visible], "o", color=color, markersize=21)
+        ax.hlines(visible_positions, lower, upper, color=color, linewidth=7)
+        ax.plot(lower, visible_positions, "|", color=color, markersize=26, markeredgewidth=5)
+        ax.plot(upper, visible_positions, "|", color=color, markersize=26, markeredgewidth=5)
+        ax.plot(points, visible_positions, "o", color=color, markersize=21)
         if metric == "segment_weighted_balanced_accuracy":
             ax.axvline(0.5, color="0.4", linestyle=":", linewidth=5, zorder=0)
-        ax.set_yticks(positions, labels)
-        for i, tick_label in enumerate(ax.get_yticklabels()):
-            if not visible[i]:
-                tick_label.set_alpha(0)
+        ax.set_yticks(positions, results["label"].tolist())
+        for tick_label in ax.get_yticklabels()[n_visible:]:
+            tick_label.set_alpha(0)
         ax.tick_params(axis="y", labelleft=(ax is axes[0]))
-        ax.set_ylim(len(models) - 0.5, -0.5)
+        ax.set_ylim(n_models - 0.5, -0.5)
         ax.set_xlim(0, 1)
         ax.set_xticks(np.linspace(0, 1, 6))
         from matplotlib.ticker import FuncFormatter
@@ -103,7 +113,9 @@ def visualize_nested_lopo(visible_rows=None):
                            f"nested_lopo_metrics_top_{visible_rows}_rows.png")
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved nested-LOPO visualization to {output}.")
+    csv_output = output.with_suffix(".csv")
+    shown.to_csv(csv_output, index=False)
+    print(f"Saved nested-LOPO visualization to {output} and metrics to {csv_output}.")
 
 def save_nearest_balanced_accuracy_bootstraps():
     """Paired participant bootstrap on updated nearest all-ROI outer predictions."""
@@ -183,7 +195,7 @@ def main(argv=None):
     mode.add_argument("--visualize", action="store_true", help="Plot BA and class recalls with bootstrap CIs")
     mode.add_argument("--paired-contrast", action="store_true", help="Compute paired participant-bootstrap BA differences")
     mode.add_argument("--visualize-paired-contrast", action="store_true", help="Plot saved paired BA differences")
-    parser.add_argument("--visible-rows", type=int, choices=range(1, len(MODELS) + 1))
+    parser.add_argument("--visible-rows", type=int, choices=range(1, len(METRIC_PLOT_MODELS) + 1))
     args = parser.parse_args(argv)
     if args.visible_rows is not None and not args.visualize:
         parser.error("--visible-rows requires --visualize")
