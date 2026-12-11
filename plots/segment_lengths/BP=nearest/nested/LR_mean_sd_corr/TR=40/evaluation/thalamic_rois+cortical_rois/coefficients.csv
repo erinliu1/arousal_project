@@ -1,0 +1,528 @@
+type,roi,positive_folds,negative_folds,mean_coeff
+sd,"[""paracentral""]",20,0,0.23361012584528074
+corr,"[""cuneus"", ""lateraloccipital""]",0,20,-0.21481141927087494
+corr,"[""paracentral"", ""posteriorcingulate""]",20,0,0.18803460291292143
+sd,"[""cuneus""]",20,0,0.18099304898445542
+corr,"[""lingual"", ""pericalcarine""]",20,0,0.17413202778374332
+mean,"[""parahippocampal""]",20,0,0.17149965981506993
+sd,"[""superiorfrontal""]",0,20,-0.1678751433019972
+corr,"[""superiorfrontal"", ""MD""]",0,20,-0.16577026191805358
+corr,"[""AV"", ""VLa""]",20,0,0.16198713870126852
+sd,"[""VPL""]",20,0,0.16039811545039792
+corr,"[""PUL"", ""VLp""]",20,0,0.15957003677523576
+corr,"[""posteriorcingulate"", ""VA""]",0,20,-0.15768213436813877
+corr,"[""paracentral"", ""superiorparietal""]",0,20,-0.1569852853569271
+corr,"[""caudalanteriorcingulate"", ""rostralanteriorcingulate""]",20,0,0.15650235039353935
+mean,"[""AV""]",0,20,-0.1525128167090598
+mean,"[""PUL""]",0,20,-0.1490528452582676
+corr,"[""rostralmiddlefrontal"", ""MD""]",0,20,-0.14813022084724778
+corr,"[""caudalmiddlefrontal"", ""lateralorbitofrontal""]",20,0,0.14717919647225425
+corr,"[""pericalcarine"", ""MD""]",0,20,-0.1454483745821947
+corr,"[""lateraloccipital"", ""paracentral""]",0,20,-0.14224462642829522
+mean,"[""superiorparietal""]",20,0,0.1416734801326361
+corr,"[""posteriorcingulate"", ""MD""]",0,20,-0.1405151569591073
+corr,"[""frontalpole"", ""VLa""]",20,0,0.14019702667357628
+corr,"[""posteriorcingulate"", ""PUL""]",0,20,-0.13665563681838638
+sd,"[""lingual""]",20,0,0.1357402274750346
+corr,"[""MD"", ""PUL""]",20,0,0.13459327762289058
+corr,"[""lateraloccipital"", ""VLp""]",20,0,0.13396559617232146
+mean,"[""MD""]",0,20,-0.13067413578829565
+corr,"[""VLa"", ""VLp""]",20,0,0.12889712647649454
+corr,"[""isthmuscingulate"", ""medialorbitofrontal""]",0,20,-0.12822474719526705
+corr,"[""precuneus"", ""MD""]",0,20,-0.1265029966439761
+sd,"[""AV""]",0,20,-0.123532735420304
+corr,"[""fusiform"", ""pericalcarine""]",20,0,0.12337928498417142
+corr,"[""VLa"", ""VPL""]",0,20,-0.1223397247066165
+corr,"[""isthmuscingulate"", ""MD""]",0,20,-0.12191613886411463
+corr,"[""fusiform"", ""paracentral""]",0,20,-0.12177781610070881
+sd,"[""lateralorbitofrontal""]",20,0,0.1203701996191667
+corr,"[""VA"", ""VPL""]",0,20,-0.11970863130278879
+corr,"[""caudalanteriorcingulate"", ""VA""]",0,20,-0.11962001525931931
+corr,"[""posteriorcingulate"", ""VLa""]",0,20,-0.1161504532573692
+corr,"[""caudalmiddlefrontal"", ""MD""]",0,20,-0.11118170863378381
+mean,"[""rostralanteriorcingulate""]",0,20,-0.10970038338362202
+corr,"[""caudalanteriorcingulate"", ""parahippocampal""]",20,0,0.10848828077232073
+corr,"[""CM"", ""PUL""]",20,0,0.10713292633184475
+corr,"[""superiorfrontal"", ""PUL""]",0,20,-0.10687843284249006
+corr,"[""cuneus"", ""VLp""]",20,0,0.10551083211084514
+corr,"[""isthmuscingulate"", ""VPL""]",20,0,0.1054842910531302
+corr,"[""cuneus"", ""pericalcarine""]",20,0,0.10390352825044588
+sd,"[""pericalcarine""]",20,0,0.10379976555886714
+corr,"[""posteriorcingulate"", ""AV""]",0,20,-0.10343759070113086
+mean,"[""paracentral""]",20,0,0.10298859241163301
+corr,"[""pericalcarine"", ""VA""]",0,20,-0.10149664414539128
+corr,"[""pericalcarine"", ""VLa""]",0,20,-0.100240713585065
+sd,"[""caudalmiddlefrontal""]",20,0,0.09998505387223261
+sd,"[""isthmuscingulate""]",20,0,0.09844258448335454
+corr,"[""frontalpole"", ""rostralmiddlefrontal""]",20,0,0.09802938158374984
+mean,"[""LD""]",0,20,-0.09763867340350171
+corr,"[""caudalmiddlefrontal"", ""entorhinal""]",20,0,0.09739175138864783
+corr,"[""CM"", ""VLp""]",20,0,0.09590368027377089
+corr,"[""lateralorbitofrontal"", ""VA""]",0,20,-0.09508195142304496
+corr,"[""cuneus"", ""fusiform""]",0,20,-0.0945666446231064
+corr,"[""pericalcarine"", ""superiorfrontal""]",0,20,-0.09337469225583314
+mean,"[""temporalpole""]",20,0,0.09315745341161209
+sd,"[""frontalpole""]",20,0,0.09279775976950314
+corr,"[""fusiform"", ""superiorfrontal""]",0,20,-0.09253831179942569
+corr,"[""caudalmiddlefrontal"", ""parahippocampal""]",0,20,-0.09052102924845017
+sd,"[""PUL""]",20,0,0.0905044678582794
+corr,"[""precuneus"", ""PUL""]",0,20,-0.09029810782378248
+corr,"[""rostralmiddlefrontal"", ""rostralanteriorcingulate""]",0,20,-0.09016355145638946
+corr,"[""cuneus"", ""superiorfrontal""]",0,20,-0.09004067335343022
+corr,"[""AV"", ""VLp""]",20,0,0.0895859473296224
+corr,"[""AV"", ""VA""]",20,0,0.08944641599371225
+corr,"[""medialorbitofrontal"", ""precuneus""]",0,20,-0.0890381153921581
+corr,"[""caudalanteriorcingulate"", ""PUL""]",0,20,-0.08893564507546262
+corr,"[""medialorbitofrontal"", ""PUL""]",0,20,-0.08870315477638166
+corr,"[""rostralanteriorcingulate"", ""PUL""]",0,20,-0.08867241146490303
+corr,"[""medialorbitofrontal"", ""parahippocampal""]",0,20,-0.08758644775588167
+corr,"[""rostralanteriorcingulate"", ""MD""]",0,20,-0.08699670783574878
+corr,"[""caudalanteriorcingulate"", ""superiorparietal""]",0,20,-0.0869205822080372
+corr,"[""lingual"", ""VLp""]",20,0,0.08675033817946834
+mean,"[""isthmuscingulate""]",20,0,0.0865368553626974
+corr,"[""entorhinal"", ""frontalpole""]",0,20,-0.0864035388109213
+sd,"[""posteriorcingulate""]",20,0,0.08508672148546753
+corr,"[""caudalanteriorcingulate"", ""medialorbitofrontal""]",20,0,0.08499211666428494
+corr,"[""medialorbitofrontal"", ""rostralanteriorcingulate""]",20,0,0.08482826960031656
+corr,"[""posteriorcingulate"", ""CM""]",20,0,0.08480005093852401
+corr,"[""lingual"", ""superiorfrontal""]",0,20,-0.08379935249364226
+corr,"[""superiorparietal"", ""VLp""]",20,0,0.08379298809146149
+corr,"[""caudalanteriorcingulate"", ""isthmuscingulate""]",20,0,0.08357545623286237
+corr,"[""medialorbitofrontal"", ""rostralmiddlefrontal""]",20,0,0.08334575841500097
+sd,"[""insula""]",20,0,0.08334134145774529
+corr,"[""posteriorcingulate"", ""superiorparietal""]",0,20,-0.08298890746956464
+corr,"[""fusiform"", ""parahippocampal""]",20,0,0.08258104792200006
+corr,"[""caudalmiddlefrontal"", ""paracentral""]",0,20,-0.08231575088025511
+corr,"[""VA"", ""VLa""]",20,0,0.08210973332409964
+sd,"[""parahippocampal""]",1,19,-0.08091674500653735
+corr,"[""medialorbitofrontal"", ""posteriorcingulate""]",20,0,0.08066113044571846
+corr,"[""parahippocampal"", ""MD""]",0,20,-0.08013582460243636
+corr,"[""pericalcarine"", ""AV""]",0,20,-0.08011973370133064
+sd,"[""precuneus""]",20,0,0.07985349388639731
+corr,"[""lateraloccipital"", ""superiorparietal""]",0,20,-0.07924773799774029
+corr,"[""medialorbitofrontal"", ""MD""]",0,20,-0.07893170412694413
+corr,"[""frontalpole"", ""temporalpole""]",0,20,-0.07885489438968567
+mean,"[""lateraloccipital""]",20,0,0.07791436777042551
+corr,"[""temporalpole"", ""VPL""]",20,0,0.07779280705658938
+corr,"[""caudalanteriorcingulate"", ""CM""]",20,0,0.07770893611126098
+corr,"[""lingual"", ""paracentral""]",0,20,-0.07767386992977164
+mean,"[""pericalcarine""]",20,0,0.07713464663557282
+corr,"[""LD"", ""VA""]",20,0,0.0762856691247276
+corr,"[""rostralanteriorcingulate"", ""CM""]",20,0,0.07580570321218079
+mean,"[""lateralorbitofrontal""]",20,0,0.07574528674351065
+corr,"[""isthmuscingulate"", ""CM""]",20,0,0.07535758633566682
+corr,"[""entorhinal"", ""superiorparietal""]",20,0,0.07519860444223245
+corr,"[""superiorparietal"", ""VLa""]",20,0,0.07486089062102425
+corr,"[""caudalmiddlefrontal"", ""fusiform""]",20,0,0.07476082673922838
+corr,"[""isthmuscingulate"", ""VLp""]",20,0,0.07467445943190845
+corr,"[""fusiform"", ""PUL""]",20,0,0.07462116153708198
+corr,"[""fusiform"", ""lingual""]",20,0,0.07447494364586729
+corr,"[""rostralmiddlefrontal"", ""temporalpole""]",0,20,-0.07447240344469064
+corr,"[""insula"", ""superiorfrontal""]",0,20,-0.07436945870412943
+corr,"[""lateraloccipital"", ""VLa""]",20,0,0.07394771022576477
+corr,"[""entorhinal"", ""parahippocampal""]",20,0,0.0738539732535502
+corr,"[""caudalanteriorcingulate"", ""paracentral""]",20,0,0.07359930813083838
+corr,"[""lingual"", ""parahippocampal""]",20,0,0.07328775482056891
+corr,"[""CM"", ""MD""]",20,0,0.07322459087869394
+corr,"[""cuneus"", ""frontalpole""]",0,20,-0.07303288712545253
+corr,"[""parahippocampal"", ""CM""]",0,20,-0.07249255477929448
+corr,"[""paracentral"", ""VLp""]",20,0,0.07187841313746932
+corr,"[""parahippocampal"", ""temporalpole""]",0,20,-0.07170494927011264
+corr,"[""rostralanteriorcingulate"", ""VA""]",0,20,-0.07158718491808823
+corr,"[""VLp"", ""VPL""]",20,0,0.07148066646143156
+corr,"[""frontalpole"", ""fusiform""]",0,20,-0.07137513122142085
+corr,"[""frontalpole"", ""VLp""]",20,0,0.07108547920209084
+corr,"[""insula"", ""superiorparietal""]",0,20,-0.07058713589585099
+corr,"[""MD"", ""VLp""]",20,0,0.07026116510697653
+corr,"[""isthmuscingulate"", ""PUL""]",0,20,-0.06959178990275436
+corr,"[""caudalanteriorcingulate"", ""VLa""]",0,20,-0.0690434306710841
+corr,"[""isthmuscingulate"", ""rostralanteriorcingulate""]",0,20,-0.06874223814433085
+mean,"[""VA""]",0,20,-0.06760560638330751
+corr,"[""lateralorbitofrontal"", ""VPL""]",0,20,-0.06750308341412548
+corr,"[""fusiform"", ""isthmuscingulate""]",20,0,0.06674190289051117
+corr,"[""superiorfrontal"", ""VLa""]",0,20,-0.06623645556923122
+corr,"[""rostralanteriorcingulate"", ""LD""]",0,20,-0.06504048688307323
+corr,"[""cuneus"", ""VPL""]",20,0,0.06503816905633855
+corr,"[""insula"", ""parahippocampal""]",0,20,-0.06462282831336405
+sd,"[""fusiform""]",20,0,0.06432861207861565
+corr,"[""superiorfrontal"", ""LD""]",0,20,-0.06414821078993586
+corr,"[""cuneus"", ""medialorbitofrontal""]",0,20,-0.06391241696936259
+mean,"[""fusiform""]",20,0,0.06381258428366993
+corr,"[""AV"", ""VPL""]",0,20,-0.06311635246935463
+corr,"[""lateralorbitofrontal"", ""LD""]",20,0,0.06273488135639407
+corr,"[""isthmuscingulate"", ""superiorfrontal""]",0,20,-0.06272755590348056
+corr,"[""superiorfrontal"", ""VA""]",0,20,-0.06239269286341376
+corr,"[""parahippocampal"", ""superiorfrontal""]",0,20,-0.06186688254963083
+sd,"[""CM""]",20,0,0.06169725913566031
+corr,"[""rostralmiddlefrontal"", ""superiorfrontal""]",20,0,0.06074664303443592
+corr,"[""lingual"", ""MD""]",0,20,-0.06061401282392542
+corr,"[""temporalpole"", ""LD""]",20,0,0.06054617835350634
+corr,"[""rostralanteriorcingulate"", ""temporalpole""]",20,0,0.05976572850037558
+corr,"[""MD"", ""VPL""]",20,0,0.05939904855853735
+corr,"[""CM"", ""VPL""]",20,0,0.05901270663530113
+mean,"[""caudalmiddlefrontal""]",20,0,0.05855703234603642
+corr,"[""frontalpole"", ""lateralorbitofrontal""]",20,0,0.058159444358341625
+corr,"[""isthmuscingulate"", ""lingual""]",20,0,0.05796799503173557
+corr,"[""medialorbitofrontal"", ""superiorfrontal""]",20,0,0.05758559242846091
+corr,"[""parahippocampal"", ""AV""]",20,0,0.057441253728060214
+corr,"[""caudalmiddlefrontal"", ""VPL""]",0,20,-0.05735304368779097
+corr,"[""caudalmiddlefrontal"", ""cuneus""]",0,20,-0.057239654162272856
+corr,"[""caudalmiddlefrontal"", ""frontalpole""]",20,0,0.05703267505799418
+corr,"[""medialorbitofrontal"", ""VA""]",0,20,-0.056775417777624806
+mean,"[""superiorfrontal""]",0,20,-0.05676405815442587
+corr,"[""caudalmiddlefrontal"", ""pericalcarine""]",0,20,-0.0566368747778165
+corr,"[""frontalpole"", ""VPL""]",20,0,0.056540619263024484
+corr,"[""cuneus"", ""lateralorbitofrontal""]",0,20,-0.056483556479718554
+mean,"[""CM""]",0,20,-0.05611941979370492
+corr,"[""AV"", ""CM""]",20,0,0.0559252789889366
+corr,"[""frontalpole"", ""parahippocampal""]",0,20,-0.055453109393007516
+corr,"[""rostralanteriorcingulate"", ""VLa""]",0,20,-0.05523823133476977
+corr,"[""entorhinal"", ""CM""]",0,20,-0.05519643708850745
+corr,"[""isthmuscingulate"", ""posteriorcingulate""]",20,0,0.05462372604814651
+corr,"[""rostralmiddlefrontal"", ""paracentral""]",20,0,0.05437823869937445
+corr,"[""insula"", ""lateraloccipital""]",0,20,-0.05437221912090171
+corr,"[""cuneus"", ""rostralmiddlefrontal""]",0,20,-0.05408391782071124
+corr,"[""fusiform"", ""temporalpole""]",20,0,0.0535099985176246
+corr,"[""parahippocampal"", ""PUL""]",0,20,-0.053066818628185665
+corr,"[""lateraloccipital"", ""LD""]",20,0,0.05264782842166251
+corr,"[""caudalmiddlefrontal"", ""LD""]",20,0,0.05213063814217654
+corr,"[""lateralorbitofrontal"", ""PUL""]",0,20,-0.05206228674630935
+sd,"[""superiorparietal""]",20,0,0.051978811114460344
+corr,"[""lateralorbitofrontal"", ""rostralmiddlefrontal""]",20,0,0.05152275761526546
+corr,"[""posteriorcingulate"", ""VLp""]",0,20,-0.05141593102515927
+corr,"[""frontalpole"", ""VA""]",20,0,0.05133261048146387
+corr,"[""isthmuscingulate"", ""lateraloccipital""]",20,0,0.05129733506828825
+corr,"[""isthmuscingulate"", ""parahippocampal""]",0,20,-0.050949254816700096
+corr,"[""paracentral"", ""PUL""]",20,0,0.05064625464621186
+corr,"[""frontalpole"", ""insula""]",20,0,0.05042202331122921
+corr,"[""rostralanteriorcingulate"", ""VPL""]",20,0,0.05041008379015902
+corr,"[""caudalmiddlefrontal"", ""CM""]",0,20,-0.049832247795603746
+corr,"[""caudalanteriorcingulate"", ""MD""]",0,20,-0.049786556124780244
+corr,"[""cuneus"", ""CM""]",20,0,0.049777801599964824
+corr,"[""frontalpole"", ""PUL""]",20,0,0.04968054353918594
+corr,"[""caudalanteriorcingulate"", ""posteriorcingulate""]",20,0,0.049201882794796994
+corr,"[""pericalcarine"", ""VPL""]",20,0,0.0491950895771067
+corr,"[""LD"", ""VLa""]",20,0,0.048768546933294646
+sd,"[""temporalpole""]",1,19,-0.048712616549317786
+corr,"[""lateralorbitofrontal"", ""posteriorcingulate""]",0,20,-0.04852786907182781
+corr,"[""fusiform"", ""VPL""]",20,0,0.04832597833332743
+corr,"[""pericalcarine"", ""PUL""]",0,20,-0.048055966158348645
+corr,"[""superiorfrontal"", ""VLp""]",0,20,-0.047983983981760556
+corr,"[""precuneus"", ""rostralanteriorcingulate""]",0,20,-0.04747754969151792
+mean,"[""cuneus""]",20,0,0.04746030199126676
+corr,"[""insula"", ""CM""]",20,0,0.04726893983178425
+corr,"[""superiorparietal"", ""temporalpole""]",0,20,-0.047247017460849694
+corr,"[""cuneus"", ""MD""]",0,20,-0.0472085625199352
+corr,"[""frontalpole"", ""AV""]",20,0,0.04713422506980124
+sd,"[""LD""]",20,0,0.046852427169414054
+corr,"[""insula"", ""VA""]",0,20,-0.04678494101060436
+corr,"[""temporalpole"", ""MD""]",20,0,0.046711371967834314
+corr,"[""lingual"", ""VPL""]",20,0,0.04668944836916633
+corr,"[""cuneus"", ""temporalpole""]",0,20,-0.046579702856420505
+corr,"[""caudalanteriorcingulate"", ""lateraloccipital""]",0,20,-0.04653409612316982
+corr,"[""AV"", ""MD""]",20,0,0.046260594350705384
+corr,"[""paracentral"", ""temporalpole""]",0,20,-0.04605304349866569
+corr,"[""isthmuscingulate"", ""rostralmiddlefrontal""]",20,0,0.046043858256847606
+corr,"[""lateralorbitofrontal"", ""CM""]",0,20,-0.046016511801692445
+corr,"[""pericalcarine"", ""LD""]",0,20,-0.04589253239107889
+corr,"[""rostralmiddlefrontal"", ""parahippocampal""]",20,0,0.045727413287571
+corr,"[""temporalpole"", ""PUL""]",20,0,0.045720575220585744
+corr,"[""caudalmiddlefrontal"", ""rostralanteriorcingulate""]",20,0,0.045546194178412866
+corr,"[""rostralmiddlefrontal"", ""LD""]",0,20,-0.044958866223497304
+corr,"[""frontalpole"", ""isthmuscingulate""]",0,20,-0.044697813232250534
+corr,"[""pericalcarine"", ""CM""]",0,20,-0.044694182723546055
+corr,"[""entorhinal"", ""insula""]",20,0,0.044524476822466186
+corr,"[""frontalpole"", ""lateraloccipital""]",0,20,-0.04448992954097638
+corr,"[""lingual"", ""precuneus""]",20,0,0.04425426400259875
+corr,"[""superiorparietal"", ""VA""]",20,0,0.044104589162397935
+corr,"[""caudalmiddlefrontal"", ""lateraloccipital""]",20,0,0.044039339268721694
+corr,"[""LD"", ""MD""]",20,0,0.04353493908314649
+corr,"[""isthmuscingulate"", ""paracentral""]",20,0,0.04342362266726353
+corr,"[""paracentral"", ""pericalcarine""]",20,0,0.0431461007393638
+mean,"[""caudalanteriorcingulate""]",0,20,-0.043001865861147806
+corr,"[""caudalanteriorcingulate"", ""fusiform""]",0,20,-0.04282149841890088
+corr,"[""lateraloccipital"", ""PUL""]",20,0,0.04276091465687565
+corr,"[""pericalcarine"", ""posteriorcingulate""]",20,0,0.04244629561228288
+corr,"[""lateralorbitofrontal"", ""VLp""]",20,0,0.04221448040584485
+corr,"[""cuneus"", ""insula""]",0,20,-0.04208325997046518
+corr,"[""PUL"", ""VA""]",20,0,0.04200943079430321
+corr,"[""lateraloccipital"", ""rostralmiddlefrontal""]",20,0,0.04198978626974651
+corr,"[""entorhinal"", ""lateraloccipital""]",20,0,0.04191440031909576
+corr,"[""posteriorcingulate"", ""temporalpole""]",20,0,0.041862666765338376
+corr,"[""MD"", ""VLa""]",20,0,0.04152728933566527
+corr,"[""precuneus"", ""VPL""]",20,0,0.04151207369646569
+corr,"[""lateralorbitofrontal"", ""VLa""]",20,0,0.04141614312933658
+corr,"[""lingual"", ""temporalpole""]",0,20,-0.040957659793414126
+corr,"[""entorhinal"", ""isthmuscingulate""]",0,20,-0.040937811654886365
+corr,"[""caudalanteriorcingulate"", ""precuneus""]",20,0,0.04054288887946337
+corr,"[""caudalanteriorcingulate"", ""AV""]",0,20,-0.04051334449641524
+corr,"[""insula"", ""lingual""]",20,0,0.04050162276391635
+corr,"[""precuneus"", ""AV""]",0,20,-0.040409542856355965
+corr,"[""CM"", ""LD""]",20,0,0.040015803242115226
+corr,"[""parahippocampal"", ""posteriorcingulate""]",20,0,0.03994444463065226
+corr,"[""lateralorbitofrontal"", ""superiorparietal""]",0,20,-0.03988434735524876
+corr,"[""parahippocampal"", ""rostralanteriorcingulate""]",20,0,0.03957886076406
+corr,"[""medialorbitofrontal"", ""paracentral""]",0,20,-0.039557329142003966
+corr,"[""posteriorcingulate"", ""rostralanteriorcingulate""]",20,0,0.039547015670970846
+corr,"[""cuneus"", ""LD""]",20,0,0.03904578658388549
+corr,"[""lateralorbitofrontal"", ""rostralanteriorcingulate""]",0,20,-0.03889216269468938
+corr,"[""paracentral"", ""rostralanteriorcingulate""]",20,0,0.03854514884158362
+corr,"[""isthmuscingulate"", ""VA""]",0,20,-0.038477324060964366
+corr,"[""insula"", ""pericalcarine""]",20,0,0.03820252211507906
+corr,"[""insula"", ""isthmuscingulate""]",0,20,-0.03819559118261538
+corr,"[""precuneus"", ""superiorfrontal""]",0,20,-0.03813921476223823
+corr,"[""caudalmiddlefrontal"", ""insula""]",0,20,-0.0377787512241307
+corr,"[""fusiform"", ""MD""]",0,20,-0.03776970619598182
+corr,"[""superiorparietal"", ""MD""]",0,20,-0.03765191982515926
+corr,"[""posteriorcingulate"", ""VPL""]",20,0,0.0374154267661481
+corr,"[""posteriorcingulate"", ""superiorfrontal""]",20,0,0.03731815967315562
+corr,"[""frontalpole"", ""paracentral""]",0,20,-0.03720072378333293
+corr,"[""fusiform"", ""medialorbitofrontal""]",0,20,-0.036848531163567434
+corr,"[""rostralmiddlefrontal"", ""pericalcarine""]",20,0,0.036483691811222844
+corr,"[""insula"", ""LD""]",20,0,0.03637133956002028
+corr,"[""rostralmiddlefrontal"", ""CM""]",20,0,0.036140471536057234
+corr,"[""lateraloccipital"", ""rostralanteriorcingulate""]",20,0,0.03608523561610222
+corr,"[""rostralanteriorcingulate"", ""AV""]",0,20,-0.03606417412175425
+corr,"[""fusiform"", ""CM""]",0,20,-0.03568076485351009
+corr,"[""cuneus"", ""VLa""]",20,0,0.035498067547631976
+corr,"[""lateraloccipital"", ""posteriorcingulate""]",0,20,-0.03545803005000157
+corr,"[""lateralorbitofrontal"", ""superiorfrontal""]",20,0,0.035050222366409284
+corr,"[""superiorparietal"", ""AV""]",20,0,0.03454482901991939
+corr,"[""frontalpole"", ""precuneus""]",0,20,-0.03446814113899606
+mean,"[""entorhinal""]",2,18,-0.03443212456102264
+corr,"[""caudalmiddlefrontal"", ""AV""]",0,20,-0.0343118056154957
+corr,"[""rostralanteriorcingulate"", ""superiorfrontal""]",0,20,-0.033975693874706864
+corr,"[""precuneus"", ""VA""]",0,20,-0.03381364062149911
+corr,"[""isthmuscingulate"", ""temporalpole""]",20,0,0.03340830018802852
+sd,"[""VLa""]",3,17,-0.03318494589657808
+corr,"[""cuneus"", ""precuneus""]",20,0,0.03313668778311394
+corr,"[""cuneus"", ""entorhinal""]",0,20,-0.032882791056251186
+corr,"[""temporalpole"", ""AV""]",20,0,0.032642640766453276
+corr,"[""lingual"", ""rostralanteriorcingulate""]",20,0,0.03257341550217552
+corr,"[""parahippocampal"", ""superiorparietal""]",20,0,0.03246292730248271
+corr,"[""lateralorbitofrontal"", ""AV""]",0,20,-0.03234828906180025
+corr,"[""entorhinal"", ""rostralmiddlefrontal""]",0,20,-0.032322346381183455
+corr,"[""PUL"", ""VLa""]",20,0,0.03205756042144743
+corr,"[""lateralorbitofrontal"", ""medialorbitofrontal""]",20,0,0.031545765340087614
+corr,"[""fusiform"", ""posteriorcingulate""]",19,1,0.03134709275133226
+corr,"[""rostralmiddlefrontal"", ""VLp""]",20,0,0.03113879695980054
+corr,"[""fusiform"", ""rostralmiddlefrontal""]",1,19,-0.03109138233883028
+corr,"[""superiorparietal"", ""LD""]",20,0,0.030975047098456082
+corr,"[""lateraloccipital"", ""VPL""]",20,0,0.03096135681588928
+corr,"[""rostralmiddlefrontal"", ""precuneus""]",20,0,0.030840778411814318
+corr,"[""medialorbitofrontal"", ""AV""]",1,19,-0.030751831286181613
+corr,"[""caudalanteriorcingulate"", ""temporalpole""]",20,0,0.03053975610426534
+corr,"[""lateraloccipital"", ""AV""]",20,0,0.03046167996344392
+corr,"[""caudalmiddlefrontal"", ""PUL""]",0,20,-0.030030149208755002
+corr,"[""paracentral"", ""VPL""]",20,0,0.02983503305353487
+corr,"[""lateraloccipital"", ""temporalpole""]",0,20,-0.029793708991687123
+corr,"[""fusiform"", ""lateralorbitofrontal""]",20,0,0.02964835556792398
+corr,"[""entorhinal"", ""posteriorcingulate""]",0,20,-0.02955665532688658
+corr,"[""superiorfrontal"", ""AV""]",0,20,-0.029417870919317753
+mean,"[""VPL""]",16,4,0.029335118658991126
+corr,"[""caudalmiddlefrontal"", ""temporalpole""]",20,0,0.02923724508360223
+corr,"[""precuneus"", ""LD""]",0,20,-0.029222062276947135
+corr,"[""caudalanteriorcingulate"", ""VLp""]",0,20,-0.02918629431372382
+corr,"[""medialorbitofrontal"", ""temporalpole""]",0,20,-0.029174695376354927
+corr,"[""rostralmiddlefrontal"", ""PUL""]",0,20,-0.028915148875654505
+corr,"[""lingual"", ""CM""]",0,20,-0.02857783714507762
+mean,"[""VLa""]",1,19,-0.02855397247041237
+corr,"[""precuneus"", ""CM""]",20,0,0.02823729705605967
+corr,"[""caudalanteriorcingulate"", ""lingual""]",0,20,-0.027861574026305912
+sd,"[""rostralmiddlefrontal""]",19,1,0.027216296429690638
+corr,"[""insula"", ""VLa""]",0,20,-0.026852404519356065
+sd,"[""caudalanteriorcingulate""]",1,19,-0.02681250104613459
+corr,"[""lateralorbitofrontal"", ""parahippocampal""]",0,20,-0.026602887722370995
+mean,"[""VLp""]",1,19,-0.026564062448977126
+mean,"[""precuneus""]",20,0,0.0265348056102285
+corr,"[""MD"", ""VA""]",20,0,0.026410353384754132
+corr,"[""entorhinal"", ""medialorbitofrontal""]",0,20,-0.026298906559717845
+corr,"[""frontalpole"", ""rostralanteriorcingulate""]",19,1,0.02618303210665294
+corr,"[""lingual"", ""PUL""]",19,1,0.02555259322752637
+corr,"[""superiorfrontal"", ""CM""]",19,1,0.025516951837801727
+corr,"[""insula"", ""precuneus""]",1,19,-0.02526058679968398
+corr,"[""lateraloccipital"", ""superiorfrontal""]",0,20,-0.025187298327122097
+corr,"[""paracentral"", ""superiorfrontal""]",0,20,-0.02518141179486217
+corr,"[""medialorbitofrontal"", ""pericalcarine""]",0,20,-0.025128104298592607
+corr,"[""lateralorbitofrontal"", ""pericalcarine""]",20,0,0.02500359442431379
+corr,"[""temporalpole"", ""VLp""]",20,0,0.024988442551826074
+corr,"[""frontalpole"", ""MD""]",20,0,0.024747595365632806
+corr,"[""fusiform"", ""AV""]",1,19,-0.024706779835736055
+corr,"[""caudalmiddlefrontal"", ""superiorparietal""]",20,0,0.024403441900766765
+corr,"[""lateralorbitofrontal"", ""temporalpole""]",0,20,-0.023766229199180387
+corr,"[""caudalanteriorcingulate"", ""caudalmiddlefrontal""]",20,0,0.023726744687374034
+corr,"[""lateraloccipital"", ""parahippocampal""]",20,0,0.023413449666124717
+corr,"[""fusiform"", ""VLp""]",19,1,0.023344660549382574
+corr,"[""rostralmiddlefrontal"", ""posteriorcingulate""]",1,19,-0.022972808983628107
+corr,"[""lateraloccipital"", ""lingual""]",1,19,-0.022908791379109884
+corr,"[""posteriorcingulate"", ""LD""]",1,19,-0.0228118753791225
+corr,"[""rostralmiddlefrontal"", ""AV""]",0,20,-0.022732208612396575
+corr,"[""frontalpole"", ""medialorbitofrontal""]",20,0,0.02264866423542424
+corr,"[""CM"", ""VA""]",20,0,0.022459188943577783
+corr,"[""AV"", ""PUL""]",20,0,0.022273135792785146
+corr,"[""entorhinal"", ""VPL""]",0,20,-0.022158704496781215
+corr,"[""caudalmiddlefrontal"", ""isthmuscingulate""]",2,18,-0.021888976148860255
+corr,"[""superiorfrontal"", ""VPL""]",1,19,-0.021486019690787426
+corr,"[""isthmuscingulate"", ""AV""]",1,19,-0.021241316297572727
+corr,"[""caudalmiddlefrontal"", ""lingual""]",0,20,-0.021228293381706308
+corr,"[""caudalmiddlefrontal"", ""rostralmiddlefrontal""]",20,0,0.021003077653067383
+corr,"[""rostralmiddlefrontal"", ""VA""]",0,20,-0.02099449145139904
+corr,"[""insula"", ""VLp""]",20,0,0.020851470484167203
+corr,"[""frontalpole"", ""LD""]",19,1,0.020719830223105883
+mean,"[""medialorbitofrontal""]",19,1,0.020663757780103972
+corr,"[""insula"", ""posteriorcingulate""]",20,0,0.02000838980683114
+corr,"[""parahippocampal"", ""LD""]",19,1,0.019931713658460352
+corr,"[""lateralorbitofrontal"", ""paracentral""]",1,19,-0.019750263611470434
+corr,"[""frontalpole"", ""posteriorcingulate""]",1,19,-0.019730849824645506
+corr,"[""insula"", ""VPL""]",20,0,0.01942353318757383
+corr,"[""cuneus"", ""paracentral""]",16,4,0.0193606351071681
+corr,"[""rostralmiddlefrontal"", ""VLa""]",18,2,0.01915588031092571
+corr,"[""precuneus"", ""VLp""]",20,0,0.019123800511225197
+corr,"[""isthmuscingulate"", ""VLa""]",19,1,0.018730642271073007
+corr,"[""entorhinal"", ""paracentral""]",20,0,0.0187130595146106
+corr,"[""pericalcarine"", ""superiorparietal""]",20,0,0.01864215800519438
+corr,"[""LD"", ""PUL""]",17,3,0.018607164253371295
+corr,"[""insula"", ""lateralorbitofrontal""]",19,1,0.018600157096466258
+corr,"[""insula"", ""rostralmiddlefrontal""]",1,19,-0.018293246036486865
+corr,"[""caudalanteriorcingulate"", ""lateralorbitofrontal""]",18,2,0.01821147224052019
+corr,"[""cuneus"", ""VA""]",0,20,-0.018061251806328914
+corr,"[""rostralanteriorcingulate"", ""superiorparietal""]",0,20,-0.017966163304151496
+corr,"[""frontalpole"", ""lingual""]",18,2,0.017831676793420473
+corr,"[""frontalpole"", ""CM""]",19,1,0.017747100230390327
+mean,"[""frontalpole""]",1,19,-0.01769275498264052
+mean,"[""insula""]",19,1,0.017680124690278562
+corr,"[""fusiform"", ""insula""]",19,1,0.017650544240606563
+corr,"[""caudalmiddlefrontal"", ""VLp""]",20,0,0.017607978669520893
+corr,"[""entorhinal"", ""precuneus""]",0,20,-0.017403594796516323
+corr,"[""pericalcarine"", ""VLp""]",0,20,-0.017194072395036994
+corr,"[""entorhinal"", ""PUL""]",0,20,-0.01717587058085551
+corr,"[""precuneus"", ""superiorparietal""]",0,20,-0.017015688086086937
+corr,"[""CM"", ""VLa""]",4,16,-0.016825137510027347
+corr,"[""insula"", ""PUL""]",18,2,0.0167885536020849
+corr,"[""pericalcarine"", ""rostralanteriorcingulate""]",19,1,0.01678450099983169
+corr,"[""paracentral"", ""AV""]",18,2,0.016760987940793476
+corr,"[""AV"", ""LD""]",1,19,-0.01673041524989023
+corr,"[""temporalpole"", ""VA""]",2,18,-0.01595989192463011
+corr,"[""rostralmiddlefrontal"", ""VPL""]",20,0,0.01590940382896474
+corr,"[""superiorfrontal"", ""superiorparietal""]",1,19,-0.015897930449670278
+sd,"[""VA""]",17,3,0.015819766659750944
+corr,"[""isthmuscingulate"", ""LD""]",1,19,-0.015818137685108025
+corr,"[""parahippocampal"", ""precuneus""]",1,19,-0.015811406945479077
+corr,"[""parahippocampal"", ""pericalcarine""]",19,1,0.015799490795645993
+corr,"[""lingual"", ""superiorparietal""]",1,19,-0.01579900316845105
+corr,"[""insula"", ""MD""]",2,18,-0.0156421271472608
+corr,"[""entorhinal"", ""MD""]",0,20,-0.015622742692190387
+corr,"[""precuneus"", ""VLa""]",1,19,-0.01562136189915952
+corr,"[""isthmuscingulate"", ""precuneus""]",18,2,0.015036061171402701
+corr,"[""superiorfrontal"", ""temporalpole""]",0,20,-0.014884306122332255
+corr,"[""entorhinal"", ""VA""]",0,20,-0.01484404747267334
+corr,"[""entorhinal"", ""pericalcarine""]",2,18,-0.01481025172601618
+corr,"[""cuneus"", ""isthmuscingulate""]",19,1,0.014450085804766585
+corr,"[""entorhinal"", ""AV""]",20,0,0.014338329693835047
+corr,"[""medialorbitofrontal"", ""LD""]",18,2,0.014172051085372681
+corr,"[""lateralorbitofrontal"", ""lingual""]",18,2,0.014142221285882745
+corr,"[""fusiform"", ""precuneus""]",18,2,0.013843681128123078
+corr,"[""insula"", ""AV""]",3,17,-0.013785413958856468
+corr,"[""caudalmiddlefrontal"", ""superiorfrontal""]",18,2,0.013492899924124165
+corr,"[""cuneus"", ""PUL""]",19,1,0.013422861488000403
+corr,"[""lateralorbitofrontal"", ""precuneus""]",1,19,-0.01333238126012259
+corr,"[""fusiform"", ""superiorparietal""]",17,3,0.013165097085958245
+corr,"[""entorhinal"", ""superiorfrontal""]",0,20,-0.01303845568374879
+corr,"[""frontalpole"", ""pericalcarine""]",1,19,-0.012784436270008744
+mean,"[""rostralmiddlefrontal""]",18,2,0.012742547888795613
+corr,"[""isthmuscingulate"", ""pericalcarine""]",18,2,0.012622446452270989
+sd,"[""MD""]",15,5,0.01254959460006282
+corr,"[""temporalpole"", ""VLa""]",2,18,-0.012312505481427918
+mean,"[""lingual""]",3,17,-0.01228124305918605
+corr,"[""lateraloccipital"", ""medialorbitofrontal""]",1,19,-0.012228364149831136
+corr,"[""rostralanteriorcingulate"", ""VLp""]",1,19,-0.011463899578475815
+corr,"[""isthmuscingulate"", ""superiorparietal""]",19,1,0.010930780802272966
+corr,"[""parahippocampal"", ""VPL""]",1,19,-0.010900333578110016
+corr,"[""isthmuscingulate"", ""lateralorbitofrontal""]",1,19,-0.01079170866829585
+corr,"[""fusiform"", ""VA""]",2,18,-0.010782524745336801
+corr,"[""lingual"", ""AV""]",17,3,0.010721857827080076
+corr,"[""LD"", ""VLp""]",19,1,0.010714554630578178
+corr,"[""insula"", ""medialorbitofrontal""]",14,6,0.010645947503101157
+corr,"[""lateraloccipital"", ""VA""]",17,3,0.01058396734796068
+corr,"[""fusiform"", ""rostralanteriorcingulate""]",18,2,0.010449294856153087
+corr,"[""paracentral"", ""MD""]",2,18,-0.01043575471987612
+corr,"[""fusiform"", ""lateraloccipital""]",16,4,0.010374709695493547
+corr,"[""cuneus"", ""rostralanteriorcingulate""]",17,3,0.010032378035717035
+corr,"[""superiorparietal"", ""VPL""]",2,18,-0.00989819007200699
+corr,"[""paracentral"", ""precuneus""]",18,2,0.009881959164005066
+corr,"[""parahippocampal"", ""VA""]",17,3,0.00973297113236252
+corr,"[""fusiform"", ""VLa""]",2,18,-0.00971835262111249
+corr,"[""pericalcarine"", ""temporalpole""]",16,4,0.009582453693850237
+corr,"[""insula"", ""paracentral""]",17,3,0.00944581217897722
+corr,"[""frontalpole"", ""superiorfrontal""]",16,4,0.009239291260780998
+sd,"[""entorhinal""]",4,16,-0.009224979869469487
+corr,"[""insula"", ""temporalpole""]",5,15,-0.009061828610170991
+corr,"[""lingual"", ""LD""]",2,18,-0.009035277110108339
+corr,"[""medialorbitofrontal"", ""VPL""]",17,3,0.008951673789118831
+corr,"[""superiorparietal"", ""PUL""]",3,17,-0.008546666065529568
+corr,"[""lingual"", ""posteriorcingulate""]",17,3,0.008543021511625361
+sd,"[""lateraloccipital""]",16,4,0.00837808521385653
+corr,"[""cuneus"", ""lingual""]",6,14,-0.008075915520248774
+corr,"[""caudalmiddlefrontal"", ""precuneus""]",5,15,-0.007761892671736723
+corr,"[""superiorparietal"", ""CM""]",17,3,0.007599723765880027
+corr,"[""cuneus"", ""parahippocampal""]",17,3,0.007582692775139348
+corr,"[""paracentral"", ""parahippocampal""]",3,17,-0.007575890927770871
+corr,"[""lingual"", ""VLa""]",4,16,-0.007554116544362811
+corr,"[""rostralmiddlefrontal"", ""superiorparietal""]",17,3,0.007502419695334379
+corr,"[""fusiform"", ""LD""]",6,14,-0.007418094319169964
+corr,"[""lingual"", ""medialorbitofrontal""]",2,18,-0.007122135820994363
+corr,"[""lateraloccipital"", ""MD""]",3,17,-0.0070225148137498
+corr,"[""parahippocampal"", ""VLa""]",3,17,-0.00702052838395425
+corr,"[""lateraloccipital"", ""precuneus""]",0,20,-0.006936762002120389
+corr,"[""entorhinal"", ""temporalpole""]",5,15,-0.006923451939475779
+corr,"[""VA"", ""VLp""]",16,4,0.0064630739485297736
+corr,"[""caudalmiddlefrontal"", ""medialorbitofrontal""]",4,16,-0.006383089049501767
+corr,"[""LD"", ""VPL""]",3,17,-0.006371129428305852
+corr,"[""entorhinal"", ""lingual""]",5,15,-0.006225591693856939
+corr,"[""paracentral"", ""VLa""]",4,16,-0.005877035007730368
+corr,"[""lateraloccipital"", ""pericalcarine""]",13,7,0.005865690272375231
+corr,"[""insula"", ""rostralanteriorcingulate""]",6,14,-0.005823762817671602
+corr,"[""caudalanteriorcingulate"", ""pericalcarine""]",14,6,0.005757955848598332
+corr,"[""cuneus"", ""posteriorcingulate""]",15,5,0.005652583127880468
+corr,"[""cuneus"", ""AV""]",4,16,-0.005427606790496335
+corr,"[""entorhinal"", ""LD""]",13,7,0.005372244437313244
+corr,"[""medialorbitofrontal"", ""superiorparietal""]",4,16,-0.005122655401821563
+mean,"[""posteriorcingulate""]",13,7,0.0049881313113037664
+corr,"[""paracentral"", ""VA""]",14,6,0.004690204054240961
+sd,"[""rostralanteriorcingulate""]",5,15,-0.004671420246505565
+corr,"[""caudalanteriorcingulate"", ""rostralmiddlefrontal""]",7,13,-0.0046371763368949935
+corr,"[""entorhinal"", ""lateralorbitofrontal""]",9,11,-0.004489012643282364
+corr,"[""entorhinal"", ""VLa""]",6,14,-0.004376716868822366
+corr,"[""caudalanteriorcingulate"", ""superiorfrontal""]",11,9,0.004295411733062661
+corr,"[""lateraloccipital"", ""CM""]",6,14,-0.004199636163611622
+corr,"[""medialorbitofrontal"", ""CM""]",13,7,0.004193190486071797
+corr,"[""precuneus"", ""temporalpole""]",14,6,0.0038854959044163652
+corr,"[""posteriorcingulate"", ""precuneus""]",7,13,-0.0038316553820439496
+corr,"[""medialorbitofrontal"", ""VLa""]",13,7,0.0035397976902516565
+corr,"[""caudalmiddlefrontal"", ""posteriorcingulate""]",14,6,0.0034604283071092154
+corr,"[""paracentral"", ""LD""]",16,4,0.0033615073050216825
+corr,"[""caudalmiddlefrontal"", ""VA""]",8,12,-0.003302896816460195
+corr,"[""medialorbitofrontal"", ""VLp""]",8,12,-0.003293073031668749
+corr,"[""caudalmiddlefrontal"", ""VLa""]",8,12,-0.003117190974745888
+corr,"[""caudalanteriorcingulate"", ""VPL""]",13,7,0.003063422670624939
+corr,"[""cuneus"", ""superiorparietal""]",11,9,0.0030462816359282793
+corr,"[""entorhinal"", ""VLp""]",6,14,-0.002752645130857294
+corr,"[""caudalanteriorcingulate"", ""frontalpole""]",14,6,0.002707018005139006
+corr,"[""parahippocampal"", ""VLp""]",14,6,0.0026689208272804472
+corr,"[""lingual"", ""VA""]",14,6,0.0025604876932529457
+corr,"[""lateralorbitofrontal"", ""MD""]",7,13,-0.002200152137329263
+corr,"[""caudalanteriorcingulate"", ""cuneus""]",12,8,0.0021998669719109796
+corr,"[""caudalanteriorcingulate"", ""insula""]",10,10,-0.002149150584814063
+corr,"[""caudalanteriorcingulate"", ""entorhinal""]",12,8,-0.002062917977815136
+corr,"[""temporalpole"", ""CM""]",12,8,0.001809110680556764
+corr,"[""paracentral"", ""CM""]",7,13,-0.0018008294931592943
+corr,"[""pericalcarine"", ""precuneus""]",11,9,-0.0016138281310184525
+corr,"[""frontalpole"", ""superiorparietal""]",7,13,-0.0015609911571392156
+corr,"[""PUL"", ""VPL""]",11,9,0.0015234614876883095
+corr,"[""caudalanteriorcingulate"", ""LD""]",11,9,0.0014532554110211892
+corr,"[""entorhinal"", ""fusiform""]",10,10,-0.0014215443046891201
+sd,"[""VLp""]",7,13,-0.0005155486525991744
+sd,"[""medialorbitofrontal""]",11,9,-0.00045227916757456765
+corr,"[""lingual"", ""rostralmiddlefrontal""]",10,10,0.0003934760336272875
+corr,"[""lateraloccipital"", ""lateralorbitofrontal""]",6,14,0.0003510287061714453
+corr,"[""entorhinal"", ""rostralanteriorcingulate""]",12,8,-0.0003032425290834705
