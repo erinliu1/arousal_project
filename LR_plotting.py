@@ -140,6 +140,9 @@ def plot_roi_comparison(model, length):
             ax.plot(lower, positions, "|", color=color, markersize=24, markeredgewidth=5)
             ax.plot(upper, positions, "|", color=color, markersize=24, markeredgewidth=5)
             ax.plot(points, positions, "o", color=color, markersize=19, zorder=3)
+            for position, point in zip(positions, points):
+                ax.text(0.025, position, f"{point:.2%}", transform=ax.get_yaxis_transform(),
+                        ha="left", va="center", color=color)
             if metric == "segment_weighted_balanced_accuracy":
                 ax.axvline(0.5, color="0.4", linestyle=":", linewidth=4.5, zorder=0)
             ax.set_title(title, pad=20)

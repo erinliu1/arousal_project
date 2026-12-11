@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib.patheffects as path_effects
 import matplotlib.pyplot as plt
 from sklearn.metrics import balanced_accuracy_score
 
@@ -83,6 +84,7 @@ def visualize_nested_lopo(visible_rows=None):
     fig, axes = plt.subplots(1, 3, figsize=(28, max(8, n_models*1.6)), sharex=True,
                              sharey=True, layout="constrained")
     colors = ("tab:blue", "tab:green", "#df65a0")
+    label_outline = [path_effects.withStroke(linewidth=2.5, foreground="white")]
     for ax, (metric, title, _, _), color in zip(axes, metrics, colors):
         points = shown[metric]
         lower = shown[f"{metric}_ci_2.5"]
@@ -92,6 +94,10 @@ def visualize_nested_lopo(visible_rows=None):
         ax.plot(lower, visible_positions, "|", color=color, markersize=26, markeredgewidth=5)
         ax.plot(upper, visible_positions, "|", color=color, markersize=26, markeredgewidth=5)
         ax.plot(points, visible_positions, "o", color=color, markersize=21)
+        for position, model, point in zip(visible_positions, shown["model"], points):
+            label_x = 0.58 if metric == "nonresponsive_recall" and model == "LR_motion_only" else 0.025
+            ax.text(label_x, position, f"{point:.2%}", ha="left", va="center", fontsize=30, color=color,
+                    path_effects=label_outline, zorder=4)
         if metric == "segment_weighted_balanced_accuracy":
             ax.axvline(0.5, color="0.4", linestyle=":", linewidth=5, zorder=0)
         ax.set_yticks(positions, results["label"].tolist())
