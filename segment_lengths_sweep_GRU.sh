@@ -6,14 +6,14 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
 #SBATCH --time=24:00:00
-#SBATCH --array=0-199
+#SBATCH --array=0-95
 #SBATCH --mail-user=erinliu@mit.edu
 #SBATCH --mail-type=FAIL,TIME_LIMIT
 #SBATCH --output=logs/segment_sweep_%A_%a.out
 #SBATCH --error=logs/segment_sweep_%A_%a.err
 
 # Submit: sbatch segment_lengths_sweep_GRU.sh
-# Default: complete all missing inner scores across GRU variants and segment lengths.
+# Default: complete 96 missing 10-TR inner scores, one configuration per array task.
 # After inner jobs finish, run segment_lengths_sweep_nested.py --audit.
 # After rankings are ready, submit the outer fits for lengths other than the completed 40 TR:
 # sbatch --array=0-29,40-89,100-149,160-179 segment_lengths_sweep_GRU.sh --stage outer
