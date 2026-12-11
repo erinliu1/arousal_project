@@ -167,9 +167,8 @@ class NestedLOPO:
         atomic_csv(pd.concat([f.iloc[[0]] for f in rankings.values()], ignore_index=True), path)
         return path
 
-    def evaluate(self, selected=None, *, coefficient_features=None):
-        if selected is None:
-            selected = pd.read_csv(self.select())
+    def outer_results(self, selected, *, collect_coefficients=False):
+        """Fit the outer folds with the selected C values and return results in memory."""
         selected = selected.set_index("outer_held_out_participant", verify_integrity=True)
         X, y, metadata, participants = self.data()
         frames, folds, coefficients = [], [], []
@@ -177,7 +176,7 @@ class NestedLOPO:
             c = float(selected.loc[outer, "C"])
             train, test = np.flatnonzero(participants != outer), np.flatnonzero(participants == outer)
             result = self.result(X, y, participants, train, test, c)
-            if coefficient_features is not None:
+            if collect_coefficients:
                 coefficients.append(result["model"].coef_[0].copy())
             metrics = self.metrics(y[test], np.asarray(result["predictions"]))
             folds.append(dict(fold=fold, outer_held_out_participant=outer, roi=self.label, C=c,
@@ -195,6 +194,14 @@ class NestedLOPO:
         folds = pd.DataFrame(folds)
         summary = self.metrics(predictions.label_binary.to_numpy(), predictions.prediction.to_numpy())
         summary["pooled_train_accuracy"] = np.average(folds.train_accuracy, weights=folds.n_train_segments)
+        return predictions, folds, summary, coefficients
+
+    def evaluate(self, selected=None, *, coefficient_features=None):
+        if selected is None:
+            selected = pd.read_csv(self.select())
+        predictions, folds, summary, coefficients = self.outer_results(
+            selected, collect_coefficients=coefficient_features is not None
+        )
         folder = self.root / "outer_LOPO" / self.label
         for name, frame in (("predictions.csv",predictions),("fold_results.csv",folds),("summary.csv",pd.DataFrame([summary]))):
             atomic_csv(frame, folder/name)
