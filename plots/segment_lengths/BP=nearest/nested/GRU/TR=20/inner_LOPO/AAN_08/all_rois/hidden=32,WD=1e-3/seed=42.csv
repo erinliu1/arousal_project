@@ -1,0 +1,2 @@
+model,segment_length,seed,outer_held_out_participant,hidden,WD,n_validation_segments,segment_pooled_balanced_accuracy
+GRU,20,42,AAN_08,32,0.001,4778,0.6908845119767071
