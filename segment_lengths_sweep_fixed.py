@@ -29,7 +29,8 @@ def run_task(model, length, seed):
     from all_rois import all_rois
     from GRU import ArousalDataset, get_folds, load_segments, run_fold
     from GRU_config import training_args
-    from LR import extract_features, load_motion_segments as load_motion, run_fold as run_lr
+    from LR import FEATURE_NAMES, extract_features, load_motion_segments as load_motion, run_fold as run_lr
+    from LR_coefficients import describe_features, save_coefficients
 
     config = CONFIGS[model]
     args = training_args(argparse.Namespace(rois=all_rois, roi_label="all_rois"),
@@ -50,11 +51,12 @@ def run_task(model, length, seed):
             X = np.take_along_axis(X, permutation, axis=1)
         dataset = ArousalDataset(X, y)
 
-    frames = []
+    frames, coefficients = [], []
     for train, test in get_folds(participants):
         print(f"{model} | {length} TR | seed={seed} | held out {participants[test[0]]}", flush=True)
         if seed is None:
             result = run_lr(X, y, participants, train, test, args)
+            coefficients.append(result["model"].coef_[0].copy())
         else:
             result, _ = run_fold(dataset, train, test, participants, args, evaluation_split="test")
         frames.append(metadata.iloc[test].assign(label_binary=y[test], prediction=result["predictions"],
@@ -66,6 +68,10 @@ def run_task(model, length, seed):
     temporary = folder / "lopo_predictions.tmp"
     pd.concat(frames).sort_index().to_csv(temporary, index=False)
     temporary.replace(folder / "lopo_predictions.csv")
+    if seed is None:
+        roi_label = "motion" if model == "LR_motion_only" else "all_rois"
+        features = describe_features(model, all_rois, length, motion_features=FEATURE_NAMES)
+        save_coefficients(folder / "evaluation" / roi_label, model, roi_label, features, coefficients)
     print(f"Saved {folder}", flush=True)
 
 

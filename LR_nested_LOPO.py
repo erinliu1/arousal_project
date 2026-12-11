@@ -27,6 +27,8 @@ Example inside a caller with load_features and fit_fold already defined:
 For fixed C, pass evaluate() a table with outer_held_out_participant and C
 columns, with the same C on each row. This skips the inner search.
 evaluate() writes predictions, fold results, and a summary under outer_LOPO.
+Set args.model and pass coefficient_features to evaluate() to also export
+standardized LR coefficients from the outer fits under evaluation/<roi>.
 summarize() validates those predictions and writes model_summary.csv and
 bootstrap_ci.csv under evaluation/<roi>.
 """
@@ -165,16 +167,18 @@ class NestedLOPO:
         atomic_csv(pd.concat([f.iloc[[0]] for f in rankings.values()], ignore_index=True), path)
         return path
 
-    def evaluate(self, selected=None):
+    def evaluate(self, selected=None, *, coefficient_features=None):
         if selected is None:
             selected = pd.read_csv(self.select())
         selected = selected.set_index("outer_held_out_participant", verify_integrity=True)
         X, y, metadata, participants = self.data()
-        frames, folds = [], []
+        frames, folds, coefficients = [], [], []
         for fold, outer in enumerate(PARTICIPANTS, 1):
             c = float(selected.loc[outer, "C"])
             train, test = np.flatnonzero(participants != outer), np.flatnonzero(participants == outer)
             result = self.result(X, y, participants, train, test, c)
+            if coefficient_features is not None:
+                coefficients.append(result["model"].coef_[0].copy())
             metrics = self.metrics(y[test], np.asarray(result["predictions"]))
             folds.append(dict(fold=fold, outer_held_out_participant=outer, roi=self.label, C=c,
                               n_train_segments=len(train), n_test_segments=len(test),
@@ -194,6 +198,11 @@ class NestedLOPO:
         folder = self.root / "outer_LOPO" / self.label
         for name, frame in (("predictions.csv",predictions),("fold_results.csv",folds),("summary.csv",pd.DataFrame([summary]))):
             atomic_csv(frame, folder/name)
+        if coefficient_features is not None:
+            from LR_coefficients import save_coefficients
+
+            save_coefficients(self.root / "evaluation" / self.label, self.args.model,
+                              self.label, coefficient_features, coefficients)
         print(f"Saved deterministic outer LOPO: {folder}", flush=True)
         return folder
 

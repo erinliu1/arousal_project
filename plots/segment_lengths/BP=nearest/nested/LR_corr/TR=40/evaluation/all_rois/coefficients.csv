@@ -1,862 +1,862 @@
-type,roi,positive_folds,negative_folds,mean_coeff
-corr,"[""lingual"", ""pericalcarine""]",20,0,0.25340300008078287
-corr,"[""cuneus"", ""lateraloccipital""]",0,20,-0.24713494367242358
-corr,"[""paracentral"", ""superiorparietal""]",0,20,-0.23351752315065485
-corr,"[""paracentral"", ""posteriorcingulate""]",20,0,0.22382340187852606
-corr,"[""caudalanteriorcingulate"", ""rostralanteriorcingulate""]",20,0,0.19302459374154152
-corr,"[""lateraloccipital"", ""paracentral""]",0,20,-0.1915072534909326
-corr,"[""AV"", ""VLa""]",20,0,0.18428986070396128
-corr,"[""frontalpole"", ""VLa""]",20,0,0.18014230774045473
-corr,"[""superiorfrontal"", ""MD""]",0,20,-0.16975808986041058
-corr,"[""DR"", ""PAG""]",20,0,0.1669454690903352
-corr,"[""pericalcarine"", ""MD""]",0,20,-0.16422767784441555
-corr,"[""PUL"", ""VLp""]",20,0,0.16318115862354182
-corr,"[""posteriorcingulate"", ""MD""]",0,20,-0.16306348758521547
-corr,"[""mRt"", ""VA""]",20,0,0.16290988472002393
-corr,"[""posteriorcingulate"", ""VA""]",0,20,-0.16275326131983736
-corr,"[""caudalmiddlefrontal"", ""lateralorbitofrontal""]",20,0,0.16093064871613438
-corr,"[""fusiform"", ""pericalcarine""]",20,0,0.15829048067892273
-corr,"[""frontalpole"", ""rostralmiddlefrontal""]",20,0,0.15266045842103493
-corr,"[""rostralmiddlefrontal"", ""MD""]",0,20,-0.1525262057206525
-corr,"[""lateraloccipital"", ""VLp""]",20,0,0.14812702417609797
-corr,"[""isthmuscingulate"", ""medialorbitofrontal""]",0,20,-0.14431276910106525
-corr,"[""fusiform"", ""paracentral""]",0,20,-0.14334228333069834
-corr,"[""isthmuscingulate"", ""VPL""]",20,0,0.14176201622926904
-corr,"[""cuneus"", ""fusiform""]",0,20,-0.13979048338518107
-corr,"[""pericalcarine"", ""VLa""]",0,20,-0.1382257649104261
-corr,"[""cuneus"", ""pericalcarine""]",20,0,0.13759565544557717
-corr,"[""MD"", ""PUL""]",20,0,0.13520522333549384
-corr,"[""CM"", ""VLp""]",20,0,0.13329619479656576
-corr,"[""DR"", ""frontalpole""]",20,0,0.1321495247584984
-corr,"[""caudalanteriorcingulate"", ""parahippocampal""]",20,0,0.13134356416820642
-corr,"[""precuneus"", ""MD""]",0,20,-0.1308704506974193
-corr,"[""VA"", ""VPL""]",0,20,-0.13036536960667922
-corr,"[""caudalmiddlefrontal"", ""fusiform""]",20,0,0.12968791057992818
-corr,"[""CM"", ""PUL""]",20,0,0.12863229282528701
-corr,"[""VLa"", ""VLp""]",20,0,0.12842369558545635
-corr,"[""isthmuscingulate"", ""MD""]",0,20,-0.12828969102448645
-corr,"[""PTg"", ""CM""]",20,0,0.12400097658105949
-corr,"[""posteriorcingulate"", ""VLa""]",0,20,-0.12399268337836877
-corr,"[""rostralmiddlefrontal"", ""rostralanteriorcingulate""]",0,20,-0.12311498108306806
-corr,"[""mRt"", ""PTg""]",0,20,-0.12158579732208954
-corr,"[""pericalcarine"", ""superiorfrontal""]",0,20,-0.11965544745534232
-corr,"[""caudalanteriorcingulate"", ""VA""]",0,20,-0.11928230964049687
-corr,"[""posteriorcingulate"", ""PUL""]",0,20,-0.11792890975117758
-corr,"[""POA"", ""AV""]",20,0,0.11651479203041522
-corr,"[""VLa"", ""VPL""]",0,20,-0.1136799915979344
-corr,"[""posteriorcingulate"", ""AV""]",0,20,-0.11362561477701469
-corr,"[""isthmuscingulate"", ""VLp""]",20,0,0.11358081535143782
-corr,"[""MnR"", ""VPL""]",0,20,-0.11306489216460229
-corr,"[""lingual"", ""superiorfrontal""]",0,20,-0.11264096325158332
-corr,"[""PAG"", ""insula""]",0,20,-0.11262689136485757
-corr,"[""cuneus"", ""VLp""]",20,0,0.1099140000321838
-corr,"[""VTA"", ""insula""]",0,20,-0.10947461626544655
-corr,"[""LD"", ""VA""]",20,0,0.10844949400554613
-corr,"[""CM"", ""MD""]",20,0,0.10809455291792576
-corr,"[""medialorbitofrontal"", ""PUL""]",0,20,-0.10663296961089644
-corr,"[""VLp"", ""VPL""]",20,0,0.10574413146323143
-corr,"[""mRt"", ""lateraloccipital""]",20,0,0.10568316645730089
-corr,"[""pericalcarine"", ""VA""]",0,20,-0.10443536098591992
-corr,"[""mRt"", ""MD""]",20,0,0.10415609253474933
-corr,"[""rostralanteriorcingulate"", ""MD""]",0,20,-0.10367685349491229
-corr,"[""MnR"", ""temporalpole""]",0,20,-0.10333951976881091
-corr,"[""AV"", ""VLp""]",20,0,0.10305599134532895
-corr,"[""cuneus"", ""superiorfrontal""]",0,20,-0.10187717870831034
-corr,"[""lateralorbitofrontal"", ""LD""]",20,0,0.1015472955412132
-corr,"[""pericalcarine"", ""AV""]",0,20,-0.10083364698424566
-corr,"[""lateralorbitofrontal"", ""VA""]",0,20,-0.10065494508715789
-corr,"[""BasalForebrain"", ""LH""]",20,0,0.09934717572994795
-corr,"[""posteriorcingulate"", ""superiorparietal""]",0,20,-0.09866999932533574
-corr,"[""POA"", ""LD""]",0,20,-0.09825478322576313
-corr,"[""caudalanteriorcingulate"", ""lateralorbitofrontal""]",20,0,0.09823872342676977
-corr,"[""medialorbitofrontal"", ""precuneus""]",0,20,-0.09798120076811148
-corr,"[""lateraloccipital"", ""superiorparietal""]",0,20,-0.09782032450938874
-corr,"[""parahippocampal"", ""AV""]",20,0,0.0974762604686245
-corr,"[""superiorfrontal"", ""PUL""]",0,20,-0.09725813283882737
-corr,"[""mRt"", ""AV""]",20,0,0.0962973872892185
-corr,"[""caudalanteriorcingulate"", ""VLa""]",0,20,-0.09599577190299162
-corr,"[""mRt"", ""precuneus""]",0,20,-0.09579242790513112
-corr,"[""superiorfrontal"", ""LD""]",0,20,-0.09566887377965301
-corr,"[""DR"", ""CM""]",20,0,0.09484793377854406
-corr,"[""caudalmiddlefrontal"", ""lateraloccipital""]",20,0,0.0948053279909239
-corr,"[""mRt"", ""lingual""]",20,0,0.094322585148426
-corr,"[""medialorbitofrontal"", ""posteriorcingulate""]",20,0,0.09432060315048664
-corr,"[""medialorbitofrontal"", ""MD""]",0,20,-0.09423978357334242
-corr,"[""medialorbitofrontal"", ""parahippocampal""]",0,20,-0.0937808934927363
-corr,"[""mRt"", ""cuneus""]",20,0,0.09319877419642417
-corr,"[""mRt"", ""superiorfrontal""]",0,20,-0.09298131987807383
-corr,"[""temporalpole"", ""VPL""]",20,0,0.09282648853725148
-corr,"[""PAG"", ""BasalForebrain""]",20,0,0.09279001947673982
-corr,"[""isthmuscingulate"", ""rostralanteriorcingulate""]",0,20,-0.09257124128480422
-corr,"[""VTA"", ""VA""]",0,20,-0.09196256466824423
-corr,"[""lingual"", ""VLp""]",20,0,0.0909867180122528
-corr,"[""PAG"", ""paracentral""]",20,0,0.09082840306711377
-corr,"[""caudalanteriorcingulate"", ""isthmuscingulate""]",20,0,0.0904563461472922
-corr,"[""parahippocampal"", ""MD""]",0,20,-0.08986885333428885
-corr,"[""mRt"", ""posteriorcingulate""]",0,20,-0.08975631094311073
-corr,"[""mRt"", ""fusiform""]",20,0,0.08951667127151283
-corr,"[""caudalmiddlefrontal"", ""entorhinal""]",20,0,0.08924698971836323
-corr,"[""rostralanteriorcingulate"", ""PUL""]",0,20,-0.08901401210925795
-corr,"[""caudalmiddlefrontal"", ""superiorparietal""]",20,0,0.08893457476177644
-corr,"[""LD"", ""VLa""]",20,0,0.0885936244567569
-corr,"[""caudalmiddlefrontal"", ""MD""]",0,20,-0.08797713966518536
-corr,"[""frontalpole"", ""insula""]",20,0,0.08731830391308279
-corr,"[""rostralanteriorcingulate"", ""VA""]",0,20,-0.08703422285062508
-corr,"[""caudalmiddlefrontal"", ""parahippocampal""]",0,20,-0.0868370319287863
-corr,"[""PTg"", ""VTA""]",20,0,0.08641035426178764
-corr,"[""temporalpole"", ""MD""]",20,0,0.08602410420810995
-corr,"[""BasalForebrain"", ""POA""]",20,0,0.08582746331350231
-corr,"[""PAG"", ""AV""]",20,0,0.08572181267926343
-corr,"[""PAG"", ""superiorfrontal""]",0,20,-0.08569562538768201
-corr,"[""MnR"", ""POA""]",0,20,-0.08508908823798525
-corr,"[""lingual"", ""parahippocampal""]",20,0,0.08499769275318333
-corr,"[""lingual"", ""paracentral""]",0,20,-0.08438361488957025
-corr,"[""PnO"", ""lateraloccipital""]",20,0,0.0843003777585637
-corr,"[""LH"", ""LD""]",0,20,-0.08424565621965893
-corr,"[""PnO"", ""insula""]",20,0,0.08395944933141661
-corr,"[""LC"", ""entorhinal""]",20,0,0.08345587536739914
-corr,"[""insula"", ""VA""]",0,20,-0.08322819167047055
-corr,"[""caudalanteriorcingulate"", ""paracentral""]",20,0,0.08284430247855809
-corr,"[""LC"", ""PnO""]",0,20,-0.08272601093961618
-corr,"[""MnR"", ""VA""]",20,0,0.08264996725464732
-corr,"[""PnO"", ""LH""]",0,20,-0.08192508662762303
-corr,"[""PTg"", ""PUL""]",20,0,0.08182790411374756
-corr,"[""caudalanteriorcingulate"", ""superiorparietal""]",0,20,-0.08161556294965154
-corr,"[""cuneus"", ""lateralorbitofrontal""]",0,20,-0.08131902960260881
-corr,"[""precuneus"", ""PUL""]",0,20,-0.0812967742083008
-corr,"[""isthmuscingulate"", ""posteriorcingulate""]",20,0,0.08118032872315568
-corr,"[""entorhinal"", ""parahippocampal""]",20,0,0.08116868284484946
-corr,"[""PAG"", ""posteriorcingulate""]",0,20,-0.08096115851344757
-corr,"[""mRt"", ""insula""]",20,0,0.08054770112140408
-corr,"[""frontalpole"", ""superiorfrontal""]",20,0,0.07926285275466187
-corr,"[""MnR"", ""cuneus""]",20,0,0.07906418576323007
-corr,"[""caudalanteriorcingulate"", ""PUL""]",0,20,-0.07884820162000877
-corr,"[""paracentral"", ""VLp""]",20,0,0.07855310826264549
-corr,"[""mRt"", ""isthmuscingulate""]",0,20,-0.07843610629808687
-corr,"[""mRt"", ""parahippocampal""]",0,20,-0.07842240384448501
-corr,"[""isthmuscingulate"", ""CM""]",20,0,0.07780660659454841
-corr,"[""MnR"", ""paracentral""]",0,20,-0.07745011236990607
-corr,"[""frontalpole"", ""temporalpole""]",0,20,-0.07726247997710071
-corr,"[""LH"", ""frontalpole""]",0,20,-0.076921882388462
-corr,"[""lingual"", ""MD""]",0,20,-0.07612640099353178
-corr,"[""isthmuscingulate"", ""lingual""]",20,0,0.07610246060927275
-corr,"[""LC"", ""VTA""]",20,0,0.07604671958428984
-corr,"[""parahippocampal"", ""rostralanteriorcingulate""]",20,0,0.07582141400645001
-corr,"[""caudalanteriorcingulate"", ""medialorbitofrontal""]",20,0,0.0757422080310663
-corr,"[""LD"", ""MD""]",20,0,0.07565144864654458
-corr,"[""superiorfrontal"", ""VLa""]",0,20,-0.07564774533417487
-corr,"[""cuneus"", ""medialorbitofrontal""]",0,20,-0.07547139495830593
-corr,"[""entorhinal"", ""frontalpole""]",0,20,-0.07482222548363429
-corr,"[""rostralmiddlefrontal"", ""temporalpole""]",0,20,-0.07478157640749462
-corr,"[""BasalForebrain"", ""isthmuscingulate""]",0,20,-0.07467691379671314
-corr,"[""frontalpole"", ""VA""]",20,0,0.07427190386562274
-corr,"[""BasalForebrain"", ""rostralanteriorcingulate""]",0,20,-0.0740777783002988
-corr,"[""superiorparietal"", ""LD""]",20,0,0.07378618734556532
-corr,"[""fusiform"", ""AV""]",0,20,-0.07374985885396071
-corr,"[""isthmuscingulate"", ""lateraloccipital""]",20,0,0.07355107750532629
-corr,"[""BasalForebrain"", ""MD""]",20,0,0.07350771292192704
-corr,"[""PAG"", ""isthmuscingulate""]",0,20,-0.07334118127450472
-corr,"[""fusiform"", ""parahippocampal""]",20,0,0.07323589538987843
-corr,"[""frontalpole"", ""parahippocampal""]",0,20,-0.07261902052063154
-corr,"[""LH"", ""fusiform""]",0,20,-0.07251475485556043
-corr,"[""rostralanteriorcingulate"", ""temporalpole""]",20,0,0.07244167821048644
-corr,"[""pericalcarine"", ""posteriorcingulate""]",20,0,0.07232789816645144
-corr,"[""MnR"", ""superiorparietal""]",0,20,-0.0715916581298923
-corr,"[""VTA"", ""LH""]",20,0,0.07123391914818675
-corr,"[""insula"", ""posteriorcingulate""]",20,0,0.07113934694999427
-corr,"[""AV"", ""VA""]",20,0,0.07106175873428364
-corr,"[""LC"", ""lateraloccipital""]",20,0,0.0707584955418771
-corr,"[""cuneus"", ""MD""]",0,20,-0.07065699354843961
-corr,"[""isthmuscingulate"", ""superiorfrontal""]",0,20,-0.07040845769700452
-corr,"[""BasalForebrain"", ""insula""]",0,20,-0.07037942015599825
-corr,"[""frontalpole"", ""medialorbitofrontal""]",20,0,0.06992379603336749
-corr,"[""CM"", ""VPL""]",20,0,0.06991663212907481
-corr,"[""insula"", ""VLa""]",0,20,-0.06990428657686074
-corr,"[""VTA"", ""cuneus""]",20,0,0.06980100518895097
-corr,"[""parahippocampal"", ""superiorfrontal""]",0,20,-0.06966552737696022
-corr,"[""lateraloccipital"", ""VLa""]",20,0,0.06936651586825562
-corr,"[""LC"", ""paracentral""]",0,20,-0.06931056606744743
-corr,"[""PAG"", ""caudalmiddlefrontal""]",0,20,-0.06930162802559643
-corr,"[""LH"", ""MD""]",0,20,-0.06916900231740242
-corr,"[""lateraloccipital"", ""lingual""]",0,20,-0.06907493226599473
-corr,"[""PAG"", ""PUL""]",20,0,0.06903100126883185
-corr,"[""parahippocampal"", ""posteriorcingulate""]",20,0,0.06901578802231054
-corr,"[""fusiform"", ""superiorfrontal""]",0,20,-0.06898831349362342
-corr,"[""caudalanteriorcingulate"", ""insula""]",20,0,0.06891304662138656
-corr,"[""posteriorcingulate"", ""CM""]",20,0,0.06850499515031254
-corr,"[""BasalForebrain"", ""superiorfrontal""]",0,20,-0.06836851233864139
-corr,"[""PTg"", ""medialorbitofrontal""]",0,20,-0.06820448441326168
-corr,"[""parahippocampal"", ""PUL""]",0,20,-0.06754861370745852
-corr,"[""POA"", ""superiorparietal""]",0,20,-0.0674575305451732
-corr,"[""PAG"", ""LD""]",20,0,0.06734762884399412
-corr,"[""LH"", ""paracentral""]",20,0,0.06721195051305437
-corr,"[""PAG"", ""VPL""]",0,20,-0.06704805790582206
-corr,"[""PnO"", ""precuneus""]",0,20,-0.0668122396054009
-corr,"[""rostralmiddlefrontal"", ""LD""]",0,20,-0.066198514003706
-corr,"[""parahippocampal"", ""LD""]",20,0,0.06536340029138182
-corr,"[""superiorparietal"", ""MD""]",0,20,-0.06528190046287055
-corr,"[""DR"", ""PnO""]",20,0,0.06526196445225571
-corr,"[""AV"", ""CM""]",20,0,0.06506224899706871
-corr,"[""rostralmiddlefrontal"", ""paracentral""]",20,0,0.06502034213971837
-corr,"[""cuneus"", ""VPL""]",20,0,0.06493383084137157
-corr,"[""entorhinal"", ""superiorparietal""]",20,0,0.06493289725260941
-corr,"[""PTg"", ""LH""]",20,0,0.06493214262734054
-corr,"[""paracentral"", ""PUL""]",20,0,0.06492449958569105
-corr,"[""lateralorbitofrontal"", ""VPL""]",0,20,-0.06487461215199293
-corr,"[""MnR"", ""parahippocampal""]",20,0,0.06473654963182776
-corr,"[""parahippocampal"", ""CM""]",0,20,-0.0646599171596314
-corr,"[""isthmuscingulate"", ""paracentral""]",20,0,0.06436362849467361
-corr,"[""PAG"", ""MD""]",20,0,0.06394629563642452
-corr,"[""LC"", ""BasalForebrain""]",20,0,0.0636719777571208
-corr,"[""PAG"", ""entorhinal""]",0,20,-0.06356429405062576
-corr,"[""fusiform"", ""isthmuscingulate""]",20,0,0.06354929288948498
-corr,"[""frontalpole"", ""VLp""]",20,0,0.06342594306723992
-corr,"[""superiorparietal"", ""VLp""]",20,0,0.06330217193082266
-corr,"[""VTA"", ""paracentral""]",20,0,0.06326066219065463
-corr,"[""mRt"", ""PUL""]",20,0,0.06301505589186737
-corr,"[""frontalpole"", ""lateraloccipital""]",0,20,-0.06272864519640568
-corr,"[""temporalpole"", ""PUL""]",20,0,0.06270924555398635
-corr,"[""caudalmiddlefrontal"", ""VPL""]",0,20,-0.0626793861423907
-corr,"[""VA"", ""VLa""]",20,0,0.06263708125611589
-corr,"[""fusiform"", ""lingual""]",20,0,0.06224780913793761
-corr,"[""caudalmiddlefrontal"", ""LD""]",20,0,0.06224567913165696
-corr,"[""AV"", ""VPL""]",0,20,-0.06216157025579838
-corr,"[""LC"", ""CM""]",20,0,0.06214117809753187
-corr,"[""mRt"", ""CM""]",20,0,0.062126860535470785
-corr,"[""MnR"", ""caudalanteriorcingulate""]",20,0,0.06193346614733107
-corr,"[""medialorbitofrontal"", ""paracentral""]",0,20,-0.06169356452687068
-corr,"[""caudalmiddlefrontal"", ""VLp""]",20,0,0.06161830641251731
-corr,"[""rostralanteriorcingulate"", ""LD""]",0,20,-0.06146084219449133
-corr,"[""medialorbitofrontal"", ""VA""]",0,20,-0.061433470199435215
-corr,"[""lateralorbitofrontal"", ""VLp""]",20,0,0.0613583220228219
-corr,"[""lateraloccipital"", ""PUL""]",20,0,0.061043790928577424
-corr,"[""CM"", ""LD""]",20,0,0.06080851457226447
-corr,"[""PAG"", ""lateraloccipital""]",0,20,-0.06074585243887114
-corr,"[""cuneus"", ""temporalpole""]",0,20,-0.06074414102002814
-corr,"[""mRt"", ""VLp""]",20,0,0.0606436822355772
-corr,"[""MnR"", ""mRt""]",20,0,0.06060683366294663
-corr,"[""caudalanteriorcingulate"", ""caudalmiddlefrontal""]",20,0,0.060510544770773035
-corr,"[""LC"", ""caudalmiddlefrontal""]",20,0,0.060447244425421376
-corr,"[""BasalForebrain"", ""lateraloccipital""]",0,20,-0.06030221041757269
-corr,"[""caudalmiddlefrontal"", ""pericalcarine""]",0,20,-0.06027158075753871
-corr,"[""POA"", ""paracentral""]",20,0,0.06005243303841203
-corr,"[""medialorbitofrontal"", ""rostralmiddlefrontal""]",20,0,0.06002538013660717
-corr,"[""mRt"", ""lateralorbitofrontal""]",0,20,-0.05988642214711729
-corr,"[""rostralanteriorcingulate"", ""VLa""]",0,20,-0.05969658414211336
-corr,"[""VTA"", ""medialorbitofrontal""]",0,20,-0.059595189307873345
-corr,"[""DR"", ""superiorparietal""]",0,20,-0.059259498066201136
-corr,"[""frontalpole"", ""VPL""]",20,0,0.05923960735794367
-corr,"[""LH"", ""cuneus""]",20,0,0.059219033898233873
-corr,"[""PTg"", ""superiorparietal""]",20,0,0.059160858852161755
-corr,"[""precuneus"", ""superiorparietal""]",0,20,-0.05913554735992961
-corr,"[""fusiform"", ""temporalpole""]",20,0,0.059075959794528954
-corr,"[""caudalmiddlefrontal"", ""paracentral""]",0,20,-0.05906288920239004
-corr,"[""MnR"", ""fusiform""]",0,20,-0.059020901603271
-corr,"[""POA"", ""LH""]",20,0,0.058971456586262606
-corr,"[""caudalmiddlefrontal"", ""temporalpole""]",20,0,0.05890513969794868
-corr,"[""POA"", ""frontalpole""]",20,0,0.05883518369949625
-corr,"[""entorhinal"", ""rostralmiddlefrontal""]",0,20,-0.05876266497150227
-corr,"[""VTA"", ""rostralanteriorcingulate""]",0,20,-0.0587517036354759
-corr,"[""fusiform"", ""PUL""]",20,0,0.058555257641395485
-corr,"[""insula"", ""superiorfrontal""]",0,20,-0.05838514502265333
-corr,"[""fusiform"", ""lateralorbitofrontal""]",20,0,0.05808404878360862
-corr,"[""caudalmiddlefrontal"", ""cuneus""]",0,20,-0.057871151213537655
-corr,"[""pericalcarine"", ""PUL""]",0,20,-0.05744180306107081
-corr,"[""LC"", ""POA""]",0,20,-0.05727397577843869
-corr,"[""MnR"", ""PTg""]",20,0,0.05696881415423668
-corr,"[""superiorparietal"", ""VA""]",20,0,0.05685443284962244
-corr,"[""cuneus"", ""paracentral""]",20,0,0.0567437849183552
-corr,"[""insula"", ""superiorparietal""]",0,20,-0.05629648252406015
-corr,"[""rostralmiddlefrontal"", ""VLp""]",20,0,0.056293002399584666
-corr,"[""MnR"", ""insula""]",0,20,-0.05623009649298936
-corr,"[""parahippocampal"", ""VA""]",20,0,0.05597148094122693
-corr,"[""caudalmiddlefrontal"", ""rostralanteriorcingulate""]",20,0,0.05544348818057937
-corr,"[""mRt"", ""medialorbitofrontal""]",0,20,-0.05514452753846063
-corr,"[""pericalcarine"", ""LD""]",0,20,-0.055083822265040785
-corr,"[""DR"", ""caudalanteriorcingulate""]",20,0,0.054852193270182516
-corr,"[""MnR"", ""lateraloccipital""]",20,0,0.05471684269741216
-corr,"[""LH"", ""VA""]",20,0,0.05469216054820227
-corr,"[""PnO"", ""PUL""]",20,0,0.054547873550561385
-corr,"[""caudalanteriorcingulate"", ""temporalpole""]",20,0,0.05451559028471494
-corr,"[""mRt"", ""VLa""]",20,0,0.05447503279333961
-corr,"[""posteriorcingulate"", ""rostralanteriorcingulate""]",20,0,0.054404837827498255
-corr,"[""VTA"", ""lateraloccipital""]",0,20,-0.05436803790588744
-corr,"[""BasalForebrain"", ""fusiform""]",0,20,-0.054354627421244014
-corr,"[""posteriorcingulate"", ""VLp""]",0,20,-0.05430327236598741
-corr,"[""insula"", ""rostralmiddlefrontal""]",0,20,-0.05429340170448338
-corr,"[""BasalForebrain"", ""rostralmiddlefrontal""]",0,20,-0.05416745313685904
-corr,"[""superiorparietal"", ""VLa""]",20,0,0.05408960259285559
-corr,"[""temporalpole"", ""AV""]",20,0,0.054040246180283004
-corr,"[""MD"", ""VPL""]",20,0,0.053906385509041074
-corr,"[""precuneus"", ""VPL""]",20,0,0.05390116200386787
-corr,"[""MD"", ""VLp""]",20,0,0.05388022310810212
-corr,"[""PnO"", ""medialorbitofrontal""]",0,20,-0.05375568778542531
-corr,"[""lingual"", ""VPL""]",20,0,0.05344382000270539
-corr,"[""paracentral"", ""VPL""]",20,0,0.05328218475351848
-corr,"[""VTA"", ""BasalForebrain""]",20,0,0.053241432844064185
-corr,"[""precuneus"", ""VLp""]",20,0,0.05308583215003336
-corr,"[""cuneus"", ""insula""]",0,20,-0.053071116127381204
-corr,"[""cuneus"", ""LD""]",20,0,0.05280735406851443
-corr,"[""caudalanteriorcingulate"", ""AV""]",0,20,-0.052795029164015496
-corr,"[""MnR"", ""rostralanteriorcingulate""]",0,20,-0.052793667658056445
-corr,"[""PnO"", ""VPL""]",0,20,-0.05264057799748952
-corr,"[""insula"", ""parahippocampal""]",0,20,-0.05253441417714581
-corr,"[""AV"", ""MD""]",20,0,0.05244792539121583
-corr,"[""LC"", ""frontalpole""]",20,0,0.051830628534420074
-corr,"[""rostralmiddlefrontal"", ""VLa""]",20,0,0.05176304065419422
-corr,"[""BasalForebrain"", ""entorhinal""]",0,20,-0.05159519107970404
-corr,"[""MnR"", ""PAG""]",20,0,0.05158860281301101
-corr,"[""fusiform"", ""MD""]",0,20,-0.05154955415224281
-corr,"[""MD"", ""VA""]",20,0,0.05144371791812365
-corr,"[""PAG"", ""cuneus""]",20,0,0.05143784334825798
-corr,"[""PTg"", ""superiorfrontal""]",0,20,-0.05113762686048286
-corr,"[""temporalpole"", ""LD""]",20,0,0.05112966389591399
-corr,"[""caudalanteriorcingulate"", ""VLp""]",0,20,-0.0510292035014567
-corr,"[""isthmuscingulate"", ""precuneus""]",20,0,0.05101877055721177
-corr,"[""caudalanteriorcingulate"", ""MD""]",0,20,-0.05084876310255437
-corr,"[""lateraloccipital"", ""LD""]",20,0,0.05075330662275536
-corr,"[""entorhinal"", ""CM""]",0,20,-0.05056386372677034
-corr,"[""caudalmiddlefrontal"", ""superiorfrontal""]",20,0,0.05034353020902279
-corr,"[""lateralorbitofrontal"", ""rostralmiddlefrontal""]",20,0,0.05021884319508929
-corr,"[""VTA"", ""superiorfrontal""]",0,20,-0.05017897705999123
-corr,"[""fusiform"", ""insula""]",20,0,0.050050964394148766
-corr,"[""mRt"", ""rostralanteriorcingulate""]",0,20,-0.04988086338765671
-corr,"[""POA"", ""posteriorcingulate""]",20,0,0.049828336739355654
-corr,"[""PAG"", ""PnO""]",20,0,0.04982141554539021
-corr,"[""caudalmiddlefrontal"", ""isthmuscingulate""]",20,0,0.049815399087720404
-corr,"[""lateraloccipital"", ""rostralmiddlefrontal""]",20,0,0.04970211226104084
-corr,"[""VTA"", ""fusiform""]",0,20,-0.048958702498329246
-corr,"[""superiorparietal"", ""temporalpole""]",0,20,-0.048956079071246925
-corr,"[""superiorfrontal"", ""VLp""]",0,20,-0.048866439858758756
-corr,"[""lingual"", ""posteriorcingulate""]",20,0,0.04883082966141168
-corr,"[""entorhinal"", ""insula""]",20,0,0.04876864427443353
-corr,"[""rostralanteriorcingulate"", ""AV""]",0,20,-0.04867175177652443
-corr,"[""mRt"", ""caudalmiddlefrontal""]",20,0,0.048545130622781874
-corr,"[""lateralorbitofrontal"", ""superiorfrontal""]",20,0,0.04842624659241712
-corr,"[""entorhinal"", ""posteriorcingulate""]",0,20,-0.04827703645584271
-corr,"[""DR"", ""caudalmiddlefrontal""]",0,20,-0.048182993611100115
-corr,"[""rostralanteriorcingulate"", ""VPL""]",20,0,0.04793858468241956
-corr,"[""caudalanteriorcingulate"", ""precuneus""]",20,0,0.047923972632829916
-corr,"[""LC"", ""DR""]",0,20,-0.04771095381437936
-corr,"[""isthmuscingulate"", ""pericalcarine""]",20,0,0.04763279213803823
-corr,"[""entorhinal"", ""pericalcarine""]",0,20,-0.0475339267245153
-corr,"[""medialorbitofrontal"", ""superiorfrontal""]",20,0,0.047512742863805066
-corr,"[""medialorbitofrontal"", ""pericalcarine""]",0,20,-0.04747632056212494
-corr,"[""LC"", ""pericalcarine""]",0,20,-0.0474275550856612
-corr,"[""PnO"", ""superiorfrontal""]",0,20,-0.047421730558975014
-corr,"[""LC"", ""medialorbitofrontal""]",20,0,0.047362295380966465
-corr,"[""caudalmiddlefrontal"", ""precuneus""]",20,0,0.04723015531412789
-corr,"[""precuneus"", ""AV""]",0,20,-0.04710317364972565
-corr,"[""isthmuscingulate"", ""parahippocampal""]",0,20,-0.04707800343198701
-corr,"[""paracentral"", ""superiorfrontal""]",0,20,-0.04697765921924863
-corr,"[""parahippocampal"", ""temporalpole""]",0,20,-0.04661897466296304
-corr,"[""frontalpole"", ""fusiform""]",0,20,-0.04661451305455586
-corr,"[""LH"", ""caudalmiddlefrontal""]",0,20,-0.04647853061261335
-corr,"[""MnR"", ""VTA""]",20,0,0.04632185342968957
-corr,"[""isthmuscingulate"", ""PUL""]",0,20,-0.0460175659762899
-corr,"[""frontalpole"", ""rostralanteriorcingulate""]",19,1,0.04595632079829646
-corr,"[""fusiform"", ""LD""]",0,20,-0.04579732444956193
-corr,"[""VTA"", ""MD""]",0,20,-0.04563768532422248
-corr,"[""precuneus"", ""temporalpole""]",0,20,-0.04562002579790215
-corr,"[""frontalpole"", ""paracentral""]",0,20,-0.04538398898315745
-corr,"[""LH"", ""VLp""]",20,0,0.045320904439876644
-corr,"[""rostralmiddlefrontal"", ""parahippocampal""]",20,0,0.0445723073767997
-corr,"[""PAG"", ""lingual""]",20,0,0.04446198028241337
-corr,"[""DR"", ""mRt""]",0,20,-0.04402628112857056
-corr,"[""PnO"", ""CM""]",0,20,-0.04375571633892707
-corr,"[""DR"", ""VLa""]",0,20,-0.043608892695491695
-corr,"[""lateraloccipital"", ""VPL""]",20,0,0.04359045239580053
-corr,"[""fusiform"", ""VPL""]",20,0,0.043521943711848865
-corr,"[""BasalForebrain"", ""lateralorbitofrontal""]",20,0,0.04306583630467822
-corr,"[""DR"", ""POA""]",20,0,0.04298896835277771
-corr,"[""DR"", ""MD""]",20,0,0.04292652046237251
-corr,"[""MnR"", ""LH""]",0,20,-0.042729189554827775
-corr,"[""VTA"", ""rostralmiddlefrontal""]",20,0,0.042659319147268414
-corr,"[""isthmuscingulate"", ""rostralmiddlefrontal""]",20,0,0.04226361365531406
-corr,"[""lateralorbitofrontal"", ""parahippocampal""]",0,20,-0.04214362512998212
-corr,"[""rostralanteriorcingulate"", ""CM""]",20,0,0.0417919092345662
-corr,"[""PnO"", ""entorhinal""]",20,0,0.04167757061542274
-corr,"[""mRt"", ""entorhinal""]",20,0,0.041479951105469176
-corr,"[""BasalForebrain"", ""superiorparietal""]",0,20,-0.04129408848292283
-corr,"[""superiorfrontal"", ""VA""]",0,20,-0.04124318184931077
-corr,"[""DR"", ""lingual""]",20,0,0.041224157520106566
-corr,"[""PAG"", ""VA""]",20,0,0.041132981850489456
-corr,"[""lateralorbitofrontal"", ""temporalpole""]",0,20,-0.040930956983726494
-corr,"[""insula"", ""AV""]",0,20,-0.040823261704045016
-corr,"[""PAG"", ""VLp""]",0,20,-0.040790220153836
-corr,"[""BasalForebrain"", ""VLa""]",20,0,0.040524390241911845
-corr,"[""VTA"", ""posteriorcingulate""]",0,20,-0.040490512291250946
-corr,"[""POA"", ""parahippocampal""]",19,1,0.040445112776646336
-corr,"[""mRt"", ""paracentral""]",20,0,0.040433531636733806
-corr,"[""pericalcarine"", ""VPL""]",20,0,0.04032350172517653
-corr,"[""MnR"", ""medialorbitofrontal""]",0,20,-0.04022211702309312
-corr,"[""LC"", ""cuneus""]",20,0,0.04018955922140659
-corr,"[""parahippocampal"", ""VLa""]",20,0,0.04013290324808631
-corr,"[""PnO"", ""BasalForebrain""]",0,20,-0.04011490311962594
-corr,"[""PnO"", ""isthmuscingulate""]",0,20,-0.0398797617372917
-corr,"[""cuneus"", ""CM""]",20,0,0.039866154895589145
-corr,"[""pericalcarine"", ""CM""]",0,20,-0.03979440952832576
-corr,"[""fusiform"", ""rostralmiddlefrontal""]",0,20,-0.039541726255236796
-corr,"[""VTA"", ""VPL""]",0,20,-0.03942405567148638
-corr,"[""DR"", ""paracentral""]",20,0,0.039148416107668796
-corr,"[""caudalanteriorcingulate"", ""CM""]",20,0,0.0391278621344336
-corr,"[""PnO"", ""caudalmiddlefrontal""]",0,20,-0.0390414838238981
-corr,"[""medialorbitofrontal"", ""AV""]",0,20,-0.038729942928709696
-corr,"[""MnR"", ""PnO""]",20,0,0.03865144491789375
-corr,"[""PAG"", ""VLa""]",19,1,0.038582542503355556
-corr,"[""precuneus"", ""superiorfrontal""]",0,20,-0.03853991331173605
-corr,"[""PAG"", ""lateralorbitofrontal""]",19,1,0.038478538769428514
-corr,"[""lingual"", ""precuneus""]",20,0,0.03847225452859633
-corr,"[""insula"", ""lateralorbitofrontal""]",20,0,0.03842183121650425
-corr,"[""cuneus"", ""frontalpole""]",0,20,-0.03838937921068901
-corr,"[""paracentral"", ""rostralanteriorcingulate""]",20,0,0.03827406462658668
-corr,"[""LC"", ""lateralorbitofrontal""]",0,20,-0.03824728548509793
-corr,"[""DR"", ""precuneus""]",0,20,-0.038162607101566035
-corr,"[""entorhinal"", ""isthmuscingulate""]",0,20,-0.03799189747429231
-corr,"[""entorhinal"", ""superiorfrontal""]",0,20,-0.03787841100969995
-corr,"[""BasalForebrain"", ""temporalpole""]",20,0,0.037865657354856676
-corr,"[""fusiform"", ""posteriorcingulate""]",20,0,0.03786563885083809
-corr,"[""lingual"", ""medialorbitofrontal""]",0,20,-0.03770977031535548
-corr,"[""rostralanteriorcingulate"", ""superiorfrontal""]",0,20,-0.037705645206530324
-corr,"[""PAG"", ""rostralmiddlefrontal""]",0,20,-0.037380291465440176
-corr,"[""insula"", ""rostralanteriorcingulate""]",20,0,0.037364963169461266
-corr,"[""paracentral"", ""pericalcarine""]",20,0,0.03726406350138328
-corr,"[""precuneus"", ""rostralanteriorcingulate""]",0,20,-0.03712282963169492
-corr,"[""lingual"", ""VLa""]",0,20,-0.03706354285516063
-corr,"[""superiorfrontal"", ""AV""]",0,20,-0.03703350553235179
-corr,"[""insula"", ""precuneus""]",0,20,-0.03688239023656385
-corr,"[""PTg"", ""temporalpole""]",1,19,-0.03684583715504685
-corr,"[""PAG"", ""VTA""]",20,0,0.036806685558895436
-corr,"[""VTA"", ""caudalmiddlefrontal""]",0,20,-0.03677039747959445
-corr,"[""VTA"", ""AV""]",20,0,0.03648708617663361
-corr,"[""LC"", ""VPL""]",0,20,-0.03643597319042322
-corr,"[""MnR"", ""lingual""]",0,20,-0.03612888447801333
-corr,"[""BasalForebrain"", ""VLp""]",20,0,0.035997506645314925
-corr,"[""PAG"", ""pericalcarine""]",0,20,-0.035928046331227405
-corr,"[""rostralmiddlefrontal"", ""superiorfrontal""]",19,1,0.03590532257997715
-corr,"[""POA"", ""VA""]",20,0,0.03589113353673161
-corr,"[""cuneus"", ""lingual""]",19,1,0.035802790251777364
-corr,"[""lateraloccipital"", ""rostralanteriorcingulate""]",20,0,0.0357718410675775
-corr,"[""rostralmiddlefrontal"", ""pericalcarine""]",20,0,0.035599036489269084
-corr,"[""DR"", ""pericalcarine""]",0,20,-0.035591860305715664
-corr,"[""BasalForebrain"", ""medialorbitofrontal""]",0,20,-0.03558473010366174
-corr,"[""DR"", ""parahippocampal""]",0,20,-0.03556099443898975
-corr,"[""VTA"", ""POA""]",20,0,0.0355505342368257
-corr,"[""caudalmiddlefrontal"", ""insula""]",0,20,-0.03526120852562366
-corr,"[""superiorparietal"", ""VPL""]",0,20,-0.03520618348070302
-corr,"[""isthmuscingulate"", ""VA""]",0,20,-0.035031068837684406
-corr,"[""PnO"", ""frontalpole""]",20,0,0.03501852834295346
-corr,"[""MnR"", ""isthmuscingulate""]",0,20,-0.03496523343936
-corr,"[""lingual"", ""temporalpole""]",0,20,-0.03486059015899671
-corr,"[""frontalpole"", ""isthmuscingulate""]",0,20,-0.03485329288893794
-corr,"[""lateralorbitofrontal"", ""CM""]",0,20,-0.03475381352941807
-corr,"[""LC"", ""mRt""]",1,19,-0.03471217125647565
-corr,"[""cuneus"", ""rostralmiddlefrontal""]",0,20,-0.03470251752699695
-corr,"[""POA"", ""cuneus""]",20,0,0.03470216196628159
-corr,"[""entorhinal"", ""LD""]",0,20,-0.03469581388793834
-corr,"[""PnO"", ""rostralanteriorcingulate""]",20,0,0.03452453867414876
-corr,"[""lateraloccipital"", ""medialorbitofrontal""]",0,20,-0.03440177458017734
-corr,"[""insula"", ""LD""]",20,0,0.03433765725901818
-corr,"[""POA"", ""rostralmiddlefrontal""]",20,0,0.034328586076601206
-corr,"[""DR"", ""entorhinal""]",19,1,0.03425158975009798
-corr,"[""superiorfrontal"", ""VPL""]",0,20,-0.03411778009322906
-corr,"[""isthmuscingulate"", ""VLa""]",20,0,0.034009351095223773
-corr,"[""LH"", ""precuneus""]",20,0,0.03399107730279105
-corr,"[""PTg"", ""POA""]",0,20,-0.03378095337839325
-corr,"[""PnO"", ""VLp""]",0,20,-0.03376817236538882
-corr,"[""BasalForebrain"", ""precuneus""]",0,20,-0.03371677505942377
-corr,"[""rostralmiddlefrontal"", ""posteriorcingulate""]",0,20,-0.03358663974430649
-corr,"[""lateraloccipital"", ""lateralorbitofrontal""]",20,0,0.03323809025006465
-corr,"[""MnR"", ""AV""]",0,20,-0.03319773796292161
-corr,"[""MnR"", ""CM""]",20,0,0.03306886022388867
-corr,"[""MnR"", ""PUL""]",19,1,0.03303064347847874
-corr,"[""caudalmiddlefrontal"", ""frontalpole""]",19,1,0.03298792127242318
-corr,"[""LH"", ""insula""]",0,20,-0.03285525926874425
-corr,"[""PAG"", ""CM""]",20,0,0.032766637059866544
-corr,"[""rostralmiddlefrontal"", ""superiorparietal""]",20,0,0.03272607917533475
-corr,"[""PTg"", ""LD""]",20,0,0.03259355611661284
-corr,"[""lingual"", ""rostralanteriorcingulate""]",20,0,0.032554521246875634
-corr,"[""insula"", ""MD""]",0,20,-0.0325198311860746
-corr,"[""MnR"", ""BasalForebrain""]",0,20,-0.0323025721999582
-corr,"[""MnR"", ""LD""]",20,0,0.03229988495666635
-corr,"[""BasalForebrain"", ""caudalmiddlefrontal""]",0,20,-0.03209692908992913
-corr,"[""posteriorcingulate"", ""temporalpole""]",19,1,0.0320824585721231
-corr,"[""LC"", ""fusiform""]",20,0,0.03200832907714503
-corr,"[""POA"", ""lateralorbitofrontal""]",0,20,-0.031988770392538037
-corr,"[""PTg"", ""caudalmiddlefrontal""]",20,0,0.031985967734506605
-corr,"[""entorhinal"", ""temporalpole""]",20,0,0.03194837205898077
-corr,"[""lingual"", ""superiorparietal""]",0,20,-0.03164983818182371
-corr,"[""lateralorbitofrontal"", ""PUL""]",2,18,-0.03159491461299645
-corr,"[""insula"", ""lateraloccipital""]",0,20,-0.03126768139915941
-corr,"[""PAG"", ""fusiform""]",19,1,0.031175333433044183
-corr,"[""DR"", ""medialorbitofrontal""]",0,20,-0.031075572266754316
-corr,"[""LH"", ""CM""]",20,0,0.031057907350698737
-corr,"[""LH"", ""caudalanteriorcingulate""]",20,0,0.03095577925771037
-corr,"[""PTg"", ""caudalanteriorcingulate""]",20,0,0.030870368889519145
-corr,"[""MnR"", ""lateralorbitofrontal""]",0,20,-0.030790484245352873
-corr,"[""mRt"", ""frontalpole""]",19,1,0.030653899744009068
-corr,"[""PTg"", ""entorhinal""]",0,20,-0.030405631078811918
-corr,"[""insula"", ""VPL""]",20,0,0.03034074580102488
-corr,"[""LC"", ""rostralmiddlefrontal""]",0,20,-0.030333303554973316
-corr,"[""lateralorbitofrontal"", ""rostralanteriorcingulate""]",0,20,-0.030073569445025528
-corr,"[""CM"", ""VLa""]",0,20,-0.03006376528566687
-corr,"[""insula"", ""PUL""]",1,19,-0.030013988264638924
-corr,"[""LH"", ""lateraloccipital""]",0,20,-0.029975173727361148
-corr,"[""mRt"", ""BasalForebrain""]",1,19,-0.0298253063375513
-corr,"[""temporalpole"", ""VLp""]",20,0,0.029814509730579742
-corr,"[""PAG"", ""parahippocampal""]",0,20,-0.029736592760324254
-corr,"[""PTg"", ""fusiform""]",1,19,-0.029716383878444063
-corr,"[""lateralorbitofrontal"", ""VLa""]",20,0,0.029694198955950647
-corr,"[""insula"", ""lingual""]",20,0,0.029684629208603163
-corr,"[""superiorparietal"", ""PUL""]",0,20,-0.029667406717509042
-corr,"[""mRt"", ""superiorparietal""]",20,0,0.0294345350385695
-corr,"[""VTA"", ""parahippocampal""]",20,0,0.02942321317448198
-corr,"[""mRt"", ""POA""]",20,0,0.029420902361034663
-corr,"[""medialorbitofrontal"", ""rostralanteriorcingulate""]",19,1,0.02923055027451813
-corr,"[""MnR"", ""MD""]",20,0,0.02921391711922382
-corr,"[""VTA"", ""CM""]",20,0,0.029163624470567844
-corr,"[""caudalanteriorcingulate"", ""lingual""]",0,20,-0.028995028230167957
-corr,"[""VTA"", ""lingual""]",19,1,0.02872894374875289
-corr,"[""rostralmiddlefrontal"", ""AV""]",0,20,-0.02871244425913607
-corr,"[""PAG"", ""frontalpole""]",19,1,0.028631649138455006
-corr,"[""mRt"", ""LD""]",1,19,-0.028523319494880444
-corr,"[""DR"", ""AV""]",20,0,0.028489515645085305
-corr,"[""POA"", ""caudalmiddlefrontal""]",0,20,-0.028428636584367145
-corr,"[""LC"", ""precuneus""]",0,20,-0.028272433241351525
-corr,"[""BasalForebrain"", ""VPL""]",20,0,0.028029853863752407
-corr,"[""VTA"", ""superiorparietal""]",0,20,-0.02798033025887394
-corr,"[""POA"", ""PUL""]",20,0,0.02785674952437709
-corr,"[""PAG"", ""temporalpole""]",0,20,-0.02771920282264482
-corr,"[""lateralorbitofrontal"", ""MD""]",19,1,0.02723594170772962
-corr,"[""lateralorbitofrontal"", ""precuneus""]",0,20,-0.02711503215809317
-corr,"[""POA"", ""VLa""]",0,20,-0.0270946656109227
-corr,"[""POA"", ""VPL""]",1,19,-0.026919273023702384
-corr,"[""PUL"", ""VPL""]",17,3,0.026885947830773953
-corr,"[""rostralmiddlefrontal"", ""CM""]",19,1,0.0268644390366508
-corr,"[""rostralmiddlefrontal"", ""PUL""]",0,20,-0.026778749268323195
-corr,"[""POA"", ""fusiform""]",0,20,-0.026738241727653007
-corr,"[""posteriorcingulate"", ""LD""]",1,19,-0.02670846008107519
-corr,"[""PTg"", ""VLp""]",19,1,0.026705492583374735
-corr,"[""lateraloccipital"", ""superiorfrontal""]",0,20,-0.026356013533103694
-corr,"[""LH"", ""entorhinal""]",0,20,-0.026329471217067236
-corr,"[""insula"", ""medialorbitofrontal""]",20,0,0.02631878043754155
-corr,"[""entorhinal"", ""lingual""]",0,20,-0.0260702088530052
-corr,"[""cuneus"", ""entorhinal""]",0,20,-0.025929815721145284
-corr,"[""temporalpole"", ""VLa""]",20,0,0.02590622468709426
-corr,"[""POA"", ""lateraloccipital""]",0,20,-0.025811445931942713
-corr,"[""POA"", ""temporalpole""]",1,19,-0.025546963081242817
-corr,"[""LH"", ""VPL""]",1,19,-0.025530351115519066
-corr,"[""PAG"", ""PTg""]",19,1,0.025144185912345417
-corr,"[""caudalmiddlefrontal"", ""VLa""]",20,0,0.025128555245142858
-corr,"[""lateraloccipital"", ""posteriorcingulate""]",0,20,-0.02512256241158415
-corr,"[""LH"", ""VLa""]",0,20,-0.025063912867759268
-corr,"[""lateraloccipital"", ""parahippocampal""]",19,1,0.02494459157964403
-corr,"[""insula"", ""paracentral""]",20,0,0.024932681876748276
-corr,"[""caudalanteriorcingulate"", ""fusiform""]",0,20,-0.02484826120052464
-corr,"[""medialorbitofrontal"", ""VLa""]",20,0,0.02478429797511736
-corr,"[""PnO"", ""AV""]",1,19,-0.024701090811290953
-corr,"[""DR"", ""lateralorbitofrontal""]",20,0,0.024625305316038536
-corr,"[""entorhinal"", ""fusiform""]",1,19,-0.024616578790450858
-corr,"[""LC"", ""rostralanteriorcingulate""]",0,20,-0.024596674329091905
-corr,"[""MnR"", ""frontalpole""]",18,2,0.024524987252119657
-corr,"[""mRt"", ""VTA""]",1,19,-0.024452327795037556
-corr,"[""LC"", ""VLp""]",1,19,-0.024327379529809734
-corr,"[""DR"", ""VPL""]",20,0,0.02420359887806018
-corr,"[""entorhinal"", ""VPL""]",0,20,-0.024174792171601747
-corr,"[""LH"", ""posteriorcingulate""]",20,0,0.024149635531044676
-corr,"[""posteriorcingulate"", ""VPL""]",19,1,0.024138435582007265
-corr,"[""isthmuscingulate"", ""superiorparietal""]",20,0,0.024069493280573777
-corr,"[""caudalmiddlefrontal"", ""lingual""]",0,20,-0.024052696731373124
-corr,"[""cuneus"", ""posteriorcingulate""]",20,0,0.024046767890346564
-corr,"[""PAG"", ""LH""]",0,20,-0.02399533570298481
-corr,"[""LC"", ""posteriorcingulate""]",1,19,-0.02396700179252636
-corr,"[""LH"", ""superiorfrontal""]",0,20,-0.0239481104560317
-corr,"[""MD"", ""VLa""]",20,0,0.02391444824137877
-corr,"[""PnO"", ""lingual""]",20,0,0.023723176146587362
-corr,"[""BasalForebrain"", ""caudalanteriorcingulate""]",0,20,-0.02371511371320902
-corr,"[""cuneus"", ""VA""]",0,20,-0.02369933675326915
-corr,"[""PnO"", ""POA""]",20,0,0.023599120521790674
-corr,"[""caudalanteriorcingulate"", ""superiorfrontal""]",2,18,-0.02358537526536847
-corr,"[""VTA"", ""pericalcarine""]",0,20,-0.023495778224667672
-corr,"[""POA"", ""precuneus""]",0,20,-0.023483113354149793
-corr,"[""PnO"", ""superiorparietal""]",0,20,-0.023319097709985782
-corr,"[""rostralmiddlefrontal"", ""precuneus""]",20,0,0.023276220561810564
-corr,"[""mRt"", ""VPL""]",1,19,-0.02322261551579522
-corr,"[""insula"", ""isthmuscingulate""]",0,20,-0.023211455831973545
-corr,"[""LC"", ""PUL""]",19,1,0.023150207803733135
-corr,"[""paracentral"", ""temporalpole""]",2,18,-0.023075685794526617
-corr,"[""DR"", ""LH""]",20,0,0.022975537549405737
-corr,"[""caudalanteriorcingulate"", ""lateraloccipital""]",0,20,-0.022887759463975203
-corr,"[""lateralorbitofrontal"", ""lingual""]",1,19,-0.022871593327310005
-corr,"[""frontalpole"", ""posteriorcingulate""]",20,0,0.02282457009832566
-corr,"[""lingual"", ""AV""]",0,20,-0.022773717410570285
-corr,"[""precuneus"", ""VA""]",1,19,-0.022556413966792886
-corr,"[""DR"", ""temporalpole""]",0,20,-0.02243132559765867
-corr,"[""PAG"", ""precuneus""]",0,20,-0.022390030492755647
-corr,"[""BasalForebrain"", ""PUL""]",19,1,0.022322861297917426
-corr,"[""fusiform"", ""rostralanteriorcingulate""]",20,0,0.022153012080726578
-corr,"[""BasalForebrain"", ""lingual""]",0,20,-0.021961484135216508
-corr,"[""pericalcarine"", ""superiorparietal""]",19,1,0.021788094143737415
-corr,"[""insula"", ""CM""]",19,1,0.021780958608084478
-corr,"[""DR"", ""posteriorcingulate""]",0,20,-0.02165861708351536
-corr,"[""isthmuscingulate"", ""AV""]",1,19,-0.021649976564860514
-corr,"[""frontalpole"", ""precuneus""]",0,20,-0.021628777692990576
-corr,"[""BasalForebrain"", ""parahippocampal""]",18,2,0.02160938182658024
-corr,"[""caudalanteriorcingulate"", ""frontalpole""]",20,0,0.021573809844979756
-corr,"[""medialorbitofrontal"", ""CM""]",0,20,-0.021509488428745054
-corr,"[""superiorparietal"", ""AV""]",19,1,0.021484137228712057
-corr,"[""medialorbitofrontal"", ""LD""]",20,0,0.021452061425539792
-corr,"[""LH"", ""parahippocampal""]",19,1,0.021423458679407877
-corr,"[""PTg"", ""pericalcarine""]",0,20,-0.021389094926999457
-corr,"[""DR"", ""insula""]",17,3,0.021090544338715773
-corr,"[""PTg"", ""rostralmiddlefrontal""]",0,20,-0.021075110135326452
-corr,"[""cuneus"", ""superiorparietal""]",18,2,0.021014936757272888
-corr,"[""lateralorbitofrontal"", ""medialorbitofrontal""]",16,4,0.020993248378903838
-corr,"[""PTg"", ""VA""]",20,0,0.020769130435244892
-corr,"[""VA"", ""VLp""]",19,1,0.020750079978648896
-corr,"[""pericalcarine"", ""VLp""]",0,20,-0.020614205205329576
-corr,"[""LC"", ""isthmuscingulate""]",0,20,-0.02059419543163083
-corr,"[""POA"", ""isthmuscingulate""]",0,20,-0.02052689981197346
-corr,"[""fusiform"", ""medialorbitofrontal""]",1,19,-0.020442691355982923
-corr,"[""DR"", ""rostralmiddlefrontal""]",18,2,0.02019161180362271
-corr,"[""rostralmiddlefrontal"", ""VA""]",18,2,0.02016537987899742
-corr,"[""caudalanteriorcingulate"", ""VPL""]",1,19,-0.02011581888151853
-corr,"[""MnR"", ""precuneus""]",1,19,-0.02010318323882386
-corr,"[""VTA"", ""VLp""]",1,19,-0.020100512860201942
-corr,"[""PnO"", ""lateralorbitofrontal""]",20,0,0.020088052037567906
-corr,"[""POA"", ""superiorfrontal""]",19,1,0.020080562781354262
-corr,"[""PnO"", ""cuneus""]",20,0,0.020045168714969957
-corr,"[""PTg"", ""paracentral""]",20,0,0.01983287072505636
-corr,"[""DR"", ""BasalForebrain""]",0,20,-0.019814217974966786
-corr,"[""POA"", ""entorhinal""]",19,1,0.019814138667370078
-corr,"[""VTA"", ""frontalpole""]",1,19,-0.01979132508218754
-corr,"[""insula"", ""pericalcarine""]",20,0,0.019750817617581337
-corr,"[""PTg"", ""VLa""]",20,0,0.01958786364651615
-corr,"[""isthmuscingulate"", ""temporalpole""]",20,0,0.019553230683990844
-corr,"[""lingual"", ""CM""]",1,19,-0.019429513073835593
-corr,"[""PTg"", ""lateralorbitofrontal""]",19,1,0.019425392757686934
-corr,"[""frontalpole"", ""lateralorbitofrontal""]",19,1,0.019269210432654896
-corr,"[""medialorbitofrontal"", ""temporalpole""]",19,1,0.01904436699259933
-corr,"[""frontalpole"", ""AV""]",17,3,0.019000579996465577
-corr,"[""mRt"", ""PAG""]",18,2,0.01889557428744295
-corr,"[""PnO"", ""VA""]",2,18,-0.01881396995958045
-corr,"[""fusiform"", ""VA""]",1,19,-0.018774391965607387
-corr,"[""BasalForebrain"", ""frontalpole""]",2,18,-0.018770234060337475
-corr,"[""POA"", ""VLp""]",20,0,0.018769115864491388
-corr,"[""DR"", ""superiorfrontal""]",1,19,-0.0187265836554392
-corr,"[""caudalanteriorcingulate"", ""entorhinal""]",1,19,-0.018483571969045348
-corr,"[""frontalpole"", ""PUL""]",20,0,0.01839864663066806
-corr,"[""entorhinal"", ""AV""]",17,3,0.018390606199556816
-corr,"[""fusiform"", ""VLp""]",19,1,0.018353306730749277
-corr,"[""POA"", ""insula""]",0,20,-0.01807827943833332
-corr,"[""caudalanteriorcingulate"", ""LD""]",0,20,-0.01801779515542685
-corr,"[""POA"", ""medialorbitofrontal""]",20,0,0.017955889124101503
-corr,"[""lateraloccipital"", ""pericalcarine""]",17,3,0.017891223779913687
-corr,"[""fusiform"", ""CM""]",1,19,-0.017846110944963797
-corr,"[""lateralorbitofrontal"", ""AV""]",2,18,-0.01777328033542089
-corr,"[""VTA"", ""LD""]",19,1,0.017646498233517032
-corr,"[""parahippocampal"", ""VLp""]",19,1,0.017588024743388053
-corr,"[""paracentral"", ""VLa""]",1,19,-0.017578547251534165
-corr,"[""cuneus"", ""VLa""]",20,0,0.017562494960752507
-corr,"[""LC"", ""lingual""]",19,1,0.01739067036506085
-corr,"[""precuneus"", ""CM""]",18,2,0.01719476008502275
-corr,"[""MnR"", ""pericalcarine""]",1,19,-0.01717993236901312
-corr,"[""VTA"", ""caudalanteriorcingulate""]",2,18,-0.01713117793727229
-corr,"[""PAG"", ""superiorparietal""]",18,2,0.016998272379840175
-corr,"[""LC"", ""VLa""]",18,2,0.016987328778959178
-corr,"[""PnO"", ""paracentral""]",2,18,-0.016824588296140912
-corr,"[""MnR"", ""VLa""]",4,16,-0.016737154186285862
-corr,"[""CM"", ""VA""]",19,1,0.016660789752603117
-corr,"[""BasalForebrain"", ""pericalcarine""]",0,20,-0.01626475318101607
-corr,"[""LC"", ""VA""]",20,0,0.01602974847408499
-corr,"[""superiorparietal"", ""CM""]",3,17,-0.015986481916885082
-corr,"[""insula"", ""VLp""]",19,1,0.015971461362436108
-corr,"[""PTg"", ""insula""]",4,16,-0.0159608054634621
-corr,"[""LH"", ""medialorbitofrontal""]",0,20,-0.015947802709611308
-corr,"[""MnR"", ""posteriorcingulate""]",19,1,0.015947314654963882
-corr,"[""DR"", ""rostralanteriorcingulate""]",1,19,-0.015817266180318864
-corr,"[""DR"", ""cuneus""]",19,1,0.01571769880605986
-corr,"[""paracentral"", ""parahippocampal""]",1,19,-0.0157039602962263
-corr,"[""DR"", ""LD""]",2,18,-0.015605975447200004
-corr,"[""parahippocampal"", ""VPL""]",1,19,-0.015510684249371276
-corr,"[""LD"", ""VLp""]",18,2,0.015505870184785938
-corr,"[""PnO"", ""MD""]",2,18,-0.015438420021179395
-corr,"[""posteriorcingulate"", ""superiorfrontal""]",18,2,0.015351093897268197
-corr,"[""frontalpole"", ""LD""]",15,5,0.015246495249080144
-corr,"[""LC"", ""MnR""]",19,1,0.015194801320518389
-corr,"[""BasalForebrain"", ""AV""]",16,4,0.01505851271823484
-corr,"[""LC"", ""LH""]",2,18,-0.015002786958064188
-corr,"[""entorhinal"", ""MD""]",17,3,0.01492151550167072
-corr,"[""parahippocampal"", ""pericalcarine""]",18,2,0.014795986264954292
-corr,"[""LC"", ""MD""]",18,2,0.014610265849435719
-corr,"[""POA"", ""lingual""]",0,20,-0.014580429754235565
-corr,"[""medialorbitofrontal"", ""VPL""]",18,2,0.014480039861252347
-corr,"[""entorhinal"", ""VLa""]",18,2,0.014441632260394327
-corr,"[""caudalmiddlefrontal"", ""AV""]",2,18,-0.014359962967697612
-corr,"[""VTA"", ""VLa""]",1,19,-0.014101855768292796
-corr,"[""fusiform"", ""precuneus""]",2,18,-0.013971018242958586
-corr,"[""isthmuscingulate"", ""LD""]",1,19,-0.01384109994152401
-corr,"[""superiorfrontal"", ""superiorparietal""]",2,18,-0.01365122807359224
-corr,"[""POA"", ""CM""]",4,16,-0.013550877301892538
-corr,"[""medialorbitofrontal"", ""superiorparietal""]",2,18,-0.012657589562788054
-corr,"[""MnR"", ""VLp""]",4,16,-0.012492444236501591
-corr,"[""cuneus"", ""AV""]",2,18,-0.01247142152885444
-corr,"[""lateraloccipital"", ""precuneus""]",0,20,-0.012374217366054237
-corr,"[""PTg"", ""posteriorcingulate""]",1,19,-0.012338597881260441
-corr,"[""entorhinal"", ""paracentral""]",17,3,0.012204656787095324
-corr,"[""DR"", ""MnR""]",15,5,0.012192954579775388
-corr,"[""DR"", ""VLp""]",18,2,0.012187673035602874
-corr,"[""PnO"", ""rostralmiddlefrontal""]",2,18,-0.01212752419583727
-corr,"[""PnO"", ""fusiform""]",17,3,0.01186182682993681
-corr,"[""LD"", ""VPL""]",13,7,0.011846150441842144
-corr,"[""MnR"", ""entorhinal""]",16,4,0.011835708698236518
-corr,"[""PTg"", ""lingual""]",1,19,-0.011705088459755469
-corr,"[""PnO"", ""VTA""]",18,2,0.011559923167007921
-corr,"[""rostralanteriorcingulate"", ""superiorparietal""]",0,20,-0.011543390834150534
-corr,"[""PUL"", ""VA""]",17,3,0.011535094937453114
-corr,"[""LH"", ""superiorparietal""]",18,2,0.01149400264829083
-corr,"[""medialorbitofrontal"", ""VLp""]",17,3,0.011428137640968804
-corr,"[""DR"", ""lateraloccipital""]",5,15,-0.011406974252204683
-corr,"[""MnR"", ""superiorfrontal""]",1,19,-0.011384604670472517
-corr,"[""pericalcarine"", ""rostralanteriorcingulate""]",19,1,0.011247951154596002
-corr,"[""PnO"", ""VLa""]",3,17,-0.011051951517705928
-corr,"[""PnO"", ""temporalpole""]",16,4,0.011031580490926366
-corr,"[""caudalanteriorcingulate"", ""rostralmiddlefrontal""]",7,13,-0.01097679024192203
-corr,"[""pericalcarine"", ""temporalpole""]",3,17,-0.010968511180997795
-corr,"[""LH"", ""isthmuscingulate""]",1,19,-0.010765956503409248
-corr,"[""cuneus"", ""isthmuscingulate""]",17,3,0.01070744779918427
-corr,"[""POA"", ""caudalanteriorcingulate""]",17,3,0.010643717229215971
-corr,"[""DR"", ""VA""]",4,16,-0.0106150663657056
-corr,"[""PTg"", ""frontalpole""]",13,7,0.010597915302194413
-corr,"[""LC"", ""PAG""]",13,7,0.010437067600907571
-corr,"[""LC"", ""temporalpole""]",6,14,-0.010429456284343377
-corr,"[""PTg"", ""BasalForebrain""]",5,15,-0.010246260072438914
-corr,"[""paracentral"", ""VA""]",20,0,0.010089734921537544
-corr,"[""mRt"", ""LH""]",4,16,-0.010017355704448724
-corr,"[""pericalcarine"", ""precuneus""]",2,18,-0.009984999096583604
-corr,"[""PAG"", ""rostralanteriorcingulate""]",6,14,-0.009841460122722644
-corr,"[""mRt"", ""temporalpole""]",16,4,0.009789104831136567
-corr,"[""DR"", ""fusiform""]",4,16,-0.009778336589554952
-corr,"[""lateralorbitofrontal"", ""pericalcarine""]",5,15,-0.009744759862446977
-corr,"[""DR"", ""PUL""]",16,4,0.009628169967738864
-corr,"[""VTA"", ""isthmuscingulate""]",18,2,0.00961367645028889
-corr,"[""LH"", ""AV""]",17,3,0.00955178827277182
-corr,"[""LC"", ""parahippocampal""]",1,19,-0.009543993629587678
-corr,"[""caudalmiddlefrontal"", ""CM""]",4,16,-0.009462232399822117
-corr,"[""LH"", ""pericalcarine""]",5,15,-0.00943020287028298
-corr,"[""paracentral"", ""AV""]",19,1,0.009413373439266116
-corr,"[""temporalpole"", ""VA""]",6,14,-0.009399332615872101
-corr,"[""PAG"", ""caudalanteriorcingulate""]",13,7,0.00928291426754698
-corr,"[""BasalForebrain"", ""VA""]",19,1,0.00912427948502706
-corr,"[""VTA"", ""lateralorbitofrontal""]",6,14,-0.009117891265330766
-corr,"[""PTg"", ""parahippocampal""]",3,17,-0.009117147382332259
-corr,"[""fusiform"", ""superiorparietal""]",7,13,-0.00888465763239171
-corr,"[""PnO"", ""posteriorcingulate""]",2,18,-0.008851864259102718
-corr,"[""LH"", ""PUL""]",5,15,-0.008784485483271248
-corr,"[""superiorfrontal"", ""temporalpole""]",19,1,0.008725162835896296
-corr,"[""LH"", ""rostralanteriorcingulate""]",4,16,-0.008665141741281327
-corr,"[""fusiform"", ""lateraloccipital""]",9,11,-0.008646226293443622
-corr,"[""entorhinal"", ""lateralorbitofrontal""]",3,17,-0.008452773585057166
-corr,"[""caudalmiddlefrontal"", ""posteriorcingulate""]",15,5,0.008440607657096762
-corr,"[""PTg"", ""precuneus""]",18,2,0.008089323014961387
-corr,"[""PAG"", ""POA""]",12,8,0.008078618952438004
-corr,"[""POA"", ""pericalcarine""]",18,2,0.007960095260261164
-corr,"[""PnO"", ""LD""]",5,15,-0.007928972960331317
-corr,"[""entorhinal"", ""lateraloccipital""]",17,3,0.007814524729918833
-corr,"[""PTg"", ""rostralanteriorcingulate""]",14,6,0.00776322148879986
-corr,"[""rostralanteriorcingulate"", ""VLp""]",6,14,-0.007657752943272446
-corr,"[""lingual"", ""rostralmiddlefrontal""]",3,17,-0.007564639828619049
-corr,"[""caudalmiddlefrontal"", ""rostralmiddlefrontal""]",13,7,0.007285632809235949
-corr,"[""paracentral"", ""CM""]",14,6,0.007266630932301126
-corr,"[""DR"", ""isthmuscingulate""]",6,14,-0.007073634174653213
-corr,"[""superiorfrontal"", ""CM""]",16,4,0.007015712029148814
-corr,"[""PTg"", ""isthmuscingulate""]",5,15,-0.006970070032742669
-corr,"[""caudalanteriorcingulate"", ""pericalcarine""]",4,16,-0.00696512034288656
-corr,"[""DR"", ""VTA""]",15,5,0.0069233470695407116
-corr,"[""PTg"", ""AV""]",4,16,-0.006605048516409573
-corr,"[""BasalForebrain"", ""CM""]",6,14,-0.006536755494043464
-corr,"[""LH"", ""lingual""]",17,3,0.006522061332567284
-corr,"[""parahippocampal"", ""superiorparietal""]",14,6,0.00621924339321661
-corr,"[""LC"", ""insula""]",3,17,-0.006207515710060532
-corr,"[""mRt"", ""rostralmiddlefrontal""]",5,15,-0.006188332332567343
-corr,"[""BasalForebrain"", ""cuneus""]",6,14,-0.006127949294061908
-corr,"[""rostralmiddlefrontal"", ""VPL""]",3,17,-0.0060703201908525175
-corr,"[""PAG"", ""medialorbitofrontal""]",7,13,-0.00591832827390916
-corr,"[""PnO"", ""parahippocampal""]",7,13,-0.005827593019574476
-corr,"[""precuneus"", ""LD""]",4,16,-0.005807101055656501
-corr,"[""fusiform"", ""VLa""]",15,5,0.00560628343525493
-corr,"[""lingual"", ""LD""]",6,14,-0.005275259317506058
-corr,"[""caudalmiddlefrontal"", ""medialorbitofrontal""]",8,12,-0.005271158301995225
-corr,"[""DR"", ""PTg""]",15,5,0.005246453977144508
-corr,"[""entorhinal"", ""rostralanteriorcingulate""]",7,13,-0.005184596781846883
-corr,"[""lateraloccipital"", ""MD""]",16,4,0.005093321552076601
-corr,"[""paracentral"", ""precuneus""]",16,4,0.005077665629577071
-corr,"[""precuneus"", ""VLa""]",7,13,-0.004944938603935979
-corr,"[""caudalmiddlefrontal"", ""PUL""]",13,7,0.004755288062835683
-corr,"[""LC"", ""caudalanteriorcingulate""]",5,15,-0.004717092320306355
-corr,"[""entorhinal"", ""VA""]",6,14,-0.004671984865871939
-corr,"[""LC"", ""PTg""]",9,11,-0.004555223661644618
-corr,"[""VTA"", ""entorhinal""]",8,12,-0.0040672890414929315
-corr,"[""BasalForebrain"", ""paracentral""]",6,14,-0.00400064760083348
-corr,"[""frontalpole"", ""CM""]",15,5,0.003972510635054409
-corr,"[""PTg"", ""VPL""]",8,12,-0.0038820602140705136
-corr,"[""paracentral"", ""MD""]",15,5,0.0038706260312468786
-corr,"[""lateraloccipital"", ""VA""]",13,7,0.0037618091934128123
-corr,"[""mRt"", ""caudalanteriorcingulate""]",11,9,0.003751544039081332
-corr,"[""mRt"", ""pericalcarine""]",9,11,-0.003744564781061284
-corr,"[""MnR"", ""caudalmiddlefrontal""]",7,13,-0.0036490047965921416
-corr,"[""VTA"", ""temporalpole""]",7,13,-0.0035994131027484917
-corr,"[""PTg"", ""cuneus""]",9,11,-0.003504832716114456
-corr,"[""LH"", ""rostralmiddlefrontal""]",10,10,-0.0034928962707935158
-corr,"[""mRt"", ""PnO""]",8,12,-0.0033764418718191707
-corr,"[""BasalForebrain"", ""LD""]",15,5,0.003363475823222762
-corr,"[""LH"", ""lateralorbitofrontal""]",7,13,-0.00330353216553482
-corr,"[""insula"", ""temporalpole""]",12,8,0.0032830843307303397
-corr,"[""lateralorbitofrontal"", ""paracentral""]",12,8,0.0032760210992996397
-corr,"[""cuneus"", ""precuneus""]",14,6,0.0032155762688969467
-corr,"[""entorhinal"", ""VLp""]",12,8,0.003148466110229399
-corr,"[""paracentral"", ""LD""]",16,4,0.003141680304516478
-corr,"[""cuneus"", ""rostralanteriorcingulate""]",13,7,0.003101790751056596
-corr,"[""lateralorbitofrontal"", ""posteriorcingulate""]",11,9,-0.0030608849040984856
-corr,"[""lingual"", ""VA""]",5,15,-0.0030536526742702325
-corr,"[""frontalpole"", ""superiorparietal""]",5,15,-0.002807044386347748
-corr,"[""PnO"", ""pericalcarine""]",12,8,0.00270608626696888
-corr,"[""frontalpole"", ""MD""]",11,9,-0.002572657055541012
-corr,"[""MnR"", ""rostralmiddlefrontal""]",6,14,-0.0025038433224004245
-corr,"[""AV"", ""PUL""]",11,9,-0.0024818117706927505
-corr,"[""cuneus"", ""parahippocampal""]",14,6,0.0023967738024149913
-corr,"[""frontalpole"", ""lingual""]",10,10,0.002267977187655039
-corr,"[""lateraloccipital"", ""AV""]",5,15,-0.0021871380584311427
-corr,"[""parahippocampal"", ""precuneus""]",13,7,0.0021030385336578273
-corr,"[""lateralorbitofrontal"", ""superiorparietal""]",9,11,-0.0020767924612494727
-corr,"[""VTA"", ""precuneus""]",7,13,-0.002015492884815391
-corr,"[""LH"", ""temporalpole""]",8,12,-0.001823743434576117
-corr,"[""VTA"", ""PUL""]",13,7,0.0017544415937205803
-corr,"[""lingual"", ""PUL""]",9,11,-0.00172440200450186
-corr,"[""AV"", ""LD""]",8,12,-0.0017185435901025808
-corr,"[""caudalanteriorcingulate"", ""cuneus""]",7,13,-0.0016514750902044593
-corr,"[""POA"", ""rostralanteriorcingulate""]",12,8,0.0015616970372039159
-corr,"[""isthmuscingulate"", ""lateralorbitofrontal""]",10,10,-0.0015429880646708463
-corr,"[""lateraloccipital"", ""temporalpole""]",7,13,-0.0014591957675119834
-corr,"[""LC"", ""superiorparietal""]",9,11,-0.0014497156685644524
-corr,"[""LC"", ""superiorfrontal""]",12,8,0.0014487557494941275
-corr,"[""PnO"", ""caudalanteriorcingulate""]",11,9,0.0014428825390924067
-corr,"[""PTg"", ""MD""]",6,14,-0.0014181691008393687
-corr,"[""entorhinal"", ""precuneus""]",6,14,-0.0013857312580047843
-corr,"[""caudalanteriorcingulate"", ""posteriorcingulate""]",14,6,0.0013704972894331556
-corr,"[""LC"", ""LD""]",12,8,0.0013429852339791252
-corr,"[""POA"", ""MD""]",12,8,0.001333125347484524
-corr,"[""cuneus"", ""PUL""]",9,11,-0.001285806398150712
-corr,"[""PnO"", ""PTg""]",10,10,-0.001258582703759047
-corr,"[""posteriorcingulate"", ""precuneus""]",11,9,-0.0010828863459952614
-corr,"[""LD"", ""PUL""]",14,6,-0.0009571796105218158
-corr,"[""BasalForebrain"", ""posteriorcingulate""]",11,9,-0.0009020603917420603
-corr,"[""entorhinal"", ""medialorbitofrontal""]",10,10,0.0007770859692760531
-corr,"[""lateraloccipital"", ""CM""]",11,9,0.0007673467918554728
-corr,"[""LC"", ""AV""]",9,11,-0.0006548689986149398
-corr,"[""temporalpole"", ""CM""]",12,8,-0.0005131211081964392
-corr,"[""frontalpole"", ""pericalcarine""]",7,13,-0.0004153047865475801
-corr,"[""entorhinal"", ""PUL""]",8,12,0.0002564863981078259
-corr,"[""PUL"", ""VLa""]",12,8,-0.00022521250206406737
-corr,"[""PTg"", ""lateraloccipital""]",10,10,0.0001922488093982166
-corr,"[""caudalmiddlefrontal"", ""VA""]",10,10,8.883431703119418e-05
+type,roi,group,positive_folds,negative_folds,mean_coeff
+corr,"[""lingual"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.25340300008078287
+corr,"[""cuneus"", ""lateraloccipital""]","[""cortical"", ""cortical""]",0,20,-0.24713494367242358
+corr,"[""paracentral"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.23351752315065485
+corr,"[""paracentral"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.22382340187852606
+corr,"[""caudalanteriorcingulate"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.19302459374154152
+corr,"[""lateraloccipital"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.1915072534909326
+corr,"[""AV"", ""VLa""]","[""thalamus"", ""thalamus""]",20,0,0.18428986070396128
+corr,"[""frontalpole"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.18014230774045473
+corr,"[""superiorfrontal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.16975808986041058
+corr,"[""DR"", ""PAG""]","[""aan"", ""aan""]",20,0,0.1669454690903352
+corr,"[""pericalcarine"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.16422767784441555
+corr,"[""PUL"", ""VLp""]","[""thalamus"", ""thalamus""]",20,0,0.16318115862354182
+corr,"[""posteriorcingulate"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.16306348758521547
+corr,"[""mRt"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.16290988472002393
+corr,"[""posteriorcingulate"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.16275326131983736
+corr,"[""caudalmiddlefrontal"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.16093064871613438
+corr,"[""fusiform"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.15829048067892273
+corr,"[""frontalpole"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.15266045842103493
+corr,"[""rostralmiddlefrontal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.1525262057206525
+corr,"[""lateraloccipital"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.14812702417609797
+corr,"[""isthmuscingulate"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",0,20,-0.14431276910106525
+corr,"[""fusiform"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.14334228333069834
+corr,"[""isthmuscingulate"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.14176201622926904
+corr,"[""cuneus"", ""fusiform""]","[""cortical"", ""cortical""]",0,20,-0.13979048338518107
+corr,"[""pericalcarine"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.1382257649104261
+corr,"[""cuneus"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.13759565544557717
+corr,"[""MD"", ""PUL""]","[""thalamus"", ""thalamus""]",20,0,0.13520522333549384
+corr,"[""CM"", ""VLp""]","[""thalamus"", ""thalamus""]",20,0,0.13329619479656576
+corr,"[""DR"", ""frontalpole""]","[""aan"", ""cortical""]",20,0,0.1321495247584984
+corr,"[""caudalanteriorcingulate"", ""parahippocampal""]","[""cortical"", ""cortical""]",20,0,0.13134356416820642
+corr,"[""precuneus"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.1308704506974193
+corr,"[""VA"", ""VPL""]","[""thalamus"", ""thalamus""]",0,20,-0.13036536960667922
+corr,"[""caudalmiddlefrontal"", ""fusiform""]","[""cortical"", ""cortical""]",20,0,0.12968791057992818
+corr,"[""CM"", ""PUL""]","[""thalamus"", ""thalamus""]",20,0,0.12863229282528701
+corr,"[""VLa"", ""VLp""]","[""thalamus"", ""thalamus""]",20,0,0.12842369558545635
+corr,"[""isthmuscingulate"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.12828969102448645
+corr,"[""PTg"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.12400097658105949
+corr,"[""posteriorcingulate"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.12399268337836877
+corr,"[""rostralmiddlefrontal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.12311498108306806
+corr,"[""mRt"", ""PTg""]","[""aan"", ""aan""]",0,20,-0.12158579732208954
+corr,"[""pericalcarine"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.11965544745534232
+corr,"[""caudalanteriorcingulate"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.11928230964049687
+corr,"[""posteriorcingulate"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.11792890975117758
+corr,"[""POA"", ""AV""]","[""aan"", ""thalamus""]",20,0,0.11651479203041522
+corr,"[""VLa"", ""VPL""]","[""thalamus"", ""thalamus""]",0,20,-0.1136799915979344
+corr,"[""posteriorcingulate"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.11362561477701469
+corr,"[""isthmuscingulate"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.11358081535143782
+corr,"[""MnR"", ""VPL""]","[""aan"", ""thalamus""]",0,20,-0.11306489216460229
+corr,"[""lingual"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.11264096325158332
+corr,"[""PAG"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.11262689136485757
+corr,"[""cuneus"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.1099140000321838
+corr,"[""VTA"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.10947461626544655
+corr,"[""LD"", ""VA""]","[""thalamus"", ""thalamus""]",20,0,0.10844949400554613
+corr,"[""CM"", ""MD""]","[""thalamus"", ""thalamus""]",20,0,0.10809455291792576
+corr,"[""medialorbitofrontal"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.10663296961089644
+corr,"[""VLp"", ""VPL""]","[""thalamus"", ""thalamus""]",20,0,0.10574413146323143
+corr,"[""mRt"", ""lateraloccipital""]","[""aan"", ""cortical""]",20,0,0.10568316645730089
+corr,"[""pericalcarine"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.10443536098591992
+corr,"[""mRt"", ""MD""]","[""aan"", ""thalamus""]",20,0,0.10415609253474933
+corr,"[""rostralanteriorcingulate"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.10367685349491229
+corr,"[""MnR"", ""temporalpole""]","[""aan"", ""cortical""]",0,20,-0.10333951976881091
+corr,"[""AV"", ""VLp""]","[""thalamus"", ""thalamus""]",20,0,0.10305599134532895
+corr,"[""cuneus"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.10187717870831034
+corr,"[""lateralorbitofrontal"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.1015472955412132
+corr,"[""pericalcarine"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.10083364698424566
+corr,"[""lateralorbitofrontal"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.10065494508715789
+corr,"[""BasalForebrain"", ""LH""]","[""aan"", ""aan""]",20,0,0.09934717572994795
+corr,"[""posteriorcingulate"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.09866999932533574
+corr,"[""POA"", ""LD""]","[""aan"", ""thalamus""]",0,20,-0.09825478322576313
+corr,"[""caudalanteriorcingulate"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.09823872342676977
+corr,"[""medialorbitofrontal"", ""precuneus""]","[""cortical"", ""cortical""]",0,20,-0.09798120076811148
+corr,"[""lateraloccipital"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.09782032450938874
+corr,"[""parahippocampal"", ""AV""]","[""cortical"", ""thalamus""]",20,0,0.0974762604686245
+corr,"[""superiorfrontal"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.09725813283882737
+corr,"[""mRt"", ""AV""]","[""aan"", ""thalamus""]",20,0,0.0962973872892185
+corr,"[""caudalanteriorcingulate"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.09599577190299162
+corr,"[""mRt"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.09579242790513112
+corr,"[""superiorfrontal"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.09566887377965301
+corr,"[""DR"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.09484793377854406
+corr,"[""caudalmiddlefrontal"", ""lateraloccipital""]","[""cortical"", ""cortical""]",20,0,0.0948053279909239
+corr,"[""mRt"", ""lingual""]","[""aan"", ""cortical""]",20,0,0.094322585148426
+corr,"[""medialorbitofrontal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.09432060315048664
+corr,"[""medialorbitofrontal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.09423978357334242
+corr,"[""medialorbitofrontal"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.0937808934927363
+corr,"[""mRt"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.09319877419642417
+corr,"[""mRt"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.09298131987807383
+corr,"[""temporalpole"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.09282648853725148
+corr,"[""PAG"", ""BasalForebrain""]","[""aan"", ""aan""]",20,0,0.09279001947673982
+corr,"[""isthmuscingulate"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.09257124128480422
+corr,"[""VTA"", ""VA""]","[""aan"", ""thalamus""]",0,20,-0.09196256466824423
+corr,"[""lingual"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.0909867180122528
+corr,"[""PAG"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.09082840306711377
+corr,"[""caudalanteriorcingulate"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",20,0,0.0904563461472922
+corr,"[""parahippocampal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.08986885333428885
+corr,"[""mRt"", ""posteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.08975631094311073
+corr,"[""mRt"", ""fusiform""]","[""aan"", ""cortical""]",20,0,0.08951667127151283
+corr,"[""caudalmiddlefrontal"", ""entorhinal""]","[""cortical"", ""cortical""]",20,0,0.08924698971836323
+corr,"[""rostralanteriorcingulate"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.08901401210925795
+corr,"[""caudalmiddlefrontal"", ""superiorparietal""]","[""cortical"", ""cortical""]",20,0,0.08893457476177644
+corr,"[""LD"", ""VLa""]","[""thalamus"", ""thalamus""]",20,0,0.0885936244567569
+corr,"[""caudalmiddlefrontal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.08797713966518536
+corr,"[""frontalpole"", ""insula""]","[""cortical"", ""cortical""]",20,0,0.08731830391308279
+corr,"[""rostralanteriorcingulate"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.08703422285062508
+corr,"[""caudalmiddlefrontal"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.0868370319287863
+corr,"[""PTg"", ""VTA""]","[""aan"", ""aan""]",20,0,0.08641035426178764
+corr,"[""temporalpole"", ""MD""]","[""cortical"", ""thalamus""]",20,0,0.08602410420810995
+corr,"[""BasalForebrain"", ""POA""]","[""aan"", ""aan""]",20,0,0.08582746331350231
+corr,"[""PAG"", ""AV""]","[""aan"", ""thalamus""]",20,0,0.08572181267926343
+corr,"[""PAG"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.08569562538768201
+corr,"[""MnR"", ""POA""]","[""aan"", ""aan""]",0,20,-0.08508908823798525
+corr,"[""lingual"", ""parahippocampal""]","[""cortical"", ""cortical""]",20,0,0.08499769275318333
+corr,"[""lingual"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.08438361488957025
+corr,"[""PnO"", ""lateraloccipital""]","[""aan"", ""cortical""]",20,0,0.0843003777585637
+corr,"[""LH"", ""LD""]","[""aan"", ""thalamus""]",0,20,-0.08424565621965893
+corr,"[""PnO"", ""insula""]","[""aan"", ""cortical""]",20,0,0.08395944933141661
+corr,"[""LC"", ""entorhinal""]","[""aan"", ""cortical""]",20,0,0.08345587536739914
+corr,"[""insula"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.08322819167047055
+corr,"[""caudalanteriorcingulate"", ""paracentral""]","[""cortical"", ""cortical""]",20,0,0.08284430247855809
+corr,"[""LC"", ""PnO""]","[""aan"", ""aan""]",0,20,-0.08272601093961618
+corr,"[""MnR"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.08264996725464732
+corr,"[""PnO"", ""LH""]","[""aan"", ""aan""]",0,20,-0.08192508662762303
+corr,"[""PTg"", ""PUL""]","[""aan"", ""thalamus""]",20,0,0.08182790411374756
+corr,"[""caudalanteriorcingulate"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.08161556294965154
+corr,"[""cuneus"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",0,20,-0.08131902960260881
+corr,"[""precuneus"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.0812967742083008
+corr,"[""isthmuscingulate"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.08118032872315568
+corr,"[""entorhinal"", ""parahippocampal""]","[""cortical"", ""cortical""]",20,0,0.08116868284484946
+corr,"[""PAG"", ""posteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.08096115851344757
+corr,"[""mRt"", ""insula""]","[""aan"", ""cortical""]",20,0,0.08054770112140408
+corr,"[""frontalpole"", ""superiorfrontal""]","[""cortical"", ""cortical""]",20,0,0.07926285275466187
+corr,"[""MnR"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.07906418576323007
+corr,"[""caudalanteriorcingulate"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.07884820162000877
+corr,"[""paracentral"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.07855310826264549
+corr,"[""mRt"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.07843610629808687
+corr,"[""mRt"", ""parahippocampal""]","[""aan"", ""cortical""]",0,20,-0.07842240384448501
+corr,"[""isthmuscingulate"", ""CM""]","[""cortical"", ""thalamus""]",20,0,0.07780660659454841
+corr,"[""MnR"", ""paracentral""]","[""aan"", ""cortical""]",0,20,-0.07745011236990607
+corr,"[""frontalpole"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.07726247997710071
+corr,"[""LH"", ""frontalpole""]","[""aan"", ""cortical""]",0,20,-0.076921882388462
+corr,"[""lingual"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.07612640099353178
+corr,"[""isthmuscingulate"", ""lingual""]","[""cortical"", ""cortical""]",20,0,0.07610246060927275
+corr,"[""LC"", ""VTA""]","[""aan"", ""aan""]",20,0,0.07604671958428984
+corr,"[""parahippocampal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.07582141400645001
+corr,"[""caudalanteriorcingulate"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.0757422080310663
+corr,"[""LD"", ""MD""]","[""thalamus"", ""thalamus""]",20,0,0.07565144864654458
+corr,"[""superiorfrontal"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.07564774533417487
+corr,"[""cuneus"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",0,20,-0.07547139495830593
+corr,"[""entorhinal"", ""frontalpole""]","[""cortical"", ""cortical""]",0,20,-0.07482222548363429
+corr,"[""rostralmiddlefrontal"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.07478157640749462
+corr,"[""BasalForebrain"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.07467691379671314
+corr,"[""frontalpole"", ""VA""]","[""cortical"", ""thalamus""]",20,0,0.07427190386562274
+corr,"[""BasalForebrain"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.0740777783002988
+corr,"[""superiorparietal"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.07378618734556532
+corr,"[""fusiform"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.07374985885396071
+corr,"[""isthmuscingulate"", ""lateraloccipital""]","[""cortical"", ""cortical""]",20,0,0.07355107750532629
+corr,"[""BasalForebrain"", ""MD""]","[""aan"", ""thalamus""]",20,0,0.07350771292192704
+corr,"[""PAG"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.07334118127450472
+corr,"[""fusiform"", ""parahippocampal""]","[""cortical"", ""cortical""]",20,0,0.07323589538987843
+corr,"[""frontalpole"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.07261902052063154
+corr,"[""LH"", ""fusiform""]","[""aan"", ""cortical""]",0,20,-0.07251475485556043
+corr,"[""rostralanteriorcingulate"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.07244167821048644
+corr,"[""pericalcarine"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.07232789816645144
+corr,"[""MnR"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.0715916581298923
+corr,"[""VTA"", ""LH""]","[""aan"", ""aan""]",20,0,0.07123391914818675
+corr,"[""insula"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.07113934694999427
+corr,"[""AV"", ""VA""]","[""thalamus"", ""thalamus""]",20,0,0.07106175873428364
+corr,"[""LC"", ""lateraloccipital""]","[""aan"", ""cortical""]",20,0,0.0707584955418771
+corr,"[""cuneus"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.07065699354843961
+corr,"[""isthmuscingulate"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.07040845769700452
+corr,"[""BasalForebrain"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.07037942015599825
+corr,"[""frontalpole"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.06992379603336749
+corr,"[""CM"", ""VPL""]","[""thalamus"", ""thalamus""]",20,0,0.06991663212907481
+corr,"[""insula"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.06990428657686074
+corr,"[""VTA"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.06980100518895097
+corr,"[""parahippocampal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.06966552737696022
+corr,"[""lateraloccipital"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.06936651586825562
+corr,"[""LC"", ""paracentral""]","[""aan"", ""cortical""]",0,20,-0.06931056606744743
+corr,"[""PAG"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.06930162802559643
+corr,"[""LH"", ""MD""]","[""aan"", ""thalamus""]",0,20,-0.06916900231740242
+corr,"[""lateraloccipital"", ""lingual""]","[""cortical"", ""cortical""]",0,20,-0.06907493226599473
+corr,"[""PAG"", ""PUL""]","[""aan"", ""thalamus""]",20,0,0.06903100126883185
+corr,"[""parahippocampal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.06901578802231054
+corr,"[""fusiform"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.06898831349362342
+corr,"[""caudalanteriorcingulate"", ""insula""]","[""cortical"", ""cortical""]",20,0,0.06891304662138656
+corr,"[""posteriorcingulate"", ""CM""]","[""cortical"", ""thalamus""]",20,0,0.06850499515031254
+corr,"[""BasalForebrain"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.06836851233864139
+corr,"[""PTg"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.06820448441326168
+corr,"[""parahippocampal"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.06754861370745852
+corr,"[""POA"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.0674575305451732
+corr,"[""PAG"", ""LD""]","[""aan"", ""thalamus""]",20,0,0.06734762884399412
+corr,"[""LH"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.06721195051305437
+corr,"[""PAG"", ""VPL""]","[""aan"", ""thalamus""]",0,20,-0.06704805790582206
+corr,"[""PnO"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.0668122396054009
+corr,"[""rostralmiddlefrontal"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.066198514003706
+corr,"[""parahippocampal"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.06536340029138182
+corr,"[""superiorparietal"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.06528190046287055
+corr,"[""DR"", ""PnO""]","[""aan"", ""aan""]",20,0,0.06526196445225571
+corr,"[""AV"", ""CM""]","[""thalamus"", ""thalamus""]",20,0,0.06506224899706871
+corr,"[""rostralmiddlefrontal"", ""paracentral""]","[""cortical"", ""cortical""]",20,0,0.06502034213971837
+corr,"[""cuneus"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.06493383084137157
+corr,"[""entorhinal"", ""superiorparietal""]","[""cortical"", ""cortical""]",20,0,0.06493289725260941
+corr,"[""PTg"", ""LH""]","[""aan"", ""aan""]",20,0,0.06493214262734054
+corr,"[""paracentral"", ""PUL""]","[""cortical"", ""thalamus""]",20,0,0.06492449958569105
+corr,"[""lateralorbitofrontal"", ""VPL""]","[""cortical"", ""thalamus""]",0,20,-0.06487461215199293
+corr,"[""MnR"", ""parahippocampal""]","[""aan"", ""cortical""]",20,0,0.06473654963182776
+corr,"[""parahippocampal"", ""CM""]","[""cortical"", ""thalamus""]",0,20,-0.0646599171596314
+corr,"[""isthmuscingulate"", ""paracentral""]","[""cortical"", ""cortical""]",20,0,0.06436362849467361
+corr,"[""PAG"", ""MD""]","[""aan"", ""thalamus""]",20,0,0.06394629563642452
+corr,"[""LC"", ""BasalForebrain""]","[""aan"", ""aan""]",20,0,0.0636719777571208
+corr,"[""PAG"", ""entorhinal""]","[""aan"", ""cortical""]",0,20,-0.06356429405062576
+corr,"[""fusiform"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",20,0,0.06354929288948498
+corr,"[""frontalpole"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.06342594306723992
+corr,"[""superiorparietal"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.06330217193082266
+corr,"[""VTA"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.06326066219065463
+corr,"[""mRt"", ""PUL""]","[""aan"", ""thalamus""]",20,0,0.06301505589186737
+corr,"[""frontalpole"", ""lateraloccipital""]","[""cortical"", ""cortical""]",0,20,-0.06272864519640568
+corr,"[""temporalpole"", ""PUL""]","[""cortical"", ""thalamus""]",20,0,0.06270924555398635
+corr,"[""caudalmiddlefrontal"", ""VPL""]","[""cortical"", ""thalamus""]",0,20,-0.0626793861423907
+corr,"[""VA"", ""VLa""]","[""thalamus"", ""thalamus""]",20,0,0.06263708125611589
+corr,"[""fusiform"", ""lingual""]","[""cortical"", ""cortical""]",20,0,0.06224780913793761
+corr,"[""caudalmiddlefrontal"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.06224567913165696
+corr,"[""AV"", ""VPL""]","[""thalamus"", ""thalamus""]",0,20,-0.06216157025579838
+corr,"[""LC"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.06214117809753187
+corr,"[""mRt"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.062126860535470785
+corr,"[""MnR"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.06193346614733107
+corr,"[""medialorbitofrontal"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.06169356452687068
+corr,"[""caudalmiddlefrontal"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.06161830641251731
+corr,"[""rostralanteriorcingulate"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.06146084219449133
+corr,"[""medialorbitofrontal"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.061433470199435215
+corr,"[""lateralorbitofrontal"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.0613583220228219
+corr,"[""lateraloccipital"", ""PUL""]","[""cortical"", ""thalamus""]",20,0,0.061043790928577424
+corr,"[""CM"", ""LD""]","[""thalamus"", ""thalamus""]",20,0,0.06080851457226447
+corr,"[""PAG"", ""lateraloccipital""]","[""aan"", ""cortical""]",0,20,-0.06074585243887114
+corr,"[""cuneus"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.06074414102002814
+corr,"[""mRt"", ""VLp""]","[""aan"", ""thalamus""]",20,0,0.0606436822355772
+corr,"[""MnR"", ""mRt""]","[""aan"", ""aan""]",20,0,0.06060683366294663
+corr,"[""caudalanteriorcingulate"", ""caudalmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.060510544770773035
+corr,"[""LC"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",20,0,0.060447244425421376
+corr,"[""BasalForebrain"", ""lateraloccipital""]","[""aan"", ""cortical""]",0,20,-0.06030221041757269
+corr,"[""caudalmiddlefrontal"", ""pericalcarine""]","[""cortical"", ""cortical""]",0,20,-0.06027158075753871
+corr,"[""POA"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.06005243303841203
+corr,"[""medialorbitofrontal"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.06002538013660717
+corr,"[""mRt"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.05988642214711729
+corr,"[""rostralanteriorcingulate"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.05969658414211336
+corr,"[""VTA"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.059595189307873345
+corr,"[""DR"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.059259498066201136
+corr,"[""frontalpole"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.05923960735794367
+corr,"[""LH"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.059219033898233873
+corr,"[""PTg"", ""superiorparietal""]","[""aan"", ""cortical""]",20,0,0.059160858852161755
+corr,"[""precuneus"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.05913554735992961
+corr,"[""fusiform"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.059075959794528954
+corr,"[""caudalmiddlefrontal"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.05906288920239004
+corr,"[""MnR"", ""fusiform""]","[""aan"", ""cortical""]",0,20,-0.059020901603271
+corr,"[""POA"", ""LH""]","[""aan"", ""aan""]",20,0,0.058971456586262606
+corr,"[""caudalmiddlefrontal"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.05890513969794868
+corr,"[""POA"", ""frontalpole""]","[""aan"", ""cortical""]",20,0,0.05883518369949625
+corr,"[""entorhinal"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",0,20,-0.05876266497150227
+corr,"[""VTA"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.0587517036354759
+corr,"[""fusiform"", ""PUL""]","[""cortical"", ""thalamus""]",20,0,0.058555257641395485
+corr,"[""insula"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.05838514502265333
+corr,"[""fusiform"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.05808404878360862
+corr,"[""caudalmiddlefrontal"", ""cuneus""]","[""cortical"", ""cortical""]",0,20,-0.057871151213537655
+corr,"[""pericalcarine"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.05744180306107081
+corr,"[""LC"", ""POA""]","[""aan"", ""aan""]",0,20,-0.05727397577843869
+corr,"[""MnR"", ""PTg""]","[""aan"", ""aan""]",20,0,0.05696881415423668
+corr,"[""superiorparietal"", ""VA""]","[""cortical"", ""thalamus""]",20,0,0.05685443284962244
+corr,"[""cuneus"", ""paracentral""]","[""cortical"", ""cortical""]",20,0,0.0567437849183552
+corr,"[""insula"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.05629648252406015
+corr,"[""rostralmiddlefrontal"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.056293002399584666
+corr,"[""MnR"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.05623009649298936
+corr,"[""parahippocampal"", ""VA""]","[""cortical"", ""thalamus""]",20,0,0.05597148094122693
+corr,"[""caudalmiddlefrontal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.05544348818057937
+corr,"[""mRt"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.05514452753846063
+corr,"[""pericalcarine"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.055083822265040785
+corr,"[""DR"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.054852193270182516
+corr,"[""MnR"", ""lateraloccipital""]","[""aan"", ""cortical""]",20,0,0.05471684269741216
+corr,"[""LH"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.05469216054820227
+corr,"[""PnO"", ""PUL""]","[""aan"", ""thalamus""]",20,0,0.054547873550561385
+corr,"[""caudalanteriorcingulate"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.05451559028471494
+corr,"[""mRt"", ""VLa""]","[""aan"", ""thalamus""]",20,0,0.05447503279333961
+corr,"[""posteriorcingulate"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.054404837827498255
+corr,"[""VTA"", ""lateraloccipital""]","[""aan"", ""cortical""]",0,20,-0.05436803790588744
+corr,"[""BasalForebrain"", ""fusiform""]","[""aan"", ""cortical""]",0,20,-0.054354627421244014
+corr,"[""posteriorcingulate"", ""VLp""]","[""cortical"", ""thalamus""]",0,20,-0.05430327236598741
+corr,"[""insula"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",0,20,-0.05429340170448338
+corr,"[""BasalForebrain"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.05416745313685904
+corr,"[""superiorparietal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.05408960259285559
+corr,"[""temporalpole"", ""AV""]","[""cortical"", ""thalamus""]",20,0,0.054040246180283004
+corr,"[""MD"", ""VPL""]","[""thalamus"", ""thalamus""]",20,0,0.053906385509041074
+corr,"[""precuneus"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.05390116200386787
+corr,"[""MD"", ""VLp""]","[""thalamus"", ""thalamus""]",20,0,0.05388022310810212
+corr,"[""PnO"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.05375568778542531
+corr,"[""lingual"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.05344382000270539
+corr,"[""paracentral"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.05328218475351848
+corr,"[""VTA"", ""BasalForebrain""]","[""aan"", ""aan""]",20,0,0.053241432844064185
+corr,"[""precuneus"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.05308583215003336
+corr,"[""cuneus"", ""insula""]","[""cortical"", ""cortical""]",0,20,-0.053071116127381204
+corr,"[""cuneus"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.05280735406851443
+corr,"[""caudalanteriorcingulate"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.052795029164015496
+corr,"[""MnR"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.052793667658056445
+corr,"[""PnO"", ""VPL""]","[""aan"", ""thalamus""]",0,20,-0.05264057799748952
+corr,"[""insula"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.05253441417714581
+corr,"[""AV"", ""MD""]","[""thalamus"", ""thalamus""]",20,0,0.05244792539121583
+corr,"[""LC"", ""frontalpole""]","[""aan"", ""cortical""]",20,0,0.051830628534420074
+corr,"[""rostralmiddlefrontal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.05176304065419422
+corr,"[""BasalForebrain"", ""entorhinal""]","[""aan"", ""cortical""]",0,20,-0.05159519107970404
+corr,"[""MnR"", ""PAG""]","[""aan"", ""aan""]",20,0,0.05158860281301101
+corr,"[""fusiform"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.05154955415224281
+corr,"[""MD"", ""VA""]","[""thalamus"", ""thalamus""]",20,0,0.05144371791812365
+corr,"[""PAG"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.05143784334825798
+corr,"[""PTg"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.05113762686048286
+corr,"[""temporalpole"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.05112966389591399
+corr,"[""caudalanteriorcingulate"", ""VLp""]","[""cortical"", ""thalamus""]",0,20,-0.0510292035014567
+corr,"[""isthmuscingulate"", ""precuneus""]","[""cortical"", ""cortical""]",20,0,0.05101877055721177
+corr,"[""caudalanteriorcingulate"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.05084876310255437
+corr,"[""lateraloccipital"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.05075330662275536
+corr,"[""entorhinal"", ""CM""]","[""cortical"", ""thalamus""]",0,20,-0.05056386372677034
+corr,"[""caudalmiddlefrontal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",20,0,0.05034353020902279
+corr,"[""lateralorbitofrontal"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.05021884319508929
+corr,"[""VTA"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.05017897705999123
+corr,"[""fusiform"", ""insula""]","[""cortical"", ""cortical""]",20,0,0.050050964394148766
+corr,"[""mRt"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.04988086338765671
+corr,"[""POA"", ""posteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.049828336739355654
+corr,"[""PAG"", ""PnO""]","[""aan"", ""aan""]",20,0,0.04982141554539021
+corr,"[""caudalmiddlefrontal"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",20,0,0.049815399087720404
+corr,"[""lateraloccipital"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.04970211226104084
+corr,"[""VTA"", ""fusiform""]","[""aan"", ""cortical""]",0,20,-0.048958702498329246
+corr,"[""superiorparietal"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.048956079071246925
+corr,"[""superiorfrontal"", ""VLp""]","[""cortical"", ""thalamus""]",0,20,-0.048866439858758756
+corr,"[""lingual"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.04883082966141168
+corr,"[""entorhinal"", ""insula""]","[""cortical"", ""cortical""]",20,0,0.04876864427443353
+corr,"[""rostralanteriorcingulate"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.04867175177652443
+corr,"[""mRt"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",20,0,0.048545130622781874
+corr,"[""lateralorbitofrontal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",20,0,0.04842624659241712
+corr,"[""entorhinal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.04827703645584271
+corr,"[""DR"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.048182993611100115
+corr,"[""rostralanteriorcingulate"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.04793858468241956
+corr,"[""caudalanteriorcingulate"", ""precuneus""]","[""cortical"", ""cortical""]",20,0,0.047923972632829916
+corr,"[""LC"", ""DR""]","[""aan"", ""aan""]",0,20,-0.04771095381437936
+corr,"[""isthmuscingulate"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.04763279213803823
+corr,"[""entorhinal"", ""pericalcarine""]","[""cortical"", ""cortical""]",0,20,-0.0475339267245153
+corr,"[""medialorbitofrontal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",20,0,0.047512742863805066
+corr,"[""medialorbitofrontal"", ""pericalcarine""]","[""cortical"", ""cortical""]",0,20,-0.04747632056212494
+corr,"[""LC"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.0474275550856612
+corr,"[""PnO"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.047421730558975014
+corr,"[""LC"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",20,0,0.047362295380966465
+corr,"[""caudalmiddlefrontal"", ""precuneus""]","[""cortical"", ""cortical""]",20,0,0.04723015531412789
+corr,"[""precuneus"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.04710317364972565
+corr,"[""isthmuscingulate"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.04707800343198701
+corr,"[""paracentral"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.04697765921924863
+corr,"[""parahippocampal"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.04661897466296304
+corr,"[""frontalpole"", ""fusiform""]","[""cortical"", ""cortical""]",0,20,-0.04661451305455586
+corr,"[""LH"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.04647853061261335
+corr,"[""MnR"", ""VTA""]","[""aan"", ""aan""]",20,0,0.04632185342968957
+corr,"[""isthmuscingulate"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.0460175659762899
+corr,"[""frontalpole"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",19,1,0.04595632079829646
+corr,"[""fusiform"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.04579732444956193
+corr,"[""VTA"", ""MD""]","[""aan"", ""thalamus""]",0,20,-0.04563768532422248
+corr,"[""precuneus"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.04562002579790215
+corr,"[""frontalpole"", ""paracentral""]","[""cortical"", ""cortical""]",0,20,-0.04538398898315745
+corr,"[""LH"", ""VLp""]","[""aan"", ""thalamus""]",20,0,0.045320904439876644
+corr,"[""rostralmiddlefrontal"", ""parahippocampal""]","[""cortical"", ""cortical""]",20,0,0.0445723073767997
+corr,"[""PAG"", ""lingual""]","[""aan"", ""cortical""]",20,0,0.04446198028241337
+corr,"[""DR"", ""mRt""]","[""aan"", ""aan""]",0,20,-0.04402628112857056
+corr,"[""PnO"", ""CM""]","[""aan"", ""thalamus""]",0,20,-0.04375571633892707
+corr,"[""DR"", ""VLa""]","[""aan"", ""thalamus""]",0,20,-0.043608892695491695
+corr,"[""lateraloccipital"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.04359045239580053
+corr,"[""fusiform"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.043521943711848865
+corr,"[""BasalForebrain"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",20,0,0.04306583630467822
+corr,"[""DR"", ""POA""]","[""aan"", ""aan""]",20,0,0.04298896835277771
+corr,"[""DR"", ""MD""]","[""aan"", ""thalamus""]",20,0,0.04292652046237251
+corr,"[""MnR"", ""LH""]","[""aan"", ""aan""]",0,20,-0.042729189554827775
+corr,"[""VTA"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",20,0,0.042659319147268414
+corr,"[""isthmuscingulate"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",20,0,0.04226361365531406
+corr,"[""lateralorbitofrontal"", ""parahippocampal""]","[""cortical"", ""cortical""]",0,20,-0.04214362512998212
+corr,"[""rostralanteriorcingulate"", ""CM""]","[""cortical"", ""thalamus""]",20,0,0.0417919092345662
+corr,"[""PnO"", ""entorhinal""]","[""aan"", ""cortical""]",20,0,0.04167757061542274
+corr,"[""mRt"", ""entorhinal""]","[""aan"", ""cortical""]",20,0,0.041479951105469176
+corr,"[""BasalForebrain"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.04129408848292283
+corr,"[""superiorfrontal"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.04124318184931077
+corr,"[""DR"", ""lingual""]","[""aan"", ""cortical""]",20,0,0.041224157520106566
+corr,"[""PAG"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.041132981850489456
+corr,"[""lateralorbitofrontal"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.040930956983726494
+corr,"[""insula"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.040823261704045016
+corr,"[""PAG"", ""VLp""]","[""aan"", ""thalamus""]",0,20,-0.040790220153836
+corr,"[""BasalForebrain"", ""VLa""]","[""aan"", ""thalamus""]",20,0,0.040524390241911845
+corr,"[""VTA"", ""posteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.040490512291250946
+corr,"[""POA"", ""parahippocampal""]","[""aan"", ""cortical""]",19,1,0.040445112776646336
+corr,"[""mRt"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.040433531636733806
+corr,"[""pericalcarine"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.04032350172517653
+corr,"[""MnR"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.04022211702309312
+corr,"[""LC"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.04018955922140659
+corr,"[""parahippocampal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.04013290324808631
+corr,"[""PnO"", ""BasalForebrain""]","[""aan"", ""aan""]",0,20,-0.04011490311962594
+corr,"[""PnO"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.0398797617372917
+corr,"[""cuneus"", ""CM""]","[""cortical"", ""thalamus""]",20,0,0.039866154895589145
+corr,"[""pericalcarine"", ""CM""]","[""cortical"", ""thalamus""]",0,20,-0.03979440952832576
+corr,"[""fusiform"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",0,20,-0.039541726255236796
+corr,"[""VTA"", ""VPL""]","[""aan"", ""thalamus""]",0,20,-0.03942405567148638
+corr,"[""DR"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.039148416107668796
+corr,"[""caudalanteriorcingulate"", ""CM""]","[""cortical"", ""thalamus""]",20,0,0.0391278621344336
+corr,"[""PnO"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.0390414838238981
+corr,"[""medialorbitofrontal"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.038729942928709696
+corr,"[""MnR"", ""PnO""]","[""aan"", ""aan""]",20,0,0.03865144491789375
+corr,"[""PAG"", ""VLa""]","[""aan"", ""thalamus""]",19,1,0.038582542503355556
+corr,"[""precuneus"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.03853991331173605
+corr,"[""PAG"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",19,1,0.038478538769428514
+corr,"[""lingual"", ""precuneus""]","[""cortical"", ""cortical""]",20,0,0.03847225452859633
+corr,"[""insula"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.03842183121650425
+corr,"[""cuneus"", ""frontalpole""]","[""cortical"", ""cortical""]",0,20,-0.03838937921068901
+corr,"[""paracentral"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.03827406462658668
+corr,"[""LC"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.03824728548509793
+corr,"[""DR"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.038162607101566035
+corr,"[""entorhinal"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",0,20,-0.03799189747429231
+corr,"[""entorhinal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.03787841100969995
+corr,"[""BasalForebrain"", ""temporalpole""]","[""aan"", ""cortical""]",20,0,0.037865657354856676
+corr,"[""fusiform"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.03786563885083809
+corr,"[""lingual"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",0,20,-0.03770977031535548
+corr,"[""rostralanteriorcingulate"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.037705645206530324
+corr,"[""PAG"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.037380291465440176
+corr,"[""insula"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.037364963169461266
+corr,"[""paracentral"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.03726406350138328
+corr,"[""precuneus"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.03712282963169492
+corr,"[""lingual"", ""VLa""]","[""cortical"", ""thalamus""]",0,20,-0.03706354285516063
+corr,"[""superiorfrontal"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.03703350553235179
+corr,"[""insula"", ""precuneus""]","[""cortical"", ""cortical""]",0,20,-0.03688239023656385
+corr,"[""PTg"", ""temporalpole""]","[""aan"", ""cortical""]",1,19,-0.03684583715504685
+corr,"[""PAG"", ""VTA""]","[""aan"", ""aan""]",20,0,0.036806685558895436
+corr,"[""VTA"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.03677039747959445
+corr,"[""VTA"", ""AV""]","[""aan"", ""thalamus""]",20,0,0.03648708617663361
+corr,"[""LC"", ""VPL""]","[""aan"", ""thalamus""]",0,20,-0.03643597319042322
+corr,"[""MnR"", ""lingual""]","[""aan"", ""cortical""]",0,20,-0.03612888447801333
+corr,"[""BasalForebrain"", ""VLp""]","[""aan"", ""thalamus""]",20,0,0.035997506645314925
+corr,"[""PAG"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.035928046331227405
+corr,"[""rostralmiddlefrontal"", ""superiorfrontal""]","[""cortical"", ""cortical""]",19,1,0.03590532257997715
+corr,"[""POA"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.03589113353673161
+corr,"[""cuneus"", ""lingual""]","[""cortical"", ""cortical""]",19,1,0.035802790251777364
+corr,"[""lateraloccipital"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.0357718410675775
+corr,"[""rostralmiddlefrontal"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.035599036489269084
+corr,"[""DR"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.035591860305715664
+corr,"[""BasalForebrain"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.03558473010366174
+corr,"[""DR"", ""parahippocampal""]","[""aan"", ""cortical""]",0,20,-0.03556099443898975
+corr,"[""VTA"", ""POA""]","[""aan"", ""aan""]",20,0,0.0355505342368257
+corr,"[""caudalmiddlefrontal"", ""insula""]","[""cortical"", ""cortical""]",0,20,-0.03526120852562366
+corr,"[""superiorparietal"", ""VPL""]","[""cortical"", ""thalamus""]",0,20,-0.03520618348070302
+corr,"[""isthmuscingulate"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.035031068837684406
+corr,"[""PnO"", ""frontalpole""]","[""aan"", ""cortical""]",20,0,0.03501852834295346
+corr,"[""MnR"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.03496523343936
+corr,"[""lingual"", ""temporalpole""]","[""cortical"", ""cortical""]",0,20,-0.03486059015899671
+corr,"[""frontalpole"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",0,20,-0.03485329288893794
+corr,"[""lateralorbitofrontal"", ""CM""]","[""cortical"", ""thalamus""]",0,20,-0.03475381352941807
+corr,"[""LC"", ""mRt""]","[""aan"", ""aan""]",1,19,-0.03471217125647565
+corr,"[""cuneus"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",0,20,-0.03470251752699695
+corr,"[""POA"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.03470216196628159
+corr,"[""entorhinal"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.03469581388793834
+corr,"[""PnO"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.03452453867414876
+corr,"[""lateraloccipital"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",0,20,-0.03440177458017734
+corr,"[""insula"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.03433765725901818
+corr,"[""POA"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",20,0,0.034328586076601206
+corr,"[""DR"", ""entorhinal""]","[""aan"", ""cortical""]",19,1,0.03425158975009798
+corr,"[""superiorfrontal"", ""VPL""]","[""cortical"", ""thalamus""]",0,20,-0.03411778009322906
+corr,"[""isthmuscingulate"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.034009351095223773
+corr,"[""LH"", ""precuneus""]","[""aan"", ""cortical""]",20,0,0.03399107730279105
+corr,"[""PTg"", ""POA""]","[""aan"", ""aan""]",0,20,-0.03378095337839325
+corr,"[""PnO"", ""VLp""]","[""aan"", ""thalamus""]",0,20,-0.03376817236538882
+corr,"[""BasalForebrain"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.03371677505942377
+corr,"[""rostralmiddlefrontal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.03358663974430649
+corr,"[""lateraloccipital"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.03323809025006465
+corr,"[""MnR"", ""AV""]","[""aan"", ""thalamus""]",0,20,-0.03319773796292161
+corr,"[""MnR"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.03306886022388867
+corr,"[""MnR"", ""PUL""]","[""aan"", ""thalamus""]",19,1,0.03303064347847874
+corr,"[""caudalmiddlefrontal"", ""frontalpole""]","[""cortical"", ""cortical""]",19,1,0.03298792127242318
+corr,"[""LH"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.03285525926874425
+corr,"[""PAG"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.032766637059866544
+corr,"[""rostralmiddlefrontal"", ""superiorparietal""]","[""cortical"", ""cortical""]",20,0,0.03272607917533475
+corr,"[""PTg"", ""LD""]","[""aan"", ""thalamus""]",20,0,0.03259355611661284
+corr,"[""lingual"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.032554521246875634
+corr,"[""insula"", ""MD""]","[""cortical"", ""thalamus""]",0,20,-0.0325198311860746
+corr,"[""MnR"", ""BasalForebrain""]","[""aan"", ""aan""]",0,20,-0.0323025721999582
+corr,"[""MnR"", ""LD""]","[""aan"", ""thalamus""]",20,0,0.03229988495666635
+corr,"[""BasalForebrain"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.03209692908992913
+corr,"[""posteriorcingulate"", ""temporalpole""]","[""cortical"", ""cortical""]",19,1,0.0320824585721231
+corr,"[""LC"", ""fusiform""]","[""aan"", ""cortical""]",20,0,0.03200832907714503
+corr,"[""POA"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.031988770392538037
+corr,"[""PTg"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",20,0,0.031985967734506605
+corr,"[""entorhinal"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.03194837205898077
+corr,"[""lingual"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.03164983818182371
+corr,"[""lateralorbitofrontal"", ""PUL""]","[""cortical"", ""thalamus""]",2,18,-0.03159491461299645
+corr,"[""insula"", ""lateraloccipital""]","[""cortical"", ""cortical""]",0,20,-0.03126768139915941
+corr,"[""PAG"", ""fusiform""]","[""aan"", ""cortical""]",19,1,0.031175333433044183
+corr,"[""DR"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.031075572266754316
+corr,"[""LH"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.031057907350698737
+corr,"[""LH"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.03095577925771037
+corr,"[""PTg"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.030870368889519145
+corr,"[""MnR"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.030790484245352873
+corr,"[""mRt"", ""frontalpole""]","[""aan"", ""cortical""]",19,1,0.030653899744009068
+corr,"[""PTg"", ""entorhinal""]","[""aan"", ""cortical""]",0,20,-0.030405631078811918
+corr,"[""insula"", ""VPL""]","[""cortical"", ""thalamus""]",20,0,0.03034074580102488
+corr,"[""LC"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.030333303554973316
+corr,"[""lateralorbitofrontal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.030073569445025528
+corr,"[""CM"", ""VLa""]","[""thalamus"", ""thalamus""]",0,20,-0.03006376528566687
+corr,"[""insula"", ""PUL""]","[""cortical"", ""thalamus""]",1,19,-0.030013988264638924
+corr,"[""LH"", ""lateraloccipital""]","[""aan"", ""cortical""]",0,20,-0.029975173727361148
+corr,"[""mRt"", ""BasalForebrain""]","[""aan"", ""aan""]",1,19,-0.0298253063375513
+corr,"[""temporalpole"", ""VLp""]","[""cortical"", ""thalamus""]",20,0,0.029814509730579742
+corr,"[""PAG"", ""parahippocampal""]","[""aan"", ""cortical""]",0,20,-0.029736592760324254
+corr,"[""PTg"", ""fusiform""]","[""aan"", ""cortical""]",1,19,-0.029716383878444063
+corr,"[""lateralorbitofrontal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.029694198955950647
+corr,"[""insula"", ""lingual""]","[""cortical"", ""cortical""]",20,0,0.029684629208603163
+corr,"[""superiorparietal"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.029667406717509042
+corr,"[""mRt"", ""superiorparietal""]","[""aan"", ""cortical""]",20,0,0.0294345350385695
+corr,"[""VTA"", ""parahippocampal""]","[""aan"", ""cortical""]",20,0,0.02942321317448198
+corr,"[""mRt"", ""POA""]","[""aan"", ""aan""]",20,0,0.029420902361034663
+corr,"[""medialorbitofrontal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",19,1,0.02923055027451813
+corr,"[""MnR"", ""MD""]","[""aan"", ""thalamus""]",20,0,0.02921391711922382
+corr,"[""VTA"", ""CM""]","[""aan"", ""thalamus""]",20,0,0.029163624470567844
+corr,"[""caudalanteriorcingulate"", ""lingual""]","[""cortical"", ""cortical""]",0,20,-0.028995028230167957
+corr,"[""VTA"", ""lingual""]","[""aan"", ""cortical""]",19,1,0.02872894374875289
+corr,"[""rostralmiddlefrontal"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.02871244425913607
+corr,"[""PAG"", ""frontalpole""]","[""aan"", ""cortical""]",19,1,0.028631649138455006
+corr,"[""mRt"", ""LD""]","[""aan"", ""thalamus""]",1,19,-0.028523319494880444
+corr,"[""DR"", ""AV""]","[""aan"", ""thalamus""]",20,0,0.028489515645085305
+corr,"[""POA"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.028428636584367145
+corr,"[""LC"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.028272433241351525
+corr,"[""BasalForebrain"", ""VPL""]","[""aan"", ""thalamus""]",20,0,0.028029853863752407
+corr,"[""VTA"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.02798033025887394
+corr,"[""POA"", ""PUL""]","[""aan"", ""thalamus""]",20,0,0.02785674952437709
+corr,"[""PAG"", ""temporalpole""]","[""aan"", ""cortical""]",0,20,-0.02771920282264482
+corr,"[""lateralorbitofrontal"", ""MD""]","[""cortical"", ""thalamus""]",19,1,0.02723594170772962
+corr,"[""lateralorbitofrontal"", ""precuneus""]","[""cortical"", ""cortical""]",0,20,-0.02711503215809317
+corr,"[""POA"", ""VLa""]","[""aan"", ""thalamus""]",0,20,-0.0270946656109227
+corr,"[""POA"", ""VPL""]","[""aan"", ""thalamus""]",1,19,-0.026919273023702384
+corr,"[""PUL"", ""VPL""]","[""thalamus"", ""thalamus""]",17,3,0.026885947830773953
+corr,"[""rostralmiddlefrontal"", ""CM""]","[""cortical"", ""thalamus""]",19,1,0.0268644390366508
+corr,"[""rostralmiddlefrontal"", ""PUL""]","[""cortical"", ""thalamus""]",0,20,-0.026778749268323195
+corr,"[""POA"", ""fusiform""]","[""aan"", ""cortical""]",0,20,-0.026738241727653007
+corr,"[""posteriorcingulate"", ""LD""]","[""cortical"", ""thalamus""]",1,19,-0.02670846008107519
+corr,"[""PTg"", ""VLp""]","[""aan"", ""thalamus""]",19,1,0.026705492583374735
+corr,"[""lateraloccipital"", ""superiorfrontal""]","[""cortical"", ""cortical""]",0,20,-0.026356013533103694
+corr,"[""LH"", ""entorhinal""]","[""aan"", ""cortical""]",0,20,-0.026329471217067236
+corr,"[""insula"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",20,0,0.02631878043754155
+corr,"[""entorhinal"", ""lingual""]","[""cortical"", ""cortical""]",0,20,-0.0260702088530052
+corr,"[""cuneus"", ""entorhinal""]","[""cortical"", ""cortical""]",0,20,-0.025929815721145284
+corr,"[""temporalpole"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.02590622468709426
+corr,"[""POA"", ""lateraloccipital""]","[""aan"", ""cortical""]",0,20,-0.025811445931942713
+corr,"[""POA"", ""temporalpole""]","[""aan"", ""cortical""]",1,19,-0.025546963081242817
+corr,"[""LH"", ""VPL""]","[""aan"", ""thalamus""]",1,19,-0.025530351115519066
+corr,"[""PAG"", ""PTg""]","[""aan"", ""aan""]",19,1,0.025144185912345417
+corr,"[""caudalmiddlefrontal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.025128555245142858
+corr,"[""lateraloccipital"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",0,20,-0.02512256241158415
+corr,"[""LH"", ""VLa""]","[""aan"", ""thalamus""]",0,20,-0.025063912867759268
+corr,"[""lateraloccipital"", ""parahippocampal""]","[""cortical"", ""cortical""]",19,1,0.02494459157964403
+corr,"[""insula"", ""paracentral""]","[""cortical"", ""cortical""]",20,0,0.024932681876748276
+corr,"[""caudalanteriorcingulate"", ""fusiform""]","[""cortical"", ""cortical""]",0,20,-0.02484826120052464
+corr,"[""medialorbitofrontal"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.02478429797511736
+corr,"[""PnO"", ""AV""]","[""aan"", ""thalamus""]",1,19,-0.024701090811290953
+corr,"[""DR"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",20,0,0.024625305316038536
+corr,"[""entorhinal"", ""fusiform""]","[""cortical"", ""cortical""]",1,19,-0.024616578790450858
+corr,"[""LC"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.024596674329091905
+corr,"[""MnR"", ""frontalpole""]","[""aan"", ""cortical""]",18,2,0.024524987252119657
+corr,"[""mRt"", ""VTA""]","[""aan"", ""aan""]",1,19,-0.024452327795037556
+corr,"[""LC"", ""VLp""]","[""aan"", ""thalamus""]",1,19,-0.024327379529809734
+corr,"[""DR"", ""VPL""]","[""aan"", ""thalamus""]",20,0,0.02420359887806018
+corr,"[""entorhinal"", ""VPL""]","[""cortical"", ""thalamus""]",0,20,-0.024174792171601747
+corr,"[""LH"", ""posteriorcingulate""]","[""aan"", ""cortical""]",20,0,0.024149635531044676
+corr,"[""posteriorcingulate"", ""VPL""]","[""cortical"", ""thalamus""]",19,1,0.024138435582007265
+corr,"[""isthmuscingulate"", ""superiorparietal""]","[""cortical"", ""cortical""]",20,0,0.024069493280573777
+corr,"[""caudalmiddlefrontal"", ""lingual""]","[""cortical"", ""cortical""]",0,20,-0.024052696731373124
+corr,"[""cuneus"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.024046767890346564
+corr,"[""PAG"", ""LH""]","[""aan"", ""aan""]",0,20,-0.02399533570298481
+corr,"[""LC"", ""posteriorcingulate""]","[""aan"", ""cortical""]",1,19,-0.02396700179252636
+corr,"[""LH"", ""superiorfrontal""]","[""aan"", ""cortical""]",0,20,-0.0239481104560317
+corr,"[""MD"", ""VLa""]","[""thalamus"", ""thalamus""]",20,0,0.02391444824137877
+corr,"[""PnO"", ""lingual""]","[""aan"", ""cortical""]",20,0,0.023723176146587362
+corr,"[""BasalForebrain"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.02371511371320902
+corr,"[""cuneus"", ""VA""]","[""cortical"", ""thalamus""]",0,20,-0.02369933675326915
+corr,"[""PnO"", ""POA""]","[""aan"", ""aan""]",20,0,0.023599120521790674
+corr,"[""caudalanteriorcingulate"", ""superiorfrontal""]","[""cortical"", ""cortical""]",2,18,-0.02358537526536847
+corr,"[""VTA"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.023495778224667672
+corr,"[""POA"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.023483113354149793
+corr,"[""PnO"", ""superiorparietal""]","[""aan"", ""cortical""]",0,20,-0.023319097709985782
+corr,"[""rostralmiddlefrontal"", ""precuneus""]","[""cortical"", ""cortical""]",20,0,0.023276220561810564
+corr,"[""mRt"", ""VPL""]","[""aan"", ""thalamus""]",1,19,-0.02322261551579522
+corr,"[""insula"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",0,20,-0.023211455831973545
+corr,"[""LC"", ""PUL""]","[""aan"", ""thalamus""]",19,1,0.023150207803733135
+corr,"[""paracentral"", ""temporalpole""]","[""cortical"", ""cortical""]",2,18,-0.023075685794526617
+corr,"[""DR"", ""LH""]","[""aan"", ""aan""]",20,0,0.022975537549405737
+corr,"[""caudalanteriorcingulate"", ""lateraloccipital""]","[""cortical"", ""cortical""]",0,20,-0.022887759463975203
+corr,"[""lateralorbitofrontal"", ""lingual""]","[""cortical"", ""cortical""]",1,19,-0.022871593327310005
+corr,"[""frontalpole"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.02282457009832566
+corr,"[""lingual"", ""AV""]","[""cortical"", ""thalamus""]",0,20,-0.022773717410570285
+corr,"[""precuneus"", ""VA""]","[""cortical"", ""thalamus""]",1,19,-0.022556413966792886
+corr,"[""DR"", ""temporalpole""]","[""aan"", ""cortical""]",0,20,-0.02243132559765867
+corr,"[""PAG"", ""precuneus""]","[""aan"", ""cortical""]",0,20,-0.022390030492755647
+corr,"[""BasalForebrain"", ""PUL""]","[""aan"", ""thalamus""]",19,1,0.022322861297917426
+corr,"[""fusiform"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",20,0,0.022153012080726578
+corr,"[""BasalForebrain"", ""lingual""]","[""aan"", ""cortical""]",0,20,-0.021961484135216508
+corr,"[""pericalcarine"", ""superiorparietal""]","[""cortical"", ""cortical""]",19,1,0.021788094143737415
+corr,"[""insula"", ""CM""]","[""cortical"", ""thalamus""]",19,1,0.021780958608084478
+corr,"[""DR"", ""posteriorcingulate""]","[""aan"", ""cortical""]",0,20,-0.02165861708351536
+corr,"[""isthmuscingulate"", ""AV""]","[""cortical"", ""thalamus""]",1,19,-0.021649976564860514
+corr,"[""frontalpole"", ""precuneus""]","[""cortical"", ""cortical""]",0,20,-0.021628777692990576
+corr,"[""BasalForebrain"", ""parahippocampal""]","[""aan"", ""cortical""]",18,2,0.02160938182658024
+corr,"[""caudalanteriorcingulate"", ""frontalpole""]","[""cortical"", ""cortical""]",20,0,0.021573809844979756
+corr,"[""medialorbitofrontal"", ""CM""]","[""cortical"", ""thalamus""]",0,20,-0.021509488428745054
+corr,"[""superiorparietal"", ""AV""]","[""cortical"", ""thalamus""]",19,1,0.021484137228712057
+corr,"[""medialorbitofrontal"", ""LD""]","[""cortical"", ""thalamus""]",20,0,0.021452061425539792
+corr,"[""LH"", ""parahippocampal""]","[""aan"", ""cortical""]",19,1,0.021423458679407877
+corr,"[""PTg"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.021389094926999457
+corr,"[""DR"", ""insula""]","[""aan"", ""cortical""]",17,3,0.021090544338715773
+corr,"[""PTg"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",0,20,-0.021075110135326452
+corr,"[""cuneus"", ""superiorparietal""]","[""cortical"", ""cortical""]",18,2,0.021014936757272888
+corr,"[""lateralorbitofrontal"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",16,4,0.020993248378903838
+corr,"[""PTg"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.020769130435244892
+corr,"[""VA"", ""VLp""]","[""thalamus"", ""thalamus""]",19,1,0.020750079978648896
+corr,"[""pericalcarine"", ""VLp""]","[""cortical"", ""thalamus""]",0,20,-0.020614205205329576
+corr,"[""LC"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.02059419543163083
+corr,"[""POA"", ""isthmuscingulate""]","[""aan"", ""cortical""]",0,20,-0.02052689981197346
+corr,"[""fusiform"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",1,19,-0.020442691355982923
+corr,"[""DR"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",18,2,0.02019161180362271
+corr,"[""rostralmiddlefrontal"", ""VA""]","[""cortical"", ""thalamus""]",18,2,0.02016537987899742
+corr,"[""caudalanteriorcingulate"", ""VPL""]","[""cortical"", ""thalamus""]",1,19,-0.02011581888151853
+corr,"[""MnR"", ""precuneus""]","[""aan"", ""cortical""]",1,19,-0.02010318323882386
+corr,"[""VTA"", ""VLp""]","[""aan"", ""thalamus""]",1,19,-0.020100512860201942
+corr,"[""PnO"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",20,0,0.020088052037567906
+corr,"[""POA"", ""superiorfrontal""]","[""aan"", ""cortical""]",19,1,0.020080562781354262
+corr,"[""PnO"", ""cuneus""]","[""aan"", ""cortical""]",20,0,0.020045168714969957
+corr,"[""PTg"", ""paracentral""]","[""aan"", ""cortical""]",20,0,0.01983287072505636
+corr,"[""DR"", ""BasalForebrain""]","[""aan"", ""aan""]",0,20,-0.019814217974966786
+corr,"[""POA"", ""entorhinal""]","[""aan"", ""cortical""]",19,1,0.019814138667370078
+corr,"[""VTA"", ""frontalpole""]","[""aan"", ""cortical""]",1,19,-0.01979132508218754
+corr,"[""insula"", ""pericalcarine""]","[""cortical"", ""cortical""]",20,0,0.019750817617581337
+corr,"[""PTg"", ""VLa""]","[""aan"", ""thalamus""]",20,0,0.01958786364651615
+corr,"[""isthmuscingulate"", ""temporalpole""]","[""cortical"", ""cortical""]",20,0,0.019553230683990844
+corr,"[""lingual"", ""CM""]","[""cortical"", ""thalamus""]",1,19,-0.019429513073835593
+corr,"[""PTg"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",19,1,0.019425392757686934
+corr,"[""frontalpole"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",19,1,0.019269210432654896
+corr,"[""medialorbitofrontal"", ""temporalpole""]","[""cortical"", ""cortical""]",19,1,0.01904436699259933
+corr,"[""frontalpole"", ""AV""]","[""cortical"", ""thalamus""]",17,3,0.019000579996465577
+corr,"[""mRt"", ""PAG""]","[""aan"", ""aan""]",18,2,0.01889557428744295
+corr,"[""PnO"", ""VA""]","[""aan"", ""thalamus""]",2,18,-0.01881396995958045
+corr,"[""fusiform"", ""VA""]","[""cortical"", ""thalamus""]",1,19,-0.018774391965607387
+corr,"[""BasalForebrain"", ""frontalpole""]","[""aan"", ""cortical""]",2,18,-0.018770234060337475
+corr,"[""POA"", ""VLp""]","[""aan"", ""thalamus""]",20,0,0.018769115864491388
+corr,"[""DR"", ""superiorfrontal""]","[""aan"", ""cortical""]",1,19,-0.0187265836554392
+corr,"[""caudalanteriorcingulate"", ""entorhinal""]","[""cortical"", ""cortical""]",1,19,-0.018483571969045348
+corr,"[""frontalpole"", ""PUL""]","[""cortical"", ""thalamus""]",20,0,0.01839864663066806
+corr,"[""entorhinal"", ""AV""]","[""cortical"", ""thalamus""]",17,3,0.018390606199556816
+corr,"[""fusiform"", ""VLp""]","[""cortical"", ""thalamus""]",19,1,0.018353306730749277
+corr,"[""POA"", ""insula""]","[""aan"", ""cortical""]",0,20,-0.01807827943833332
+corr,"[""caudalanteriorcingulate"", ""LD""]","[""cortical"", ""thalamus""]",0,20,-0.01801779515542685
+corr,"[""POA"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",20,0,0.017955889124101503
+corr,"[""lateraloccipital"", ""pericalcarine""]","[""cortical"", ""cortical""]",17,3,0.017891223779913687
+corr,"[""fusiform"", ""CM""]","[""cortical"", ""thalamus""]",1,19,-0.017846110944963797
+corr,"[""lateralorbitofrontal"", ""AV""]","[""cortical"", ""thalamus""]",2,18,-0.01777328033542089
+corr,"[""VTA"", ""LD""]","[""aan"", ""thalamus""]",19,1,0.017646498233517032
+corr,"[""parahippocampal"", ""VLp""]","[""cortical"", ""thalamus""]",19,1,0.017588024743388053
+corr,"[""paracentral"", ""VLa""]","[""cortical"", ""thalamus""]",1,19,-0.017578547251534165
+corr,"[""cuneus"", ""VLa""]","[""cortical"", ""thalamus""]",20,0,0.017562494960752507
+corr,"[""LC"", ""lingual""]","[""aan"", ""cortical""]",19,1,0.01739067036506085
+corr,"[""precuneus"", ""CM""]","[""cortical"", ""thalamus""]",18,2,0.01719476008502275
+corr,"[""MnR"", ""pericalcarine""]","[""aan"", ""cortical""]",1,19,-0.01717993236901312
+corr,"[""VTA"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",2,18,-0.01713117793727229
+corr,"[""PAG"", ""superiorparietal""]","[""aan"", ""cortical""]",18,2,0.016998272379840175
+corr,"[""LC"", ""VLa""]","[""aan"", ""thalamus""]",18,2,0.016987328778959178
+corr,"[""PnO"", ""paracentral""]","[""aan"", ""cortical""]",2,18,-0.016824588296140912
+corr,"[""MnR"", ""VLa""]","[""aan"", ""thalamus""]",4,16,-0.016737154186285862
+corr,"[""CM"", ""VA""]","[""thalamus"", ""thalamus""]",19,1,0.016660789752603117
+corr,"[""BasalForebrain"", ""pericalcarine""]","[""aan"", ""cortical""]",0,20,-0.01626475318101607
+corr,"[""LC"", ""VA""]","[""aan"", ""thalamus""]",20,0,0.01602974847408499
+corr,"[""superiorparietal"", ""CM""]","[""cortical"", ""thalamus""]",3,17,-0.015986481916885082
+corr,"[""insula"", ""VLp""]","[""cortical"", ""thalamus""]",19,1,0.015971461362436108
+corr,"[""PTg"", ""insula""]","[""aan"", ""cortical""]",4,16,-0.0159608054634621
+corr,"[""LH"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",0,20,-0.015947802709611308
+corr,"[""MnR"", ""posteriorcingulate""]","[""aan"", ""cortical""]",19,1,0.015947314654963882
+corr,"[""DR"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",1,19,-0.015817266180318864
+corr,"[""DR"", ""cuneus""]","[""aan"", ""cortical""]",19,1,0.01571769880605986
+corr,"[""paracentral"", ""parahippocampal""]","[""cortical"", ""cortical""]",1,19,-0.0157039602962263
+corr,"[""DR"", ""LD""]","[""aan"", ""thalamus""]",2,18,-0.015605975447200004
+corr,"[""parahippocampal"", ""VPL""]","[""cortical"", ""thalamus""]",1,19,-0.015510684249371276
+corr,"[""LD"", ""VLp""]","[""thalamus"", ""thalamus""]",18,2,0.015505870184785938
+corr,"[""PnO"", ""MD""]","[""aan"", ""thalamus""]",2,18,-0.015438420021179395
+corr,"[""posteriorcingulate"", ""superiorfrontal""]","[""cortical"", ""cortical""]",18,2,0.015351093897268197
+corr,"[""frontalpole"", ""LD""]","[""cortical"", ""thalamus""]",15,5,0.015246495249080144
+corr,"[""LC"", ""MnR""]","[""aan"", ""aan""]",19,1,0.015194801320518389
+corr,"[""BasalForebrain"", ""AV""]","[""aan"", ""thalamus""]",16,4,0.01505851271823484
+corr,"[""LC"", ""LH""]","[""aan"", ""aan""]",2,18,-0.015002786958064188
+corr,"[""entorhinal"", ""MD""]","[""cortical"", ""thalamus""]",17,3,0.01492151550167072
+corr,"[""parahippocampal"", ""pericalcarine""]","[""cortical"", ""cortical""]",18,2,0.014795986264954292
+corr,"[""LC"", ""MD""]","[""aan"", ""thalamus""]",18,2,0.014610265849435719
+corr,"[""POA"", ""lingual""]","[""aan"", ""cortical""]",0,20,-0.014580429754235565
+corr,"[""medialorbitofrontal"", ""VPL""]","[""cortical"", ""thalamus""]",18,2,0.014480039861252347
+corr,"[""entorhinal"", ""VLa""]","[""cortical"", ""thalamus""]",18,2,0.014441632260394327
+corr,"[""caudalmiddlefrontal"", ""AV""]","[""cortical"", ""thalamus""]",2,18,-0.014359962967697612
+corr,"[""VTA"", ""VLa""]","[""aan"", ""thalamus""]",1,19,-0.014101855768292796
+corr,"[""fusiform"", ""precuneus""]","[""cortical"", ""cortical""]",2,18,-0.013971018242958586
+corr,"[""isthmuscingulate"", ""LD""]","[""cortical"", ""thalamus""]",1,19,-0.01384109994152401
+corr,"[""superiorfrontal"", ""superiorparietal""]","[""cortical"", ""cortical""]",2,18,-0.01365122807359224
+corr,"[""POA"", ""CM""]","[""aan"", ""thalamus""]",4,16,-0.013550877301892538
+corr,"[""medialorbitofrontal"", ""superiorparietal""]","[""cortical"", ""cortical""]",2,18,-0.012657589562788054
+corr,"[""MnR"", ""VLp""]","[""aan"", ""thalamus""]",4,16,-0.012492444236501591
+corr,"[""cuneus"", ""AV""]","[""cortical"", ""thalamus""]",2,18,-0.01247142152885444
+corr,"[""lateraloccipital"", ""precuneus""]","[""cortical"", ""cortical""]",0,20,-0.012374217366054237
+corr,"[""PTg"", ""posteriorcingulate""]","[""aan"", ""cortical""]",1,19,-0.012338597881260441
+corr,"[""entorhinal"", ""paracentral""]","[""cortical"", ""cortical""]",17,3,0.012204656787095324
+corr,"[""DR"", ""MnR""]","[""aan"", ""aan""]",15,5,0.012192954579775388
+corr,"[""DR"", ""VLp""]","[""aan"", ""thalamus""]",18,2,0.012187673035602874
+corr,"[""PnO"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",2,18,-0.01212752419583727
+corr,"[""PnO"", ""fusiform""]","[""aan"", ""cortical""]",17,3,0.01186182682993681
+corr,"[""LD"", ""VPL""]","[""thalamus"", ""thalamus""]",13,7,0.011846150441842144
+corr,"[""MnR"", ""entorhinal""]","[""aan"", ""cortical""]",16,4,0.011835708698236518
+corr,"[""PTg"", ""lingual""]","[""aan"", ""cortical""]",1,19,-0.011705088459755469
+corr,"[""PnO"", ""VTA""]","[""aan"", ""aan""]",18,2,0.011559923167007921
+corr,"[""rostralanteriorcingulate"", ""superiorparietal""]","[""cortical"", ""cortical""]",0,20,-0.011543390834150534
+corr,"[""PUL"", ""VA""]","[""thalamus"", ""thalamus""]",17,3,0.011535094937453114
+corr,"[""LH"", ""superiorparietal""]","[""aan"", ""cortical""]",18,2,0.01149400264829083
+corr,"[""medialorbitofrontal"", ""VLp""]","[""cortical"", ""thalamus""]",17,3,0.011428137640968804
+corr,"[""DR"", ""lateraloccipital""]","[""aan"", ""cortical""]",5,15,-0.011406974252204683
+corr,"[""MnR"", ""superiorfrontal""]","[""aan"", ""cortical""]",1,19,-0.011384604670472517
+corr,"[""pericalcarine"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",19,1,0.011247951154596002
+corr,"[""PnO"", ""VLa""]","[""aan"", ""thalamus""]",3,17,-0.011051951517705928
+corr,"[""PnO"", ""temporalpole""]","[""aan"", ""cortical""]",16,4,0.011031580490926366
+corr,"[""caudalanteriorcingulate"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",7,13,-0.01097679024192203
+corr,"[""pericalcarine"", ""temporalpole""]","[""cortical"", ""cortical""]",3,17,-0.010968511180997795
+corr,"[""LH"", ""isthmuscingulate""]","[""aan"", ""cortical""]",1,19,-0.010765956503409248
+corr,"[""cuneus"", ""isthmuscingulate""]","[""cortical"", ""cortical""]",17,3,0.01070744779918427
+corr,"[""POA"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",17,3,0.010643717229215971
+corr,"[""DR"", ""VA""]","[""aan"", ""thalamus""]",4,16,-0.0106150663657056
+corr,"[""PTg"", ""frontalpole""]","[""aan"", ""cortical""]",13,7,0.010597915302194413
+corr,"[""LC"", ""PAG""]","[""aan"", ""aan""]",13,7,0.010437067600907571
+corr,"[""LC"", ""temporalpole""]","[""aan"", ""cortical""]",6,14,-0.010429456284343377
+corr,"[""PTg"", ""BasalForebrain""]","[""aan"", ""aan""]",5,15,-0.010246260072438914
+corr,"[""paracentral"", ""VA""]","[""cortical"", ""thalamus""]",20,0,0.010089734921537544
+corr,"[""mRt"", ""LH""]","[""aan"", ""aan""]",4,16,-0.010017355704448724
+corr,"[""pericalcarine"", ""precuneus""]","[""cortical"", ""cortical""]",2,18,-0.009984999096583604
+corr,"[""PAG"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",6,14,-0.009841460122722644
+corr,"[""mRt"", ""temporalpole""]","[""aan"", ""cortical""]",16,4,0.009789104831136567
+corr,"[""DR"", ""fusiform""]","[""aan"", ""cortical""]",4,16,-0.009778336589554952
+corr,"[""lateralorbitofrontal"", ""pericalcarine""]","[""cortical"", ""cortical""]",5,15,-0.009744759862446977
+corr,"[""DR"", ""PUL""]","[""aan"", ""thalamus""]",16,4,0.009628169967738864
+corr,"[""VTA"", ""isthmuscingulate""]","[""aan"", ""cortical""]",18,2,0.00961367645028889
+corr,"[""LH"", ""AV""]","[""aan"", ""thalamus""]",17,3,0.00955178827277182
+corr,"[""LC"", ""parahippocampal""]","[""aan"", ""cortical""]",1,19,-0.009543993629587678
+corr,"[""caudalmiddlefrontal"", ""CM""]","[""cortical"", ""thalamus""]",4,16,-0.009462232399822117
+corr,"[""LH"", ""pericalcarine""]","[""aan"", ""cortical""]",5,15,-0.00943020287028298
+corr,"[""paracentral"", ""AV""]","[""cortical"", ""thalamus""]",19,1,0.009413373439266116
+corr,"[""temporalpole"", ""VA""]","[""cortical"", ""thalamus""]",6,14,-0.009399332615872101
+corr,"[""PAG"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",13,7,0.00928291426754698
+corr,"[""BasalForebrain"", ""VA""]","[""aan"", ""thalamus""]",19,1,0.00912427948502706
+corr,"[""VTA"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",6,14,-0.009117891265330766
+corr,"[""PTg"", ""parahippocampal""]","[""aan"", ""cortical""]",3,17,-0.009117147382332259
+corr,"[""fusiform"", ""superiorparietal""]","[""cortical"", ""cortical""]",7,13,-0.00888465763239171
+corr,"[""PnO"", ""posteriorcingulate""]","[""aan"", ""cortical""]",2,18,-0.008851864259102718
+corr,"[""LH"", ""PUL""]","[""aan"", ""thalamus""]",5,15,-0.008784485483271248
+corr,"[""superiorfrontal"", ""temporalpole""]","[""cortical"", ""cortical""]",19,1,0.008725162835896296
+corr,"[""LH"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",4,16,-0.008665141741281327
+corr,"[""fusiform"", ""lateraloccipital""]","[""cortical"", ""cortical""]",9,11,-0.008646226293443622
+corr,"[""entorhinal"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",3,17,-0.008452773585057166
+corr,"[""caudalmiddlefrontal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",15,5,0.008440607657096762
+corr,"[""PTg"", ""precuneus""]","[""aan"", ""cortical""]",18,2,0.008089323014961387
+corr,"[""PAG"", ""POA""]","[""aan"", ""aan""]",12,8,0.008078618952438004
+corr,"[""POA"", ""pericalcarine""]","[""aan"", ""cortical""]",18,2,0.007960095260261164
+corr,"[""PnO"", ""LD""]","[""aan"", ""thalamus""]",5,15,-0.007928972960331317
+corr,"[""entorhinal"", ""lateraloccipital""]","[""cortical"", ""cortical""]",17,3,0.007814524729918833
+corr,"[""PTg"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",14,6,0.00776322148879986
+corr,"[""rostralanteriorcingulate"", ""VLp""]","[""cortical"", ""thalamus""]",6,14,-0.007657752943272446
+corr,"[""lingual"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",3,17,-0.007564639828619049
+corr,"[""caudalmiddlefrontal"", ""rostralmiddlefrontal""]","[""cortical"", ""cortical""]",13,7,0.007285632809235949
+corr,"[""paracentral"", ""CM""]","[""cortical"", ""thalamus""]",14,6,0.007266630932301126
+corr,"[""DR"", ""isthmuscingulate""]","[""aan"", ""cortical""]",6,14,-0.007073634174653213
+corr,"[""superiorfrontal"", ""CM""]","[""cortical"", ""thalamus""]",16,4,0.007015712029148814
+corr,"[""PTg"", ""isthmuscingulate""]","[""aan"", ""cortical""]",5,15,-0.006970070032742669
+corr,"[""caudalanteriorcingulate"", ""pericalcarine""]","[""cortical"", ""cortical""]",4,16,-0.00696512034288656
+corr,"[""DR"", ""VTA""]","[""aan"", ""aan""]",15,5,0.0069233470695407116
+corr,"[""PTg"", ""AV""]","[""aan"", ""thalamus""]",4,16,-0.006605048516409573
+corr,"[""BasalForebrain"", ""CM""]","[""aan"", ""thalamus""]",6,14,-0.006536755494043464
+corr,"[""LH"", ""lingual""]","[""aan"", ""cortical""]",17,3,0.006522061332567284
+corr,"[""parahippocampal"", ""superiorparietal""]","[""cortical"", ""cortical""]",14,6,0.00621924339321661
+corr,"[""LC"", ""insula""]","[""aan"", ""cortical""]",3,17,-0.006207515710060532
+corr,"[""mRt"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",5,15,-0.006188332332567343
+corr,"[""BasalForebrain"", ""cuneus""]","[""aan"", ""cortical""]",6,14,-0.006127949294061908
+corr,"[""rostralmiddlefrontal"", ""VPL""]","[""cortical"", ""thalamus""]",3,17,-0.0060703201908525175
+corr,"[""PAG"", ""medialorbitofrontal""]","[""aan"", ""cortical""]",7,13,-0.00591832827390916
+corr,"[""PnO"", ""parahippocampal""]","[""aan"", ""cortical""]",7,13,-0.005827593019574476
+corr,"[""precuneus"", ""LD""]","[""cortical"", ""thalamus""]",4,16,-0.005807101055656501
+corr,"[""fusiform"", ""VLa""]","[""cortical"", ""thalamus""]",15,5,0.00560628343525493
+corr,"[""lingual"", ""LD""]","[""cortical"", ""thalamus""]",6,14,-0.005275259317506058
+corr,"[""caudalmiddlefrontal"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",8,12,-0.005271158301995225
+corr,"[""DR"", ""PTg""]","[""aan"", ""aan""]",15,5,0.005246453977144508
+corr,"[""entorhinal"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",7,13,-0.005184596781846883
+corr,"[""lateraloccipital"", ""MD""]","[""cortical"", ""thalamus""]",16,4,0.005093321552076601
+corr,"[""paracentral"", ""precuneus""]","[""cortical"", ""cortical""]",16,4,0.005077665629577071
+corr,"[""precuneus"", ""VLa""]","[""cortical"", ""thalamus""]",7,13,-0.004944938603935979
+corr,"[""caudalmiddlefrontal"", ""PUL""]","[""cortical"", ""thalamus""]",13,7,0.004755288062835683
+corr,"[""LC"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",5,15,-0.004717092320306355
+corr,"[""entorhinal"", ""VA""]","[""cortical"", ""thalamus""]",6,14,-0.004671984865871939
+corr,"[""LC"", ""PTg""]","[""aan"", ""aan""]",9,11,-0.004555223661644618
+corr,"[""VTA"", ""entorhinal""]","[""aan"", ""cortical""]",8,12,-0.0040672890414929315
+corr,"[""BasalForebrain"", ""paracentral""]","[""aan"", ""cortical""]",6,14,-0.00400064760083348
+corr,"[""frontalpole"", ""CM""]","[""cortical"", ""thalamus""]",15,5,0.003972510635054409
+corr,"[""PTg"", ""VPL""]","[""aan"", ""thalamus""]",8,12,-0.0038820602140705136
+corr,"[""paracentral"", ""MD""]","[""cortical"", ""thalamus""]",15,5,0.0038706260312468786
+corr,"[""lateraloccipital"", ""VA""]","[""cortical"", ""thalamus""]",13,7,0.0037618091934128123
+corr,"[""mRt"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",11,9,0.003751544039081332
+corr,"[""mRt"", ""pericalcarine""]","[""aan"", ""cortical""]",9,11,-0.003744564781061284
+corr,"[""MnR"", ""caudalmiddlefrontal""]","[""aan"", ""cortical""]",7,13,-0.0036490047965921416
+corr,"[""VTA"", ""temporalpole""]","[""aan"", ""cortical""]",7,13,-0.0035994131027484917
+corr,"[""PTg"", ""cuneus""]","[""aan"", ""cortical""]",9,11,-0.003504832716114456
+corr,"[""LH"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",10,10,-0.0034928962707935158
+corr,"[""mRt"", ""PnO""]","[""aan"", ""aan""]",8,12,-0.0033764418718191707
+corr,"[""BasalForebrain"", ""LD""]","[""aan"", ""thalamus""]",15,5,0.003363475823222762
+corr,"[""LH"", ""lateralorbitofrontal""]","[""aan"", ""cortical""]",7,13,-0.00330353216553482
+corr,"[""insula"", ""temporalpole""]","[""cortical"", ""cortical""]",12,8,0.0032830843307303397
+corr,"[""lateralorbitofrontal"", ""paracentral""]","[""cortical"", ""cortical""]",12,8,0.0032760210992996397
+corr,"[""cuneus"", ""precuneus""]","[""cortical"", ""cortical""]",14,6,0.0032155762688969467
+corr,"[""entorhinal"", ""VLp""]","[""cortical"", ""thalamus""]",12,8,0.003148466110229399
+corr,"[""paracentral"", ""LD""]","[""cortical"", ""thalamus""]",16,4,0.003141680304516478
+corr,"[""cuneus"", ""rostralanteriorcingulate""]","[""cortical"", ""cortical""]",13,7,0.003101790751056596
+corr,"[""lateralorbitofrontal"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",11,9,-0.0030608849040984856
+corr,"[""lingual"", ""VA""]","[""cortical"", ""thalamus""]",5,15,-0.0030536526742702325
+corr,"[""frontalpole"", ""superiorparietal""]","[""cortical"", ""cortical""]",5,15,-0.002807044386347748
+corr,"[""PnO"", ""pericalcarine""]","[""aan"", ""cortical""]",12,8,0.00270608626696888
+corr,"[""frontalpole"", ""MD""]","[""cortical"", ""thalamus""]",11,9,-0.002572657055541012
+corr,"[""MnR"", ""rostralmiddlefrontal""]","[""aan"", ""cortical""]",6,14,-0.0025038433224004245
+corr,"[""AV"", ""PUL""]","[""thalamus"", ""thalamus""]",11,9,-0.0024818117706927505
+corr,"[""cuneus"", ""parahippocampal""]","[""cortical"", ""cortical""]",14,6,0.0023967738024149913
+corr,"[""frontalpole"", ""lingual""]","[""cortical"", ""cortical""]",10,10,0.002267977187655039
+corr,"[""lateraloccipital"", ""AV""]","[""cortical"", ""thalamus""]",5,15,-0.0021871380584311427
+corr,"[""parahippocampal"", ""precuneus""]","[""cortical"", ""cortical""]",13,7,0.0021030385336578273
+corr,"[""lateralorbitofrontal"", ""superiorparietal""]","[""cortical"", ""cortical""]",9,11,-0.0020767924612494727
+corr,"[""VTA"", ""precuneus""]","[""aan"", ""cortical""]",7,13,-0.002015492884815391
+corr,"[""LH"", ""temporalpole""]","[""aan"", ""cortical""]",8,12,-0.001823743434576117
+corr,"[""VTA"", ""PUL""]","[""aan"", ""thalamus""]",13,7,0.0017544415937205803
+corr,"[""lingual"", ""PUL""]","[""cortical"", ""thalamus""]",9,11,-0.00172440200450186
+corr,"[""AV"", ""LD""]","[""thalamus"", ""thalamus""]",8,12,-0.0017185435901025808
+corr,"[""caudalanteriorcingulate"", ""cuneus""]","[""cortical"", ""cortical""]",7,13,-0.0016514750902044593
+corr,"[""POA"", ""rostralanteriorcingulate""]","[""aan"", ""cortical""]",12,8,0.0015616970372039159
+corr,"[""isthmuscingulate"", ""lateralorbitofrontal""]","[""cortical"", ""cortical""]",10,10,-0.0015429880646708463
+corr,"[""lateraloccipital"", ""temporalpole""]","[""cortical"", ""cortical""]",7,13,-0.0014591957675119834
+corr,"[""LC"", ""superiorparietal""]","[""aan"", ""cortical""]",9,11,-0.0014497156685644524
+corr,"[""LC"", ""superiorfrontal""]","[""aan"", ""cortical""]",12,8,0.0014487557494941275
+corr,"[""PnO"", ""caudalanteriorcingulate""]","[""aan"", ""cortical""]",11,9,0.0014428825390924067
+corr,"[""PTg"", ""MD""]","[""aan"", ""thalamus""]",6,14,-0.0014181691008393687
+corr,"[""entorhinal"", ""precuneus""]","[""cortical"", ""cortical""]",6,14,-0.0013857312580047843
+corr,"[""caudalanteriorcingulate"", ""posteriorcingulate""]","[""cortical"", ""cortical""]",14,6,0.0013704972894331556
+corr,"[""LC"", ""LD""]","[""aan"", ""thalamus""]",12,8,0.0013429852339791252
+corr,"[""POA"", ""MD""]","[""aan"", ""thalamus""]",12,8,0.001333125347484524
+corr,"[""cuneus"", ""PUL""]","[""cortical"", ""thalamus""]",9,11,-0.001285806398150712
+corr,"[""PnO"", ""PTg""]","[""aan"", ""aan""]",10,10,-0.001258582703759047
+corr,"[""posteriorcingulate"", ""precuneus""]","[""cortical"", ""cortical""]",11,9,-0.0010828863459952614
+corr,"[""LD"", ""PUL""]","[""thalamus"", ""thalamus""]",14,6,-0.0009571796105218158
+corr,"[""BasalForebrain"", ""posteriorcingulate""]","[""aan"", ""cortical""]",11,9,-0.0009020603917420603
+corr,"[""entorhinal"", ""medialorbitofrontal""]","[""cortical"", ""cortical""]",10,10,0.0007770859692760531
+corr,"[""lateraloccipital"", ""CM""]","[""cortical"", ""thalamus""]",11,9,0.0007673467918554728
+corr,"[""LC"", ""AV""]","[""aan"", ""thalamus""]",9,11,-0.0006548689986149398
+corr,"[""temporalpole"", ""CM""]","[""cortical"", ""thalamus""]",12,8,-0.0005131211081964392
+corr,"[""frontalpole"", ""pericalcarine""]","[""cortical"", ""cortical""]",7,13,-0.0004153047865475801
+corr,"[""entorhinal"", ""PUL""]","[""cortical"", ""thalamus""]",8,12,0.0002564863981078259
+corr,"[""PUL"", ""VLa""]","[""thalamus"", ""thalamus""]",12,8,-0.00022521250206406737
+corr,"[""PTg"", ""lateraloccipital""]","[""aan"", ""cortical""]",10,10,0.0001922488093982166
+corr,"[""caudalmiddlefrontal"", ""VA""]","[""cortical"", ""thalamus""]",10,10,8.883431703119418e-05

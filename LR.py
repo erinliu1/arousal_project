@@ -55,6 +55,7 @@ Notes:
 - Results are stored under plots/segment_lengths/BP=nearest/nested/<model>/TR=<length>, under which there are inner_LOPO, outer_LOPO, and evaluation folders organized by ROI.
 - Fixed runs write outer_LOPO and evaluation under
   plots/segment_lengths/BP=nearest/fixed/<model>/TR=<length>/C=<value>.
+- Both modes export coefficients.csv and coefficients.png under evaluation/<roi>.
 - Rerunning a nested model/length/ROI with another grid overrides that selection's saved results.
 """
 import argparse
@@ -243,9 +244,10 @@ def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
 
     import pandas as pd
     from GRU import load_segments
+    from LR_coefficients import describe_features
     from LR_nested_LOPO import NestedLOPO, PARTICIPANTS, atomic_csv
 
-    args = argparse.Namespace(rois=roi_names, roi_label=label, segment_length=length,
+    args = argparse.Namespace(model=model, rois=roi_names, roi_label=label, segment_length=length,
                               max_iter=5000, fd_threshold=FD_THRESHOLD, c_grid=c_grid,
                               features=FEATURES_BY_MODEL[model])
 
@@ -264,7 +266,8 @@ def run_task(model, length, mode, c_grid, rois=None, *, dry_run=False):
         atomic_csv(selected, root / "evaluation" / label / "best_configurations.csv")
     else:
         selected = pd.DataFrame({"outer_held_out_participant": PARTICIPANTS, "C": c_grid[0]})
-    runner.evaluate(selected=selected)
+    coefficient_features = describe_features(model, roi_names, length, motion_features=FEATURE_NAMES)
+    runner.evaluate(selected=selected, coefficient_features=coefficient_features)
     runner.summarize()
     return root
 
