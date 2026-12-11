@@ -9,7 +9,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from GRU import load_segments
-from LR import ROOT, extract_correlation_features, run_fold
+from LR import FIXED_ROOT, ROOT, extract_correlation_features, run_fold
 from LR_coefficients import ROI_GROUPS, describe_features
 from LR_nested_LOPO import NestedLOPO, PARTICIPANTS, atomic_csv
 from all_rois import all_rois
@@ -19,9 +19,9 @@ MODEL = "LR_mean_sd_corr"
 LENGTH = 40
 ROI_LABEL = "all_rois"
 BASELINE = ROOT / MODEL / f"TR={LENGTH}" / "evaluation" / ROI_LABEL
-PRUNING_ROOT = ROOT / MODEL / f"TR={LENGTH},pruning"
-OUTPUT = PRUNING_ROOT / ROI_LABEL / "feature_pruning.csv"
-ROI_OUTPUT = PRUNING_ROOT / ROI_LABEL / "roi_pruning.csv"
+PRUNING_ROOT = FIXED_ROOT / MODEL / f"TR={LENGTH},pruning"
+OUTPUT = PRUNING_ROOT / "feature_pruning.csv"
+ROI_OUTPUT = PRUNING_ROOT / "roi_pruning.csv"
 METRICS = {
     "ba": "segment_weighted_balanced_accuracy",
     "r_recall": "responsive_recall",
@@ -83,7 +83,7 @@ def run_pruning(pruned_features=None, *, prune_rois=False, jobs=1):
         trials = feature_trials(descriptions, pruned_features)
         output, unit = OUTPUT, "feature"
 
-    selected = pd.read_csv(BASELINE / "best_configurations.csv")
+    selected = pd.read_csv(PRUNING_ROOT / "best_configurations.csv")
     if (len(selected) != len(PARTICIPANTS)
             or set(selected.outer_held_out_participant) != set(PARTICIPANTS)
             or not selected.roi.eq(ROI_LABEL).all() or not selected["rank"].eq(1).all()
